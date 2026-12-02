@@ -116,6 +116,9 @@ export const CommunityNewsPage = () => {
   return (
     <Section
       title={t("DiscoverLayout.discoverDomainList.community-news")}
+      flex={1}
+      display="flex"
+      flexDir="column"
       headExtra={
         <HStack spacing={2}>
           {secMenu.map((btn, index) => (
@@ -133,7 +136,7 @@ export const CommunityNewsPage = () => {
       }
     >
       {isLoading && visiblePosts.length === 0 ? (
-        <Center mt={8}>
+        <Center flex={1}>
           <LogoLoader />
         </Center>
       ) : visiblePosts.length === 0 ? (

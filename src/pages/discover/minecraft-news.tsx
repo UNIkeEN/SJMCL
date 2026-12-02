@@ -110,6 +110,9 @@ export const MinecraftNewsPage = () => {
   return (
     <Section
       title={t("DiscoverLayout.discoverDomainList.minecraft-news")}
+      flex={1}
+      display="flex"
+      flexDir="column"
       headExtra={
         <HStack spacing={2}>
           {secMenu.map((btn, index) => (
@@ -126,7 +129,7 @@ export const MinecraftNewsPage = () => {
       }
     >
       {isLoading && visiblePosts.length === 0 ? (
-        <Center mt={8}>
+        <Center flex={1}>
           <LogoLoader />
         </Center>
       ) : visiblePosts.length === 0 ? (

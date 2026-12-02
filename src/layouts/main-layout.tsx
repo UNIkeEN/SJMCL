@@ -287,7 +287,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
   if (config.mocked)
     return (
       <Center h="100vh" style={getGlobalExtraStyle(config)}>
-        <LogoLoader />
+        <LogoLoader size={64} />
       </Center>
     );
 

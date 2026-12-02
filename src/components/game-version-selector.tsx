@@ -228,7 +228,7 @@ export const GameVersionSelector: React.FC<GameVersionSelectorProps> = ({
       </HStack>
       <Section overflow="auto" flexGrow={1} h="100%">
         {isLoading ? (
-          <Center mt={8}>
+          <Center h="100%">
             <LogoLoader />
           </Center>
         ) : selectedTypes.size === 0 || filteredVersions.length === 0 ? (

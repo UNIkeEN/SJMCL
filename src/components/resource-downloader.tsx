@@ -3,6 +3,7 @@ import {
   Avatar,
   Box,
   Button,
+  Center,
   Grid,
   HStack,
   Input,
@@ -619,9 +620,9 @@ const ResourceDownloader: React.FC<ResourceDownloaderProps> = ({
 
       <Box flexGrow={1} w="100%" overflowX="hidden">
         {isLoadingResourceList ? (
-          <VStack mt={8}>
+          <Center h="100%">
             <LogoLoader />
-          </VStack>
+          </Center>
         ) : (
           <ResourceDownloaderList
             list={resourceList}
