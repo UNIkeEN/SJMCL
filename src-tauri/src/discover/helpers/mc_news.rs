@@ -1,4 +1,4 @@
-use chrono::{DateTime, TimeZone, Utc};
+use jiff::Timestamp;
 use reqwest_middleware::ClientWithMiddleware;
 use serde::Deserialize;
 
@@ -39,15 +39,13 @@ pub struct McNewsItem {
 }
 
 fn parse_mc_timestamp(ts: i64) -> String {
-  let datetime: Option<DateTime<Utc>> = if ts > 10_000_000_000 {
-    DateTime::<Utc>::from_timestamp_millis(ts)
+  let datetime = if ts > 10_000_000_000 {
+    Timestamp::from_millisecond(ts)
   } else {
-    Utc.timestamp_opt(ts, 0).single()
+    Timestamp::from_second(ts)
   };
 
-  let datetime = datetime.unwrap_or_else(Utc::now);
-
-  datetime.to_rfc3339()
+  datetime.unwrap_or_else(|_| Timestamp::now()).to_string()
 }
 
 fn mc_news_source_info(endpoint_url: String) -> NewsSourceInfo {

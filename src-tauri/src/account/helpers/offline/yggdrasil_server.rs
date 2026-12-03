@@ -8,6 +8,7 @@ use axum::{
 use base64::{Engine, engine::general_purpose};
 use getrandom::SysRng;
 use image::{ImageFormat, RgbaImage};
+use jiff::Timestamp;
 use rsa::{
   PrivateKey, PublicKey,
   pkcs1v15::SigningKey,
@@ -97,7 +98,7 @@ impl PlayerInfo {
     }
 
     let texture_response = json!({
-      "timestamp": chrono::Local::now().timestamp_millis(),
+      "timestamp": Timestamp::now().as_millisecond(),
       "profileId": self.uuid.as_simple(),
       "profileName": self.name,
       "textures": textures

@@ -1,3 +1,4 @@
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use sjmcl_types::storage::Storage;
@@ -87,7 +88,7 @@ pub struct Player {
   pub auth_account: Option<String>,
   pub auth_server: Option<AuthServer>,
   pub access_token: Option<String>,
-  pub access_token_expires: Option<chrono::DateTime<chrono::Utc>>,
+  pub access_token_expires: Option<Timestamp>,
   pub refresh_token: Option<String>,
   pub textures: Vec<Texture>,
 }
@@ -150,7 +151,7 @@ pub struct PlayerInfo {
   pub auth_account: Option<String>,
   pub auth_server_url: Option<String>,
   pub access_token: Option<String>,
-  pub access_token_expires: Option<chrono::DateTime<chrono::Utc>>,
+  pub access_token_expires: Option<Timestamp>,
   pub refresh_token: Option<String>,
   pub textures: Vec<Texture>,
 }

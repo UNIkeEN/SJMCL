@@ -1,3 +1,4 @@
+use jiff::Timestamp;
 use sjmcl_types::error::SJMCLResult;
 use std::sync::Mutex;
 use tauri::{AppHandle, Manager};
@@ -42,7 +43,7 @@ pub async fn fetch_auth_server_info(
         auth_url: auth_url.clone(),
         client_id,
         metadata: json,
-        timestamp: chrono::Utc::now().timestamp_millis() as u64,
+        timestamp: Timestamp::now().as_millisecond() as u64,
       })
     }
     Err(_) => Err(AccountError::Invalid.into()),
