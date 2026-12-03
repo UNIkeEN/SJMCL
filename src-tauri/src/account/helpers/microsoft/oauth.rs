@@ -1,10 +1,10 @@
 use serde_json::{Value, json};
 use sjmcl_types::error::SJMCLResult;
-use std::ops::Add;
 use std::str::FromStr;
 use tauri::{AppHandle, Manager};
 use tauri_plugin_clipboard_manager::ClipboardExt;
 use tauri_plugin_http::reqwest;
+use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
 use crate::account::helpers::microsoft::constants::{
@@ -140,7 +140,7 @@ async fn fetch_minecraft_token(
   app: &AppHandle,
   xsts_userhash: String,
   xsts_token: String,
-) -> SJMCLResult<(String, chrono::DateTime<chrono::Utc>)> {
+) -> SJMCLResult<(String, OffsetDateTime)> {
   let client = app.state::<reqwest::Client>();
 
   let response: Value = client
@@ -156,9 +156,10 @@ async fn fetch_minecraft_token(
     .map_err(|_| AccountError::ParseError)?;
 
   let access_token = response["access_token"].as_str().unwrap_or("").to_string();
-  let expires_in = chrono::Utc::now().add(chrono::Duration::seconds(
-    response["expires_in"].as_i64().unwrap_or(3600), // 1 hour default if no expires_in is provided
-  ));
+  let expires_in = OffsetDateTime::now_utc()
+    + Duration::seconds(
+      response["expires_in"].as_i64().unwrap_or(3600), // 1 hour default if no expires_in is provided
+    );
   Ok((access_token, expires_in))
 }
 
@@ -336,7 +337,7 @@ pub async fn get_access_token(app: &AppHandle, player: &PlayerInfo) -> SJMCLResu
   let need_refresh = player.access_token.is_none()
     || player
       .access_token_expires
-      .map(|x| x <= chrono::Utc::now())
+      .map(|x| x <= OffsetDateTime::now_utc())
       .unwrap_or(true);
 
   if need_refresh {

@@ -7,5 +7,6 @@ pub mod portable;
 pub mod shell;
 pub mod string;
 pub mod sys_info;
+pub mod time;
 pub mod web;
 pub mod window;

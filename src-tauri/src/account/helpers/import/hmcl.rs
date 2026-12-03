@@ -9,6 +9,7 @@ use serde::Deserialize;
 use serde_json::Value;
 use tauri::path::BaseDirectory;
 use tauri::{AppHandle, Manager};
+use time::OffsetDateTime;
 use url::Url;
 use uuid::Uuid;
 
@@ -25,6 +26,7 @@ use crate::account::helpers::offline::load_preset_skin;
 use crate::account::models::{
   AccountError, PlayerInfo, PlayerType, PresetRole, SkinModel, Texture, TextureType,
 };
+use crate::utils::time::from_timestamp_millis;
 
 // https://github.com/HMCL-dev/HMCL/blob/f0fcc4ac5edde1aa6c63aa74c0ea0fa73d99a0d4/HMCL/src/main/java/org/jackhuang/hmcl/setting/ProtectedPayload.java#L107
 const HMCL_PROTECTION_KEY: &[u8; 32] = &[
@@ -143,7 +145,7 @@ async fn microsoft_to_player(
           player_type: PlayerType::Microsoft,
           auth_account: None,
           access_token: Some(ACCESS_TOKEN_EXPIRED.to_string()),
-          access_token_expires: Some(chrono::Utc::now()),
+          access_token_expires: Some(OffsetDateTime::now_utc()),
           refresh_token: Some(acc.refresh_token.clone()),
           textures: load_preset_skin(app, PresetRole::Steve)?,
           auth_server_url: None,
@@ -191,9 +193,7 @@ async fn microsoft_to_player(
       player_type: PlayerType::Microsoft,
       auth_account: Some(profile.name.clone()),
       access_token: Some(acc.access_token.clone()),
-      access_token_expires: acc
-        .not_after
-        .and_then(chrono::DateTime::from_timestamp_millis),
+      access_token_expires: acc.not_after.and_then(from_timestamp_millis),
       refresh_token: Some(acc.refresh_token.clone()),
       textures,
       auth_server_url: None,

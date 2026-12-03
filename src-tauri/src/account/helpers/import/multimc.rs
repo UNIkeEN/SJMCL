@@ -4,6 +4,7 @@ use std::collections::HashSet;
 use std::fs;
 use std::str::FromStr;
 use tauri::AppHandle;
+use time::OffsetDateTime;
 use url::Url;
 use uuid::Uuid;
 
@@ -68,7 +69,7 @@ async fn microsoft_to_player(
           player_type: PlayerType::Microsoft,
           auth_account: None,
           access_token: Some(ACCESS_TOKEN_EXPIRED.to_string()),
-          access_token_expires: Some(chrono::Utc::now()),
+          access_token_expires: Some(OffsetDateTime::now_utc()),
           refresh_token: Some(acc.msa.refresh_token.clone()),
           textures: load_preset_skin(app, PresetRole::Steve)?,
           auth_server_url: None,
@@ -118,7 +119,8 @@ async fn microsoft_to_player(
       auth_account: Some(profile.name.clone()),
       access_token: Some(acc.msa.token.clone()),
       access_token_expires: Some(
-        chrono::DateTime::from_timestamp_secs(acc.msa.exp).unwrap_or(chrono::Utc::now()),
+        OffsetDateTime::from_unix_timestamp(acc.msa.exp)
+          .unwrap_or_else(|_| OffsetDateTime::now_utc()),
       ),
       refresh_token: Some(acc.msa.refresh_token.clone()),
       textures,

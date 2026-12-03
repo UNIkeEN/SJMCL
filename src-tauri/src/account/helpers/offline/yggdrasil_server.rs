@@ -31,6 +31,7 @@ use uuid::Uuid;
 use crate::account::models::{PlayerInfo, SkinModel};
 use crate::utils::image::ImageWrapper;
 use crate::utils::sys_info::find_free_port;
+use crate::utils::time::now_timestamp_millis;
 
 static KEY_PAIR: OnceLock<(PrivateKey, PublicKey)> = OnceLock::new();
 
@@ -97,7 +98,7 @@ impl PlayerInfo {
     }
 
     let texture_response = json!({
-      "timestamp": chrono::Local::now().timestamp_millis(),
+      "timestamp": now_timestamp_millis(),
       "profileId": self.uuid.as_simple(),
       "profileName": self.name,
       "textures": textures
