@@ -620,7 +620,10 @@ const ResourceDownloader: React.FC<ResourceDownloaderProps> = ({
 
       <Box flexGrow={1} w="100%" overflowX="hidden">
         {isLoadingResourceList ? (
-          <Center h="100%">
+          <Center
+            h="100%"
+            pb={16} // Offset the controls above for visual centering.
+          >
             <LogoLoader />
           </Center>
         ) : (

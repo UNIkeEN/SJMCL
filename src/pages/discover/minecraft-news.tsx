@@ -129,7 +129,10 @@ export const MinecraftNewsPage = () => {
       }
     >
       {isLoading && visiblePosts.length === 0 ? (
-        <Center flex={1}>
+        <Center
+          flex={1}
+          pb={8} // Offset the controls above for visual centering.
+        >
           <LogoLoader />
         </Center>
       ) : visiblePosts.length === 0 ? (
