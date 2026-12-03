@@ -20,6 +20,7 @@ dependencies = [
  "hex",
  "image",
  "java-properties",
+ "jiff",
  "jsonwebtoken",
  "lazy_static",
  "lite-mc-ping",

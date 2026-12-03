@@ -1,3 +1,4 @@
+use jiff::Timestamp;
 use sjmcl_types::error::SJMCLResult;
 use std::sync::Mutex;
 use tauri::{AppHandle, Manager};
@@ -6,7 +7,6 @@ use url::Url;
 
 use crate::account::helpers::authlib_injector::constants::CLIENT_IDS;
 use crate::account::models::{AccountError, AccountInfo, AuthServerInfo};
-use crate::utils::time::now_timestamp_millis;
 use crate::utils::web::normalize_url;
 
 pub async fn fetch_auth_server_info(
@@ -43,7 +43,7 @@ pub async fn fetch_auth_server_info(
         auth_url: auth_url.clone(),
         client_id,
         metadata: json,
-        timestamp: now_timestamp_millis() as u64,
+        timestamp: Timestamp::now().as_millisecond() as u64,
       })
     }
     Err(_) => Err(AccountError::Invalid.into()),

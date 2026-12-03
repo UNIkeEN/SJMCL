@@ -1,9 +1,8 @@
+use jiff::Timestamp;
 use reqwest_middleware::ClientWithMiddleware;
 use serde::Deserialize;
-use time::{OffsetDateTime, format_description::well_known::Rfc3339};
 
 use crate::discover::models::{NewsPostResponse, NewsPostSummary, NewsSourceInfo};
-use crate::utils::time::from_timestamp_millis;
 
 pub const MC_NEWS_ENDPOINT: &str = "https://net-secondary.web.minecraft-services.net/api/v1.0";
 pub const MC_NEWS_DEFAULT_PAGE_SIZE: u32 = 12;
@@ -41,18 +40,12 @@ pub struct McNewsItem {
 
 fn parse_mc_timestamp(ts: i64) -> String {
   let datetime = if ts > 10_000_000_000 {
-    from_timestamp_millis(ts)
+    Timestamp::from_millisecond(ts)
   } else {
-    OffsetDateTime::from_unix_timestamp(ts).ok()
+    Timestamp::from_second(ts)
   };
 
-  datetime
-    .and_then(|datetime| datetime.format(&Rfc3339).ok())
-    .unwrap_or_else(|| {
-      OffsetDateTime::now_utc()
-        .format(&Rfc3339)
-        .expect("Current UTC time is representable as RFC 3339")
-    })
+  datetime.unwrap_or_else(|_| Timestamp::now()).to_string()
 }
 
 fn mc_news_source_info(endpoint_url: String) -> NewsSourceInfo {

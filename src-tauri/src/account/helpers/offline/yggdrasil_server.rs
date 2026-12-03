@@ -8,6 +8,7 @@ use axum::{
 use base64::{Engine, engine::general_purpose};
 use getrandom::SysRng;
 use image::{ImageFormat, RgbaImage};
+use jiff::Timestamp;
 use rsa::{
   PrivateKey, PublicKey,
   pkcs1v15::SigningKey,
@@ -31,7 +32,6 @@ use uuid::Uuid;
 use crate::account::models::{PlayerInfo, SkinModel};
 use crate::utils::image::ImageWrapper;
 use crate::utils::sys_info::find_free_port;
-use crate::utils::time::now_timestamp_millis;
 
 static KEY_PAIR: OnceLock<(PrivateKey, PublicKey)> = OnceLock::new();
 
@@ -98,7 +98,7 @@ impl PlayerInfo {
     }
 
     let texture_response = json!({
-      "timestamp": now_timestamp_millis(),
+      "timestamp": Timestamp::now().as_millisecond(),
       "profileId": self.uuid.as_simple(),
       "profileName": self.name,
       "textures": textures

@@ -1,3 +1,4 @@
+use jiff::Timestamp;
 use serde::Deserialize;
 use sjmcl_types::error::SJMCLResult;
 use std::collections::HashSet;
@@ -5,7 +6,6 @@ use std::fs;
 use std::str::FromStr;
 use tauri::path::BaseDirectory;
 use tauri::{AppHandle, Manager};
-use time::OffsetDateTime;
 use url::Url;
 use uuid::Uuid;
 
@@ -20,7 +20,6 @@ use crate::account::helpers::offline::load_preset_skin;
 use crate::account::models::{
   AccountError, PlayerInfo, PlayerType, PresetRole, SkinModel, Texture, TextureType,
 };
-use crate::utils::time::from_timestamp_millis;
 
 // For HMCL < 3.16 version (PR #1781)
 
@@ -110,7 +109,7 @@ async fn microsoft_to_player(
           player_type: PlayerType::Microsoft,
           auth_account: None,
           access_token: Some(ACCESS_TOKEN_EXPIRED.to_string()),
-          access_token_expires: Some(OffsetDateTime::now_utc()),
+          access_token_expires: Some(Timestamp::now()),
           refresh_token: Some(acc.refresh_token.clone()),
           textures: load_preset_skin(app, PresetRole::Steve)?,
           auth_server_url: None,
@@ -160,7 +159,7 @@ async fn microsoft_to_player(
       auth_account: Some(profile.name.clone()),
       access_token: Some(acc.access_token.clone()),
       access_token_expires: Some(
-        from_timestamp_millis(acc.not_after).unwrap_or_else(OffsetDateTime::now_utc),
+        Timestamp::from_millisecond(acc.not_after).unwrap_or_else(|_| Timestamp::now()),
       ),
       refresh_token: Some(acc.refresh_token.clone()),
       textures,

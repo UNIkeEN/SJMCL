@@ -44,6 +44,7 @@ image = { version = "0.25.5", default-features = false, features = [
   "webp",
 ] }
 java-properties = "2.0.0"
+jiff = { version = "1.1.0", default-features = false, features = ["std", "serde"] }
 jsonwebtoken = { version = "12.0.0", default-features = false, features = [
   "rust_crypto",
 ] }
@@ -107,7 +108,7 @@ tauri-plugin-opener = "2.7.0"
 tauri-plugin-os = "2.4.0"
 tauri-plugin-single-instance = { version = "2.5.2", features = ["deep-link"] }
 tauri-plugin-window-state = "2.5.0"
-time = { version = "0.3", features = ["formatting", "local-offset", "serde-well-known"] }
+time = { version = "0.3", features = ["formatting", "local-offset"] }
 thiserror = "2.0.18"
 tokio = { version = "1", features = [
   "rt-multi-thread",
@@ -190,6 +191,7 @@ getrandom.workspace = true
 hex.workspace = true
 image.workspace = true
 java-properties.workspace = true
+jiff.workspace = true
 jsonwebtoken.workspace = true
 lazy_static.workspace = true
 log.workspace = true
