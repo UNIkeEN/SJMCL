@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { BeatLoader } from "react-spinners";
 import { CommonIconButton } from "@/components/common/common-icon-button";
 import Empty from "@/components/common/empty";
+import LogoLoader from "@/components/common/logo-loader";
 import { Section } from "@/components/common/section";
 import PosterCard from "@/components/poster-card";
 import { NewsPostRequest, NewsPostSummary } from "@/models/news-post";
@@ -109,6 +110,9 @@ export const MinecraftNewsPage = () => {
   return (
     <Section
       title={t("DiscoverLayout.discoverDomainList.minecraft-news")}
+      flex={1}
+      display="flex"
+      flexDir="column"
       headExtra={
         <HStack spacing={2}>
           {secMenu.map((btn, index) => (
@@ -125,8 +129,11 @@ export const MinecraftNewsPage = () => {
       }
     >
       {isLoading && visiblePosts.length === 0 ? (
-        <Center mt={8}>
-          <BeatLoader size={16} color="gray" />
+        <Center
+          flex={1}
+          pb={8} // Offset the controls above for visual centering.
+        >
+          <LogoLoader />
         </Center>
       ) : visiblePosts.length === 0 ? (
         <Empty withIcon={false} size="sm" />

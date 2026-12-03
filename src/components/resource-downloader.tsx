@@ -3,6 +3,7 @@ import {
   Avatar,
   Box,
   Button,
+  Center,
   Grid,
   HStack,
   Input,
@@ -32,6 +33,7 @@ import {
 } from "react-icons/lu";
 import { BeatLoader } from "react-spinners";
 import Empty from "@/components/common/empty";
+import LogoLoader from "@/components/common/logo-loader";
 import { OptionItemProps } from "@/components/common/option-item";
 import { VirtualOptionItemGroup } from "@/components/common/option-item-virtual";
 import { useLauncherConfig } from "@/contexts/config";
@@ -618,9 +620,12 @@ const ResourceDownloader: React.FC<ResourceDownloaderProps> = ({
 
       <Box flexGrow={1} w="100%" overflowX="hidden">
         {isLoadingResourceList ? (
-          <VStack mt={8}>
-            <BeatLoader size={16} color="gray" />
-          </VStack>
+          <Center
+            h="100%"
+            pb={16} // Offset the controls above for visual centering.
+          >
+            <LogoLoader />
+          </Center>
         ) : (
           <ResourceDownloaderList
             list={resourceList}
