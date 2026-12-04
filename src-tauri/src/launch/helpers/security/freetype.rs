@@ -1,8 +1,22 @@
-//! Minecraft2Shell: <https://wurst.wiki/minecraft2shell>
-//! Scope: LWJGL FreeType 3.4.1 and 3.4.3 on Linux x86_64, macOS x86_64/ARM64, and
-//! Windows x86_64/ARM64. Windows x86 is covered for 3.4.1 only.
-//! Mitigation: replace affected JARs with Mojang's patched builds and verify SHA-1 before launch.
-//! References: <https://github.com/HMCL-dev/HMCL/pull/7360>, <https://github.com/HMCL-dev/HMCL/pull/7370>
+//! [Minecraft2Shell](https://wurst.wiki/minecraft2shell): remote code execution
+//! through vulnerable FreeType builds used by Minecraft.
+//!
+//! Affected: Minecraft instances using vulnerable LWJGL FreeType dependencies;
+//! see the advisory for the full affected range.
+//!
+//! Mitigation: replace FreeType Java and native JARs for LWJGL 3.4.1 and 3.4.3
+//! with Mojang's patched builds and require SHA-1 validation before launch.
+//!
+//! - Covers Linux x86_64, macOS x86_64/ARM64, and Windows x86_64/ARM64.
+//!   Windows x86 is covered for 3.4.1 only.
+//! - LWJGL 3.3.3 is deferred to a separate update. Windows x86 retains
+//!   the original dependencies for LWJGL 3.4.3 because no corresponding
+//!   Mojang-patched native is available.
+//! - Other platforms (including Linux ARM64) retain their existing library
+//!   selection and are not covered by this mitigation.
+//!
+//! References: [HMCL #7360](https://github.com/HMCL-dev/HMCL/pull/7360)
+//! and [HMCL #7370](https://github.com/HMCL-dev/HMCL/pull/7370).
 
 use serde::Deserialize;
 use sjmcl_types::error::{SJMCLError, SJMCLResult};
