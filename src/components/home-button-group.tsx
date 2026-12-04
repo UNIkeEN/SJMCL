@@ -86,8 +86,8 @@ const ButtonWithPopover: React.FC<CustomButtonProps> = ({
 
       {!showAdd && (
         <Portal>
-          <PopoverContent maxH="3xs" overflow="auto">
-            <PopoverBody p={0}>
+          <PopoverContent maxH="xs" overflow="auto">
+            <PopoverBody p={0} display="flex" flexDir="column" minH={0}>
               {cloneElement(popoverContent, {
                 onSelectCallback: () => setTimeout(handleClose, 100),
               })}
@@ -241,6 +241,7 @@ const HomeButtonGroup = () => {
               aria-label="instance"
               popoverContent={
                 <InstancesView
+                  withSearch
                   instances={instanceList}
                   selectedInstance={selectedInstance}
                   viewType="list"

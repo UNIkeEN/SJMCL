@@ -1674,6 +1674,10 @@
       "launch": "このサーバーをプレイ"
     }
   },
+  "InstancesView": {
+    "clearSearch": "検索をクリア",
+    "searchPlaceholder": "インスタンスを検索..."
+  },
   "IntelligenceSettingsPage": {
     "title": "SJMCL AI",
     "description": "AI モデルをランチャーと Minecraft の体験に統合します。",

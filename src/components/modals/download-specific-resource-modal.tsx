@@ -883,8 +883,9 @@ const DownloadSpecificResourceModal: React.FC<
                 </Button>
               </PopoverTrigger>
               <PopoverContent maxH="xs" overflow="auto">
-                <PopoverBody p={0}>
+                <PopoverBody p={0} display="flex" flexDir="column" minH={0}>
                   <InstancesView
+                    withSearch
                     instances={getInstanceList() || []}
                     selectedInstance={undefined}
                     viewType="list"

@@ -1674,6 +1674,10 @@
       "launch": "遊玩此伺服器"
     }
   },
+  "InstancesView": {
+    "clearSearch": "清所尋",
+    "searchPlaceholder": "尋實例..."
+  },
   "IntelligenceSettingsPage": {
     "title": "SJMCL 智慧",
     "description": "將人工智慧形整合進您的啟者使用與 礦藝 遊玩體驗",

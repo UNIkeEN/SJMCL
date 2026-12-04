@@ -1673,6 +1673,10 @@
       "launch": "Подключиться к серверу"
     }
   },
+  "InstancesView": {
+    "clearSearch": "Очистить поиск",
+    "searchPlaceholder": "Поиск сборок..."
+  },
   "IntelligenceSettingsPage": {
     "title": "ИИ-возможности SJMCL",
     "description": "Встроить ИИ-модели в лаунчер и в игровой процесс Minecraft.",

@@ -1674,6 +1674,10 @@
       "launch": "游玩此服务器"
     }
   },
+  "InstancesView": {
+    "clearSearch": "清除搜索",
+    "searchPlaceholder": "搜索实例..."
+  },
   "IntelligenceSettingsPage": {
     "title": "SJMCL 智能",
     "description": "将人工智能模型整合进您的启动器使用与 Minecraft 游玩体验",

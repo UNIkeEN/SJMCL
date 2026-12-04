@@ -1674,6 +1674,10 @@
       "launch": "Play this Server"
     }
   },
+  "InstancesView": {
+    "clearSearch": "Clear search",
+    "searchPlaceholder": "Search instances..."
+  },
   "IntelligenceSettingsPage": {
     "title": "SJMCL Intelligence",
     "description": "Integrate AI models into your launcher and Minecraft gameplay experience.",
