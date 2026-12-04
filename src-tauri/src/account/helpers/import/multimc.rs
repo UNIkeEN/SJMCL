@@ -1,3 +1,4 @@
+use jiff::Timestamp;
 use serde::Deserialize;
 use sjmcl_types::error::SJMCLResult;
 use std::collections::HashSet;
@@ -68,7 +69,7 @@ async fn microsoft_to_player(
           player_type: PlayerType::Microsoft,
           auth_account: None,
           access_token: Some(ACCESS_TOKEN_EXPIRED.to_string()),
-          access_token_expires: Some(chrono::Utc::now()),
+          access_token_expires: Some(Timestamp::now()),
           refresh_token: Some(acc.msa.refresh_token.clone()),
           textures: load_preset_skin(app, PresetRole::Steve)?,
           auth_server_url: None,
@@ -118,7 +119,7 @@ async fn microsoft_to_player(
       auth_account: Some(profile.name.clone()),
       access_token: Some(acc.msa.token.clone()),
       access_token_expires: Some(
-        chrono::DateTime::from_timestamp_secs(acc.msa.exp).unwrap_or(chrono::Utc::now()),
+        Timestamp::from_second(acc.msa.exp).unwrap_or_else(|_| Timestamp::now()),
       ),
       refresh_token: Some(acc.msa.refresh_token.clone()),
       textures,

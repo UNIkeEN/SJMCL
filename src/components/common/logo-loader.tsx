@@ -1,8 +1,10 @@
+import { useColorModeValue, useToken } from "@chakra-ui/react";
 import { CSSProperties, SVGProps, useId } from "react";
 import styles from "@/styles/logo-loader.module.css";
 
 export interface LogoLoaderProps extends SVGProps<SVGSVGElement> {
   size?: number | string;
+  colorScheme?: string;
   loading?: boolean;
   speedMultiplier?: number;
 }
@@ -24,7 +26,7 @@ const paths = {
 
 const LogoLoader = ({
   size = 48,
-  color = "gray",
+  colorScheme,
   loading = true,
   speedMultiplier = 1,
   className = "",
@@ -32,6 +34,13 @@ const LogoLoader = ({
   ...props
 }: LogoLoaderProps) => {
   const id = useId();
+
+  const colorToken = useColorModeValue(
+    colorScheme ? `${colorScheme}.600` : "blackAlpha.500",
+    colorScheme ? `${colorScheme}.400` : "whiteAlpha.600"
+  );
+  const [loaderColor] = useToken("colors", [props.color ?? colorToken]);
+
   if (!loading) return null;
 
   return (
@@ -45,7 +54,7 @@ const LogoLoader = ({
       className={`${styles.loader} ${className}`}
       style={
         {
-          color,
+          color: loaderColor,
           "--logo-loader-duration": `${1.8 / speedMultiplier}s`,
           ...style,
         } as CSSProperties

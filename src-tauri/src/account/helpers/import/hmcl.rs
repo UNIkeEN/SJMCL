@@ -5,6 +5,7 @@ use std::str::FromStr;
 use base64::{Engine as _, engine::general_purpose::STANDARD};
 use chacha20poly1305::aead::{Aead, KeyInit};
 use chacha20poly1305::{ChaCha20Poly1305, Key, Nonce};
+use jiff::Timestamp;
 use serde::Deserialize;
 use serde_json::Value;
 use tauri::path::BaseDirectory;
@@ -143,7 +144,7 @@ async fn microsoft_to_player(
           player_type: PlayerType::Microsoft,
           auth_account: None,
           access_token: Some(ACCESS_TOKEN_EXPIRED.to_string()),
-          access_token_expires: Some(chrono::Utc::now()),
+          access_token_expires: Some(Timestamp::now()),
           refresh_token: Some(acc.refresh_token.clone()),
           textures: load_preset_skin(app, PresetRole::Steve)?,
           auth_server_url: None,
@@ -193,7 +194,7 @@ async fn microsoft_to_player(
       access_token: Some(acc.access_token.clone()),
       access_token_expires: acc
         .not_after
-        .and_then(chrono::DateTime::from_timestamp_millis),
+        .and_then(|millis| Timestamp::from_millisecond(millis).ok()),
       refresh_token: Some(acc.refresh_token.clone()),
       textures,
       auth_server_url: None,
