@@ -19,8 +19,8 @@ use crate::instance::helpers::misc::{
 };
 use crate::instance::models::misc::{InstanceError, InstanceSubdirType};
 use crate::launch::helpers::file_validator::get_nonnative_library_paths;
-use crate::launch::helpers::freetype_security::prepare_freetype_security_libraries;
 use crate::launch::helpers::misc::{get_separator, replace_arguments};
+use crate::launch::helpers::security::freetype::prepare_freetype_security_libraries;
 use crate::launch::models::{LaunchError, LaunchingState};
 use crate::launcher_config::models::*;
 use crate::resource::models::SourceType;

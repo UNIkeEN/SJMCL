@@ -30,7 +30,6 @@ use crate::launch::helpers::command_generator::{
 use crate::launch::helpers::file_validator::{
   extract_native_libraries, get_invalid_assets, get_invalid_library_files, prepare_legacy_assets,
 };
-use crate::launch::helpers::freetype_security::prepare_freetype_security_libraries;
 use crate::launch::helpers::graphics_handler::{
   build_graphics_environment_variables, parse_environment_variables,
 };
@@ -40,6 +39,7 @@ use crate::launch::helpers::misc::get_separator;
 use crate::launch::helpers::process_monitor::{
   kill_process, monitor_process, set_process_priority,
 };
+use crate::launch::helpers::security::freetype::prepare_freetype_security_libraries;
 use crate::launch::models::{LaunchError, LaunchingState};
 use crate::launcher_config::helpers::java::refresh_and_update_javas;
 use crate::launcher_config::models::{FileValidatePolicy, LauncherConfig, LauncherVisiablity};
