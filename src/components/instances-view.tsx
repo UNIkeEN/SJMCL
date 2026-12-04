@@ -2,14 +2,20 @@ import {
   Box,
   BoxProps,
   HStack,
+  Highlight,
   Icon,
   Image,
+  Input,
   Radio,
   RadioGroup,
   Text,
 } from "@chakra-ui/react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { FaStar } from "react-icons/fa6";
 import { GoDotFill } from "react-icons/go";
+import { LuX } from "react-icons/lu";
+import { CommonIconButton } from "@/components/common/common-icon-button";
 import Empty from "@/components/common/empty";
 import {
   OptionItemGroup,
@@ -30,6 +36,7 @@ interface InstancesViewProps extends Omit<BoxProps, "onDoubleClick"> {
   onSelectCallback?: () => void;
   onDoubleClick?: (instance: InstanceSummary) => void;
   withMenu?: boolean;
+  withSearch?: boolean;
 }
 
 const InstancesView: React.FC<InstancesViewProps> = ({
@@ -40,10 +47,16 @@ const InstancesView: React.FC<InstancesViewProps> = ({
   onSelectCallback = () => {},
   onDoubleClick,
   withMenu = true,
+  withSearch = false,
   ...boxProps
 }) => {
+  const { t } = useTranslation();
   const { config, update } = useLauncherConfig();
   const primaryColor = config.appearance.theme.primaryColor;
+
+  const [query, setQuery] = useState("");
+  const showSearch = withSearch && viewType === "list";
+  const searchQuery = showSearch ? query.trim().toLowerCase() : "";
 
   const handleSelectInstance = (instance: InstanceSummary) => {
     if (onSelectInstance) {
@@ -54,52 +67,80 @@ const InstancesView: React.FC<InstancesViewProps> = ({
     onSelectCallback();
   };
 
-  const listItems: OptionItemProps[] = instances.map((instance) => ({
-    title: instance.name,
-    description: [generateInstanceDesc(instance), instance.description]
-      .filter(Boolean)
-      .join(", "),
-    titleExtra: (instance.modpackVersion != null ||
-      instance.starred ||
-      isChakraColor(instance.tag)) && (
-      <HStack spacing={1}>
-        {instance.modpackVersion != null && (
-          <Text fontSize="xs-sm" color="gray.500">
-            {instance.modpackVersion.startsWith("v")
-              ? instance.modpackVersion
-              : `v${instance.modpackVersion}`}
-          </Text>
-        )}
-        {instance.starred && <Icon as={FaStar} color="yellow.500" />}
-        {isChakraColor(instance.tag) && (
-          <Icon as={GoDotFill} color={`${instance.tag}.500`} />
-        )}
-      </HStack>
-    ),
-    maxTitleLines: 1,
-    maxDescriptionLines: 2,
-    titleLineWrap: false,
-    prefixElement: (
-      <HStack spacing={2.5} pointerEvents="none">
-        <Radio value={instance.id} colorScheme={primaryColor} />
-        <Image
-          boxSize="32px"
-          src={getInstanceIconSrc(instance.iconSrc, instance.versionPath)}
-          alt={instance.name}
-          fallbackSrc="/images/icons/JEIcon_Release.png"
-        />
-      </HStack>
-    ),
-    isFullClickZone: true,
-    onClick: () => handleSelectInstance(instance),
-    onDoubleClick: () => onDoubleClick?.(instance),
-    children: withMenu ? (
-      <InstanceMenu instance={instance} variant="buttonGroup" />
-    ) : (
-      <></>
-    ),
-    isChildrenIndependent: true,
-  }));
+  const filteredInstances = instances
+    .map((instance) => ({
+      instance,
+      description: [generateInstanceDesc(instance), instance.description]
+        .filter(Boolean)
+        .join(", "),
+    }))
+    .filter(({ instance, description }) =>
+      [instance.name, description].some((text) =>
+        text.toLowerCase().includes(searchQuery)
+      )
+    );
+
+  const listItems: OptionItemProps[] = filteredInstances.map(
+    ({ instance, description }) => ({
+      title: (
+        <Text fontSize="xs-sm" noOfLines={1} wordBreak="break-all">
+          <Highlight query={searchQuery} styles={{ bg: "yellow.200" }}>
+            {instance.name}
+          </Highlight>
+        </Text>
+      ),
+      description: (
+        <Text
+          fontSize="xs"
+          className="secondary-text"
+          noOfLines={2}
+          wordBreak="break-all"
+        >
+          <Highlight query={searchQuery} styles={{ bg: "yellow.200" }}>
+            {description}
+          </Highlight>
+        </Text>
+      ),
+      titleExtra: (instance.modpackVersion != null ||
+        instance.starred ||
+        isChakraColor(instance.tag)) && (
+        <HStack spacing={1}>
+          {instance.modpackVersion != null && (
+            <Text fontSize="xs-sm" color="gray.500">
+              {instance.modpackVersion.startsWith("v")
+                ? instance.modpackVersion
+                : `v${instance.modpackVersion}`}
+            </Text>
+          )}
+          {instance.starred && <Icon as={FaStar} color="yellow.500" />}
+          {isChakraColor(instance.tag) && (
+            <Icon as={GoDotFill} color={`${instance.tag}.500`} />
+          )}
+        </HStack>
+      ),
+      titleLineWrap: false,
+      prefixElement: (
+        <HStack spacing={2.5} pointerEvents="none">
+          <Radio value={instance.id} colorScheme={primaryColor} />
+          <Image
+            boxSize="32px"
+            src={getInstanceIconSrc(instance.iconSrc, instance.versionPath)}
+            alt={instance.name}
+            fallbackSrc="/images/icons/JEIcon_Release.png"
+          />
+        </HStack>
+      ),
+      isFullClickZone: true,
+      onClick: () => handleSelectInstance(instance),
+      onDoubleClick: () => onDoubleClick?.(instance),
+      children: withMenu ? (
+        <InstanceMenu instance={instance} variant="buttonGroup" />
+      ) : (
+        <></>
+      ),
+      isChildrenIndependent: true,
+    })
+  );
 
   const gridItems = instances.map((instance) => ({
     cardContent: {
@@ -150,18 +191,49 @@ const InstancesView: React.FC<InstancesViewProps> = ({
   }));
 
   return (
-    <Box {...boxProps}>
-      {instances.length > 0 ? (
-        <RadioGroup value={selectedInstance?.id}>
-          {viewType === "list" ? (
-            <OptionItemGroup items={listItems} />
-          ) : (
-            <WrapCardGroup items={gridItems} variant="radio" />
+    <Box
+      {...(showSearch && {
+        display: "flex",
+        flexDirection: "column",
+        minH: 0,
+      })}
+      {...boxProps}
+    >
+      {showSearch && (
+        <HStack p={2.5} flexShrink={0}>
+          <Input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            size="xs"
+            fontSize="sm"
+            placeholder={t("InstancesView.searchPlaceholder")}
+            aria-label="search"
+            focusBorderColor={`${primaryColor}.500`}
+          />
+          {query && (
+            <CommonIconButton
+              icon={LuX}
+              onClick={() => setQuery("")}
+              size="xs"
+              fontSize="sm"
+              label={t("InstancesView.clearSearch")}
+            />
           )}
-        </RadioGroup>
-      ) : (
-        <Empty withIcon={false} size="sm" />
+        </HStack>
       )}
+      <Box overflowY={showSearch ? "auto" : undefined}>
+        {filteredInstances.length > 0 ? (
+          <RadioGroup value={selectedInstance?.id}>
+            {viewType === "list" ? (
+              <OptionItemGroup items={listItems} />
+            ) : (
+              <WrapCardGroup items={gridItems} variant="radio" />
+            )}
+          </RadioGroup>
+        ) : (
+          <Empty withIcon={false} size="sm" />
+        )}
+      </Box>
     </Box>
   );
 };
