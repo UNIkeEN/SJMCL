@@ -55,7 +55,7 @@ pub fn get_mapped_locale() -> String {
 
     matched_locale = language_map
       .iter()
-      .find(|(_, locales)| locales.iter().any(|l| locale.starts_with(l)))
+      .find(|(_, locales)| locales.iter().any(|l| matches_locale_prefix(&locale, l)))
       .map(|(mapped, _)| mapped.to_string());
   }
 
@@ -73,11 +73,20 @@ pub fn get_mapped_locale() -> String {
 
     matched_locale = language_map
       .iter()
-      .find(|(_, locales)| locales.iter().any(|l| locale.starts_with(l)))
+      .find(|(_, locales)| locales.iter().any(|l| matches_locale_prefix(&locale, l)))
       .map(|(mapped, _)| mapped.to_string());
   }
 
   matched_locale.unwrap_or_else(|| "en".to_string()) // fallback to "en"
+}
+
+/// Checks whether `locale` is `prefix` itself or `prefix` followed by more subtags,
+/// so that "ko" matches "ko-KR" but not "kok-IN" (Konkani).
+fn matches_locale_prefix(locale: &str, prefix: &str) -> bool {
+  match locale.strip_prefix(prefix) {
+    Some(rest) => rest.is_empty() || rest.starts_with(['-', '_']),
+    None => false,
+  }
 }
 
 /// Retrieves system memory information including total, used, and suggested maximum allocation for Minecraft.
