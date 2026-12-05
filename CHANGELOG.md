@@ -2,6 +2,30 @@
 
 SJMCL follows [Semantic Versioning 2.0.0](http://semver.org/).
 
+## 1.5.0
+
+`2026-12-04`
+
+- 🌟 Add a "Reduce Motion" option to disable UI animations. #2144 @NopeCharon @UNIkeEN
+- 🌟 Support confirming certain modals by pressing Enter. #2145 @NopeCharon @UNIkeEN
+- 🌟 Support checking individual mods for updates and improve information display in the mod update modal. #2150 @NopeCharon
+- 🌟 Support searching for instances in the instance selection menus on the home page and resource download page. #2191 @UNIkeEN
+- 🐛 Fix installation issues with legacy Forge versions and match native libraries to the selected Java architecture. #2107 @xunying123
+- 🐛 Improve Java runtime selection and detection, and fix an issue where Mojang Java could not be downloaded correctly on certain platforms. #2107 @xunying123
+- 🐛 Fix incorrect mod loader lists for Minecraft versions not supported by Fabric or Quilt. #2130 @NopeCharon
+- 🐛 Fix an issue where NeoForge versions for Minecraft 1.21 could not be retrieved. #2142 @SanDiegoPolis
+- 🐛 Hide unsupported Cleanroom versions 0.7.0 and above from the mod loader list. #2149 @CiiLu @UNIkeEN
+- 🐛 Fix an issue where previous check results affected the current check after reopening the mod update modal. #2150 @NopeCharon
+- 🐛 Apply Mojang's patched FreeType dependency for LWJGL on supported platforms to address security issues. #2182 @xunying123 @UNIkeEN
+- 🛠 Introduce a new loading animation based on the launcher icon in certain scenarios. #2180 @NopeCharon @UNIkeEN @RobertZhang0901
+- 🇷🇺 Add Russian language support to the launcher UI. #2136 @CotalorrEE0000 @UNIkeEN
+- 🌐 Fix missing entries and translation errors in multilingual UI text. #2146 @HsxMark
+- 📦 Update multiple frontend and backend dependencies. #2137 #2158 #2160 #2166 #2168 #2174 #2186 #2187 #2189 @CotalorrEE0000 @xunying123 @UNIkeEN @dependabot[bot]
+- 📦 Complete the Spanish localization metadata in the macOS installer. @UNIkeEN
+- Workflow:
+   - Add labels to Issues automatically created by the Rust security audit. #2148 @pangbo13
+   - Add a frontend development preview Skill for reproducing UI issues and reviewing visual changes. #2170 @UNIkeEN
+
 ## 1.4.1
 
 `2026-11-07`
