@@ -1560,7 +1560,22 @@
         "info": "查看信息",
         "update": "检查更新",
         "search": "搜索",
-        "placeholder": "搜索模组..."
+        "placeholder": "搜索模组...",
+        "batch": "批量操作"
+      },
+      "batch": {
+        "deleteDialog": {
+          "title": "删除模组",
+          "content": "确定要删除游戏实例“{{instanceName}}”中选中的 {{count}} 个模组吗？"
+        },
+        "exit": "退出批量操作",
+        "selectAll": "全选",
+        "selectedCount": "已选 {{count}} 项",
+        "toast": {
+          "deleteFailed": "{{count}} 个模组删除失败",
+          "deleteSuccess": "已删除 {{count}} 个模组",
+          "toggleFailed": "{{count}} 个模组状态切换失败"
+        }
       }
     }
   },
