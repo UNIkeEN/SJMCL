@@ -1560,7 +1560,22 @@
         "info": "Сведения о моде",
         "update": "Обновить",
         "search": "Поиск",
-        "placeholder": " Поиск модов..."
+        "placeholder": " Поиск модов...",
+        "batch": "Пакетные операции"
+      },
+      "batch": {
+        "deleteDialog": {
+          "title": "Удалить моды",
+          "content": "Удалить выбранные моды ({{count}}) из игрового экземпляра «{{instanceName}}»?"
+        },
+        "exit": "Выйти из пакетного режима",
+        "selectAll": "Выбрать все",
+        "selectedCount": "Выбрано: {{count}}",
+        "toast": {
+          "deleteFailed": "Не удалось удалить моды: {{count}}",
+          "deleteSuccess": "Удалено модов: {{count}}",
+          "toggleFailed": "Не удалось переключить состояние модов: {{count}}"
+        }
       }
     }
   },
