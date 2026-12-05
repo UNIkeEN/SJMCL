@@ -3,6 +3,7 @@ import en from "./en.json";
 import es from "./es.json";
 import fr from "./fr.json";
 import ja from "./ja.json";
+import ko from "./ko.json";
 import lzh from "./lzh.json";
 import ru from "./ru.json";
 import zh_Hans from "./zh-Hans.json";
@@ -36,6 +37,11 @@ export const localeResources: LocaleResources = {
     translation: ja,
     display_name: "日本語",
     htmlLang: "ja",
+  },
+  ko: {
+    translation: ko,
+    display_name: "한국어",
+    htmlLang: "ko",
   },
   ru: {
     translation: ru,
