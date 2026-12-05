@@ -1,0 +1,3290 @@
+{
+  "AboutSettingsPage": {
+    "about": {
+      "title": "정보",
+      "settings": {
+        "version": {
+          "title": "버전",
+          "foundNew": "새 버전 사용 가능",
+          "checkUpdate": "업데이트 확인",
+          "checkToast": {
+            "loading": "업데이트 확인 중",
+            "up2date": "이미 최신 버전입니다",
+            "error": "업데이트 확인 실패"
+          }
+        },
+        "contributors": {
+          "title": "기여자"
+        },
+        "sourceCode": {
+          "title": "GitHub에서 소스 코드 보기"
+        },
+        "aboutSJMC": {
+          "title": "상하이교통대학교 Minecraft 동아리(SJMC) 소개"
+        }
+      }
+    },
+    "ack": {
+      "title": "감사의 말",
+      "settings": {
+        "bmclapi": {
+          "title": "BMCLAPI",
+          "description": "고속 다운로드 미러를 제공해 주신 @bangbang93 님께 감사드립니다"
+        },
+        "hmcl": {
+          "title": "Hello Minecraft! Launcher",
+          "description": "일부 디자인과 코드 구현은 이 프로젝트를 참고했습니다"
+        },
+        "littleskin": {
+          "title": "LittleSkin",
+          "description": "로그인 과정 설계에 도움을 주신 LittleSkin과 @tnqzh123 님께 감사드립니다"
+        },
+        "mcim": {
+          "title": "mcmod-info-mirror",
+          "description": "모드 정보의 중국어 간체 번역을 제공합니다"
+        },
+        "scl": {
+          "title": "Swift Craft Launcher",
+          "description": "꾸준히 소통하며 서로 영감을 주고받는 SCL 개발자분들께 감사드립니다"
+        },
+        "sinter": {
+          "title": "Sinter",
+          "description": "Windows 및 Linux 플랫폼의 인터페이스 글꼴로 사용되며, SIL 라이선스를 따릅니다"
+        },
+        "skinview3d": {
+          "title": "bs-community / skinview3d",
+          "description": "스킨 미리보기 구성 요소는 이 오픈 소스 프로젝트를 기반으로 하며, MIT 라이선스를 따릅니다"
+        }
+      }
+    },
+    "legalInfo": {
+      "title": "법적 고지",
+      "settings": {
+        "copyright": {
+          "title": "저작권",
+          "description": "Copyright © 2024-2026 SJMCL Team."
+        },
+        "userAgreement": {
+          "title": "사용자 약관",
+          "url": "https://mc.sjtu.cn/sjmcl/en/docs/tos"
+        },
+        "openSourceLicense": {
+          "title": "오픈 소스 라이선스",
+          "description": "GNU General Public License v3.0 및 추가 조항에 따라 배포됩니다."
+        }
+      }
+    }
+  },
+  "AccountsPage": {
+    "button": {
+      "addPlayer": "플레이어 추가",
+      "add3rdPartyServer": "인증 서버 추가",
+      "sourceHomepage": "홈페이지 보기",
+      "deleteServer": "인증 서버 삭제",
+      "importFromOtherLaunchers": "가져오기"
+    },
+    "playerTypeList": {
+      "all": "모든 출처"
+    },
+    "viewTypeList": {
+      "grid": "격자 보기",
+      "list": "목록 보기"
+    }
+  },
+  "AddAndImportInstancePage": {
+    "addAndImportOptions": {
+      "new": {
+        "title": "새 인스턴스 설치",
+        "description": "게임 버전, 로더, 모드를 선택하여 설치합니다"
+      },
+      "modpack": {
+        "title": "모드팩 가져오기",
+        "description": "로컬 파일이나 인터넷에서 모드팩(CurseForge, Modrinth 또는 MultiMC 형식)을 가져옵니다"
+      },
+      "manageDirs": {
+        "title": "게임 디렉터리 관리",
+        "description": "로컬 게임 저장 디렉터리를 관리하여 설치된 인스턴스를 추가합니다"
+      }
+    },
+    "modpackOperations": {
+      "fromdisk": "디스크에서 가져오기",
+      "download": "모드팩 다운로드"
+    },
+    "moreOptions": {
+      "title": "더 보기",
+      "server": {
+        "title": "게임 서버 다운로드",
+        "description": "여러 버전의 게임 서버 파일을 다운로드합니다"
+      }
+    }
+  },
+  "AddAuthServerModal": {
+    "header": {
+      "title": "인증 서버 추가"
+    },
+    "placeholder": {
+      "inputServerUrl": "서버 URL"
+    },
+    "page1": {
+      "serverUrl": "서버 URL",
+      "serverUrlRequired": "서버 URL을 입력해야 합니다"
+    },
+    "page2": {
+      "name": "이름",
+      "serverUrl": "서버 URL"
+    }
+  },
+  "AddDiscoverSourceModal": {
+    "modal": {
+      "header": "데이터 소스 추가"
+    },
+    "label": {
+      "endpointUrl": "엔드포인트 URL"
+    },
+    "placeholder": {
+      "endpointUrl": "엔드포인트 URL"
+    }
+  },
+  "AddGameServerModal": {
+    "header": {
+      "title": "게임 서버 추가"
+    },
+    "serverAddrRequired": "서버 주소를 입력해야 합니다",
+    "label": {
+      "serverAddr": "서버 주소",
+      "serverName": "서버 이름"
+    },
+    "placeholder": {
+      "serverAddr": "서버 주소 입력",
+      "serverName": "Minecraft 서버"
+    }
+  },
+  "AddPlayerModal": {
+    "modal": {
+      "header": "플레이어 추가"
+    },
+    "label": {
+      "playerType": "플레이어 유형"
+    },
+    "offline": {
+      "playerName": {
+        "label": "플레이어 이름",
+        "placeholder": "플레이어 이름",
+        "errorMessage": "영문자, 숫자, 밑줄(_)만 사용할 수 있으며 16자 이내여야 합니다."
+      },
+      "advancedOptions": {
+        "title": "고급 옵션",
+        "uuid": {
+          "label": "UUID",
+          "placeholder": "(SJMCL에서 생성)",
+          "errorMessage": "UUID 형식이 올바르지 않습니다"
+        }
+      }
+    },
+    "3rdparty": {
+      "authServer": {
+        "label": "인증 출처",
+        "selectSource": "인증 출처 선택",
+        "noSource": "추가된 인증 출처가 없습니다.",
+        "addSource": "추가하기"
+      },
+      "email": {
+        "label": "이메일",
+        "placeholder": "이메일"
+      },
+      "emailOrPlayerName": {
+        "label": "이메일 또는 플레이어 이름",
+        "placeholder": "이메일 또는 플레이어 이름"
+      },
+      "password": {
+        "label": "비밀번호",
+        "placeholder": "비밀번호"
+      }
+    },
+    "oauthCommon": {
+      "description": {
+        "start": {
+          "3rdparty": "이 인증 출처는 Yggdrasil Connect 제안을 지원합니다",
+          "microsoft": "Microsoft OAuth 2.0 장치 권한 부여 흐름을 지원합니다"
+        },
+        "next": "계속 버튼을 클릭한 뒤 위의 코드(이미 복사됨)를 입력하세요"
+      },
+      "button": {
+        "start": {
+          "3rdparty": "OAuth 로그인 시작",
+          "microsoft": "Microsoft OAuth 시작"
+        },
+        "next": "계속"
+      }
+    },
+    "button": {
+      "buyMinecraft": "Minecraft 구매",
+      "useOAuthLogin": "OAuth 로그인",
+      "usePasswordLogin": "계정 및 비밀번호 로그인"
+    }
+  },
+  "AlertResourceDependencyModal": {
+    "header": {
+      "title": "의존 리소스가 있습니다"
+    },
+    "description": "필요한 리소스가 모두 설치되어 있는지 확인하거나, 원래 리소스를 계속 다운로드하세요.",
+    "button": {
+      "continue": "원래 리소스 다운로드",
+      "cancel": "취소"
+    },
+    "fallback": {
+      "title": "리소스 ID: {{resourceId}}",
+      "description": "원격에서 이 리소스를 가져오지 못했습니다. 네트워크 연결을 확인하거나 나중에 다시 시도하세요."
+    },
+    "dependencyType": {
+      "required": "필수",
+      "optional": "선택",
+      "incompatible": "호환되지 않음",
+      "embedded": "내장",
+      "tool": "도구",
+      "include": "포함"
+    }
+  },
+  "AllInstancesPage": {
+    "button": {
+      "addAndImport": "추가 및 가져오기",
+      "globalSettings": "전역 게임 설정",
+      "launch": "게임 실행",
+      "sortAndFilter": "정렬 및 필터"
+    },
+    "viewTypeList": {
+      "grid": "격자 보기",
+      "list": "목록 보기"
+    },
+    "sortByTypeList": {
+      "versionAsc": "게임 버전 오름차순",
+      "versionDesc": "게임 버전 내림차순",
+      "name": "인스턴스 이름"
+    },
+    "sortBy": "정렬 기준",
+    "title": "모든 인스턴스"
+  },
+  "AppearanceSettingsPage": {
+    "theme": {
+      "title": "테마",
+      "settings": {
+        "primaryColor": {
+          "title": "런처 기본 색상"
+        },
+        "colorMode": {
+          "title": "색상 모드",
+          "type": {
+            "system": "시스템",
+            "light": "라이트",
+            "dark": "다크"
+          }
+        },
+        "useLiquidGlassDesign": {
+          "title": "리퀴드 글래스 효과",
+          "description": "사용하면 인터페이스 일부에 '리퀴드 글래스' 효과가 적용되며, 성능에 영향을 줄 수 있습니다."
+        },
+        "headNavStyle": {
+          "title": "탐색 모음 스타일",
+          "type": {
+            "standard": "표준",
+            "simplified": "간소화",
+            "adaptive": "자동 조정"
+          }
+        }
+      }
+    },
+    "font": {
+      "title": "글꼴",
+      "settings": {
+        "fontFamily": {
+          "title": "글꼴",
+          "default": "기본값"
+        },
+        "logFontFamily": {
+          "title": "로그 글꼴"
+        },
+        "fontSize": {
+          "title": "글꼴 크기",
+          "small": "가",
+          "large": "가"
+        }
+      }
+    },
+    "background": {
+      "title": "배경",
+      "settings": {
+        "preset": {
+          "title": "기본 제공 이미지"
+        },
+        "custom": {
+          "title": "사용자 지정 이미지",
+          "add": "추가"
+        },
+        "randomCustom": {
+          "title": "사용자 지정 이미지 무작위 표시"
+        },
+        "autoDarken": {
+          "title": "다크 모드에서 배경 어둡게"
+        }
+      },
+      "presetBgList": {
+        "Florwyn": {
+          "name": "Florwyn"
+        },
+        "SJTU-eastgate": {
+          "name": "SJTU 동쪽 정문"
+        }
+      }
+    },
+    "accessibility": {
+      "title": "디스플레이 접근성",
+      "settings": {
+        "invertColors": {
+          "title": "색상 반전"
+        },
+        "enhanceContrast": {
+          "title": "대비 향상"
+        },
+        "reduceMotion": {
+          "title": "동작 줄이기"
+        }
+      }
+    }
+  },
+  "ChangeLoaderModal": {
+    "header": {
+      "modloader": {
+        "title": {
+          "change": "모드 로더 변경",
+          "install": "모드 로더 설치"
+        }
+      },
+      "optifine": {
+        "title": {
+          "change": "OptiFine 변경",
+          "install": "OptiFine 설치"
+        }
+      }
+    },
+    "notSelectedLoader": "선택한 새 로더가 없습니다",
+    "notSelectedOptifine": "선택한 새 OptiFine이 없습니다",
+    "footer": {
+      "installFabricApi": "Fabric API 모드 설치",
+      "installQFAPI": "QFAPI / QSL 모드 설치(사용 가능한 경우)",
+      "reinstall": "다시 설치",
+      "removeCurrentInstallation": "설치 제거"
+    }
+  },
+  "CheckModUpdateModal": {
+    "header": {
+      "title": "모드 업데이트 확인"
+    },
+    "button": {
+      "update": "업데이트",
+      "cancel": "취소"
+    },
+    "label": {
+      "noUpdate": "업데이트가 필요한 모드가 없습니다",
+      "loading": "업데이트 확인 중... {{x}}/{{y}}"
+    },
+    "updateList": {
+      "mod": "모드",
+      "currentVersion": "현재 버전",
+      "latestVersion": "최신 버전",
+      "source": "소스"
+    },
+    "error": {
+      "renameOldMod": "이전 모드 파일의 이름을 바꾸지 못했습니다"
+    }
+  },
+  "ClearDownloadCacheAlertDialog": {
+    "dialog": {
+      "title": "다운로드 캐시 지우기",
+      "content": "다운로드 캐시를 지우시겠습니까? 이 작업은 되돌릴 수 없습니다."
+    }
+  },
+  "ComingSoonSign": {
+    "text": "아직 사용할 수 없는 페이지입니다. 곧 제공될 예정입니다!"
+  },
+  "CopyOrMoveModal": {
+    "modal": {
+      "header": "리소스 복사 또는 이동"
+    },
+    "operation": {
+      "copy": "복사",
+      "move": "이동"
+    },
+    "tag": {
+      "source": "원본"
+    },
+    "content": "{{type}} <b>{{name}}</b>을(를) 다음 위치로",
+    "resourceType": {
+      "Root": "",
+      "ResourcePacks": "리소스 팩",
+      "Saves": "세계",
+      "Schematics": "스키매틱",
+      "ShaderPacks": "셰이더 팩"
+    },
+    "error": {
+      "lackOfArguments": "필요한 매개변수가 없습니다. 개발자에게 코드 확인을 요청하세요"
+    }
+  },
+  "CreateInstanceModal": {
+    "header": {
+      "title": "새 인스턴스 만들기"
+    },
+    "stepper": {
+      "game": "게임 클라이언트",
+      "loader": "게임 로더",
+      "skipped": "건너뜀",
+      "info": "기본 설정"
+    },
+    "footer": {
+      "installFabricApi": "Fabric API 모드 설치",
+      "installQFAPI": "QFAPI / QSL 모드 설치(사용 가능한 경우)"
+    }
+  },
+  "CreateRenamedInstShortcutAlertDialog": {
+    "content": "이 인스턴스의 이름이 최근에 변경되었습니다. 실행 바로 가기를 다시 추가하기 전에 인스턴스 목록을 새로 고치거나 런처를 다시 시작하세요."
+  },
+  "DeleteAuthServerAlertDialog": {
+    "dialog": {
+      "title": "인증 서버 삭제",
+      "content": "인증 서버 \"{{name}}\"을(를) 삭제하시겠습니까? 서버 목록에서 제거됩니다."
+    }
+  },
+  "DeleteGameFriendDialog": {
+    "dialog": {
+      "title": "친구 삭제",
+      "content": "친구 \"{{name}}\"을(를) 삭제하시겠습니까?"
+    }
+  },
+  "DeleteGameServerAlertDialog": {
+    "title": "게임 서버 삭제",
+    "content": "게임 서버 \"{{name}}\"({{addr}})을(를) 삭제하시겠습니까? 영원히 사라집니다! (아주 오랫동안!)"
+  },
+  "DeleteInstanceAlertDialog": {
+    "dialog": {
+      "title": "게임 인스턴스 삭제",
+      "content": "게임 인스턴스 \"{{instanceName}}\"을(를) 삭제하시겠습니까? 영원히 사라집니다! (아주 오랫동안!)",
+      "warning": {
+        "withVerIso": "이 인스턴스는 인스턴스 격리가 활성화되어 있으므로, 삭제하면 세계 데이터 등 관련 파일도 함께 삭제됩니다. 이 데이터를 유지하려면 먼저 옮겨 두세요.",
+        "woVerIso": "이전에 이 인스턴스에서 인스턴스 격리를 사용한 적이 있다면, 옮기지 않은 세계 데이터 등의 파일도 함께 삭제됩니다."
+      }
+    }
+  },
+  "DeleteModAlertDialog": {
+    "dialog": {
+      "title": "모드 삭제",
+      "content": "게임 인스턴스 \"{{instanceName}}\"의 모드 \"{{modName}}\"을(를) 삭제하시겠습니까?"
+    }
+  },
+  "DeletePlayerAlertDialog": {
+    "dialog": {
+      "title": "플레이어 삭제",
+      "content": "플레이어 \"{{name}}\"을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다!"
+    }
+  },
+  "DevToolbar": {
+    "tooltip": "개발 도구 모음"
+  },
+  "DiscoverCommunityNewsPage": {
+    "title": "둘러보기",
+    "noMore": "더 이상 없음",
+    "sources": "소스 관리",
+    "NoSources": "추가된 소스가 없습니다"
+  },
+  "DiscoverHomePage": {
+    "minecraft-news": "Minecraft 뉴스",
+    "community-news": "커뮤니티 뉴스",
+    "hotModpacks": "{{source}} 인기 모드팩"
+  },
+  "DiscoverLayout": {
+    "discoverDomainList": {
+      "search": "검색",
+      "home": "홈",
+      "community-news": "커뮤니티",
+      "minecraft-news": "Minecraft 뉴스",
+      "modpack": "모드팩",
+      "mod": "모드",
+      "world": "세계",
+      "resourcepack": "리소스 팩",
+      "shader": "셰이더 팩",
+      "datapack": "데이터 팩"
+    }
+  },
+  "DiscoverSourcesPage": {
+    "button": {
+      "addSource": "소스 추가",
+      "deleteSource": "삭제"
+    },
+    "tag": {
+      "online": "온라인"
+    }
+  },
+  "DownloadJavaModal": {
+    "header": {
+      "title": "Java 다운로드"
+    },
+    "selector": {
+      "vendor": "공급업체",
+      "version": "버전",
+      "type": "유형"
+    },
+    "warning": {
+      "mojang": "Mojang에서 제공하는 Java 런타임은 SJMCL이 지정된 디렉터리에 설치합니다.",
+      "oracle": "Oracle에서 다운로드하려면 로그인이 필요할 수 있습니다.",
+      "mojangUnavailable": "Mojang은 현재 플랫폼용 Java 런타임을 제공하지 않습니다. 다른 공급업체를 선택하세요."
+    }
+  },
+  "DownloadModpackModal": {
+    "header": {
+      "title": "모드팩 다운로드"
+    }
+  },
+  "DownloadResourceModal": {
+    "header": {
+      "title": "리소스 다운로드"
+    },
+    "resourceTypeList": {
+      "world": "세계",
+      "mod": "모드",
+      "resourcepack": "리소스 팩",
+      "shader": "셰이더 팩",
+      "datapack": "데이터 팩"
+    }
+  },
+  "DownloadSettingPage": {
+    "source": {
+      "title": "다운로드 소스",
+      "settings": {
+        "strategy": {
+          "title": "다운로드 소스 선택 전략",
+          "auto": "자동 선택",
+          "official": "공식 소스 우선",
+          "mirror": "미러 소스 우선"
+        }
+      }
+    },
+    "download": {
+      "title": "다운로드",
+      "settings": {
+        "autoConcurrent": {
+          "title": "동시 스레드 수 자동 선택"
+        },
+        "concurrentCount": {
+          "title": "동시 스레드 수"
+        },
+        "enableSpeedLimit": {
+          "title": "다운로드 속도 제한"
+        },
+        "speedLimitValue": {
+          "title": "속도 제한 설정"
+        }
+      }
+    },
+    "cache": {
+      "title": "캐시",
+      "settings": {
+        "directory": {
+          "title": "다운로드 캐시 디렉터리",
+          "select": "변경"
+        },
+        "clear": {
+          "title": "다운로드 캐시 지우기",
+          "description": "캐시 디렉터리의 모든 파일을 지웁니다. 이미 다운로드한 리소스 파일에는 영향을 주지 않습니다.",
+          "button": "지우기"
+        }
+      }
+    },
+    "proxy": {
+      "title": "프록시",
+      "headExtra": "다시 시작 필요",
+      "settings": {
+        "enabled": {
+          "title": "다운로드에 프록시 사용",
+          "description": "사용하지 않으면 런처가 시스템 프록시를 사용해 리소스를 자동으로 다운로드합니다"
+        }
+      }
+    }
+  },
+  "DownloadSpecificResourceModal": {
+    "title": "리소스 다운로드 - {{name}} - {{source}}",
+    "label": {
+      "all": "전체",
+      "recommendedVersion": "권장 버전",
+      "currentModLoader": "현재 로더"
+    },
+    "releaseType": {
+      "alpha": "알파",
+      "beta": "베타",
+      "release": "릴리스"
+    },
+    "button": {
+      "cancel": "취소",
+      "download": "다운로드",
+      "installToInstance": "인스턴스에 설치",
+      "installToCurrentInstance": "현재 인스턴스에 설치",
+      "install": "설치"
+    }
+  },
+  "DownloadTasksPage": {
+    "title": "다운로드 작업",
+    "button": {
+      "settings": "다운로드 설정",
+      "pause": "일시 정지",
+      "begin": "시작",
+      "retry": "다시 시도",
+      "clearHistory": "기록 지우기"
+    },
+    "label": {
+      "paused": "일시 정지됨",
+      "finalizing": "설치 마무리 중",
+      "completed": "완료됨",
+      "error": "실패",
+      "cancelled": "취소됨"
+    },
+    "task": {
+      "game-client": "게임 클라이언트 {{param}}",
+      "game-client-w-java": "게임 클라이언트 {{param1}} (Java {{param2}} 포함)",
+      "game-server": "게임 서버 {{param}}",
+      "change-mod-loader": "모드 로더 변경 {{param}}",
+      "change-optifine": "셰이더 로더 변경 {{param}}",
+      "mod": "모드",
+      "world": "세계",
+      "resourcepack": "리소스 팩",
+      "shader": "셰이더 팩",
+      "modpack": "모드팩",
+      "modpack-wo-install": "모드팩",
+      "datapack": "데이터 팩",
+      "patch-files": "게임 파일 패치 {{param}}",
+      "mod-update": "모드 업데이트",
+      "retry": "다시 시도",
+      "neoforge-libraries": "NeoForge 라이브러리",
+      "cleanroom-libraries": "Cleanroom 라이브러리",
+      "forge-libraries": "Forge 라이브러리",
+      "optifine-libraries": "OptiFine 라이브러리",
+      "launcher-update": "런처 업데이트",
+      "extension-update": "확장 프로그램 업데이트 {{param1}} {{param2}}",
+      "mojang-java": "Java {{param}} 런타임"
+    }
+  },
+  "Editable": {
+    "edit": "편집",
+    "save": "저장",
+    "cancel": "취소"
+  },
+  "EditGameDirectoryModal": {
+    "header": {
+      "title": {
+        "add": "게임 디렉터리 추가",
+        "edit": "게임 디렉터리 편집"
+      }
+    },
+    "label": {
+      "dirName": "이름",
+      "dirPath": "게임 디렉터리"
+    },
+    "placeholder": {
+      "dirName": "디렉터리 이름",
+      "dirPath": "게임 디렉터리를 선택하세요"
+    },
+    "dialog": {
+      "browse": {
+        "title": "디렉터리 선택"
+      },
+      "addSubDir": {
+        "title": "하위 디렉터리 추가",
+        "body": "인스턴스가 들어 있는 Minecraft 하위 디렉터리를 찾았습니다. 하위 디렉터리를 추가하시겠습니까?",
+        "addOriginDir": "원래 디렉터리 추가",
+        "addSubDir": "하위 디렉터리 추가"
+      }
+    },
+    "toast": {
+      "error": {
+        "title": "게임 디렉터리를 추가하지 못했습니다"
+      }
+    },
+    "errorMessage": {
+      "dirName": {
+        "empty": "디렉터리 이름은 비워 둘 수 없습니다",
+        "tooLong": "디렉터리 이름은 20자를 넘을 수 없습니다",
+        "exist": "이미 있는 디렉터리 이름입니다",
+        "hasInvalidChar": "디렉터리 이름에 사용할 수 없는 문자가 있습니다"
+      },
+      "dirPath": {
+        "exist": "이미 추가된 디렉터리입니다",
+        "invalid": "디렉터리 경로가 올바르지 않습니다"
+      }
+    }
+  },
+  "Empty": {
+    "noData": "데이터 없음"
+  },
+  "EnableExtensionConfirmDialog": {
+    "title": "확장 프로그램 활성화",
+    "body": "<hl>{{author}}</hl>의 확장 프로그램 <hl>{{name}}</hl>(<hl>{{identifier}}</hl>)을(를) 활성화하시겠습니까?",
+    "button": {
+      "enable": "활성화"
+    },
+    "unknownDeveloper": "알 수 없는 개발자"
+  },
+  "Enums": {
+    "chakraColors": {
+      "gray": "회색",
+      "red": "빨강",
+      "orange": "주황",
+      "yellow": "노랑",
+      "green": "초록",
+      "teal": "청록",
+      "blue": "파랑",
+      "cyan": "시안",
+      "purple": "보라",
+      "pink": "분홍"
+    },
+    "ctrlKey": {
+      "linux": "Ctrl",
+      "macos": "Control(⌃)",
+      "windows": "Ctrl"
+    },
+    "ctrlKeyShort": {
+      "linux": "Ctrl",
+      "macos": "⌃",
+      "windows": "Ctrl"
+    },
+    "metaKey": {
+      "linux": "Meta",
+      "macos": "Command(⌘)",
+      "windows": "Win"
+    },
+    "metaKeyShort": {
+      "linux": "Meta",
+      "macos": "⌘",
+      "windows": "Win"
+    },
+    "playerTypes": {
+      "microsoft": "Microsoft",
+      "offline": "오프라인 모드",
+      "3rdparty": "타사 인증",
+      "3rdpartyShort": "타사 인증"
+    },
+    "systemFileManager": {
+      "linux": "파일 관리자",
+      "macos": "Finder",
+      "windows": "파일 탐색기"
+    }
+  },
+  "ExportModpackModal": {
+    "header": {
+      "title": "{{param}}을(를) 모드팩으로 내보내기"
+    },
+    "label": {
+      "exportFormat": "내보내기 형식",
+      "basicInfo": "기본 정보",
+      "modpackName": "모드팩 이름",
+      "modpackVersion": "모드팩 버전",
+      "author": "작성자",
+      "description": "설명",
+      "includedFiles": "포함할 파일",
+      "exportOptions": "내보내기 옵션",
+      "packWithLauncher": "런처와 함께 패키징",
+      "minMemory": "최소 메모리(MiB)",
+      "noCreateRemoteFiles": "원격 파일 사용 안 함",
+      "skipCurseForgeRemoteFiles": "CurseForge 원격 파일 건너뛰기"
+    },
+    "button": {
+      "export": "내보내기"
+    },
+    "error": {
+      "invalidName": "올바른 모드팩 이름을 입력하세요",
+      "invalidVersion": "올바른 버전 번호를 입력하세요",
+      "noFileSelected": "포함할 파일이나 폴더를 하나 이상 선택하세요"
+    },
+    "errorMessage": {
+      "error-1": "이름은 비워 둘 수 없습니다",
+      "error-2": "이름에 사용할 수 없는 문자가 있습니다",
+      "error-3": "이름이 너무 깁니다(최대 255자)"
+    },
+    "fileTreeTranslation": {
+      "mods": "모드",
+      "config": "모드 설정 파일",
+      "shaderpacks": "셰이더",
+      "resourcepacks": "리소스 팩",
+      "optionsTxt": "게임 설정",
+      "saves": "세계"
+    },
+    "tooltip": {
+      "exportFormat": {
+        "Modrinth": "패키지 크기가 더 작으며, 가져올 때 필요한 모드를 목록에 따라 다운로드합니다.",
+        "MultiMC": "주요 런처에서 폭넓게 지원되며, 완전한 인스턴스 형태로 패키징됩니다."
+      }
+    }
+  },
+  "ExtensionContributionWrapper": {
+    "failedToRender": "이 확장 프로그램 콘텐츠를 렌더링하지 못했습니다."
+  },
+  "ExtensionHostContextProvider": {
+    "extensionProvidedDialog": "이 대화 상자는 확장 프로그램 {{name}}에서 제공합니다",
+    "toast": {
+      "activateError": "확장 프로그램 {{name}}을(를) 활성화하지 못했습니다"
+    }
+  },
+  "ExtensionInfoModal": {
+    "label": {
+      "author": "작성자",
+      "description": "설명"
+    }
+  },
+  "ExtensionOpenExternalLinkConfirmDialog": {
+    "title": "외부 링크 열기",
+    "body": "확장 프로그램 {{extension}}이(가) 외부 브라우저에서 {{link}}을(를) 열려고 합니다.",
+    "button": {
+      "open": "열기"
+    }
+  },
+  "ExtensionSettingsDetailPage": {
+    "title": "{{name}} 설정"
+  },
+  "ExtensionSettingsPage": {
+    "alert": "SJMCL은 개인 데이터 처리 방식을 포함한 타사 확장 프로그램의 동작을 통제할 수 없습니다. 신뢰할 수 있는 출처의 확장 프로그램만 설치하고 활성화하세요.",
+    "fileDnD": {
+      "title": "SJMCL 확장 프로그램 설치",
+      "desc": "확장 프로그램 파일 {{fileName}}을(를) SJMCL에 설치합니다"
+    },
+    "installed": "설치된 확장 프로그램",
+    "menu": {
+      "info": "확장 프로그램 정보"
+    },
+    "top": {
+      "settings": {
+        "extensionDocs": {
+          "title": "확장 프로그램 개발 문서",
+          "description": "확장 시스템 소개와 API 문서를 읽고, 스캐폴드로 빠르게 시작해 보세요.",
+          "url": "https://mc.sjtu.cn/sjmcl/en/dev/extension/"
+        },
+        "awesomeExtensions": {
+          "title": "커뮤니티 확장 프로그램 둘러보기",
+          "description": "GitHub에서 커뮤니티가 개발한 확장 프로그램 목록을 살펴보세요.",
+          "url": "https://github.com/SJMC-Dev/awesome-SJMCL-extensions"
+        }
+      }
+    }
+  },
+  "ExtensionUpdateConfirmDialog": {
+    "title": "확장 프로그램 업데이트",
+    "body": "확장 프로그램 {{identifier}}이(가) {{src}}에서 새 버전 {{version}}을(를) 다운로드했습니다. 설치하시겠습니까?"
+  },
+  "FileDnDProvider": {
+    "fileName": "{{fileName}} 외 (총 {{count}}개)"
+  },
+  "GameAdvancedSettingsPage": {
+    "title": "고급 설정",
+    "topWarning": "고급 설정은 숙련된 사용자를 위한 것입니다. 변경하면 게임이 손상될 수 있으니, 무엇을 하는지 정확히 알지 못한다면 수정하지 마세요.",
+    "customCommands": {
+      "title": "사용자 지정 명령",
+      "settings": {
+        "minecraftArgument": {
+          "title": "실행 인수",
+          "placeholder": "기본값"
+        },
+        "precallCommand": {
+          "title": "실행 전 명령",
+          "placeholder": "게임을 실행하기 전에 실행할 명령"
+        },
+        "wrapperLauncher": {
+          "title": "래퍼 명령",
+          "placeholder": "Linux의 \"optirun\"과 같은 추가 래퍼 프로그램을 사용해 실행할 수 있습니다"
+        },
+        "postExitCommand": {
+          "title": "종료 후 명령",
+          "placeholder": "게임이 종료된 후 실행할 명령"
+        }
+      }
+    },
+    "jvm": {
+      "title": "Java VM 옵션",
+      "settings": {
+        "garbageCollector": {
+          "title": "가비지 컬렉터",
+          "desc": "이전 버전의 Java에는 일부 가비지 컬렉터가 포함되어 있지 않을 수 있습니다.",
+          "options": {
+            "auto": "자동(기본값)",
+            "g1gc": "G1GC",
+            "zgc": "ZGC",
+            "shenandoah": "ShenandoahGC",
+            "parallel": "ParallelGC",
+            "serial": "SerialGC"
+          }
+        },
+        "javaPermanentGenerationSpace": {
+          "title": "PermGen 공간",
+          "placeholder": "단위: MiB"
+        },
+        "environmentVariable": {
+          "title": "환경 변수"
+        },
+        "args": {
+          "title": "기타 JVM 인수"
+        }
+      }
+    },
+    "graphics": {
+      "title": "그래픽",
+      "settings": {
+        "api": {
+          "title": "그래픽 API",
+          "default": {
+            "label": "기본값",
+            "desc": "Minecraft와 드라이버의 기본값을 사용합니다."
+          },
+          "opengl": {
+            "label": "OpenGL",
+            "desc": "OpenGL로 렌더링합니다."
+          },
+          "vulkan": {
+            "label": "Vulkan",
+            "desc": "Vulkan으로 렌더링합니다."
+          }
+        },
+        "renderer": {
+          "title": "렌더러 / 드라이버",
+          "default": "기본값",
+          "llvmpipe": "LLVMpipe",
+          "zink": "Zink",
+          "d3d12": "D3D12",
+          "lavapipe": "Lavapipe",
+          "dozen": "Dozen",
+          "nvidia_vulkan": "NVIDIA Vulkan",
+          "nvidia_nvk": "NVK",
+          "amdvlk": "AMDVLK",
+          "amd_radv": "RADV",
+          "intel_vulkan": "Intel Vulkan",
+          "intel_anv": "ANV",
+          "intel_hasvk": "HASVK",
+          "qualcomm": "Qualcomm Vulkan",
+          "turnip": "Turnip",
+          "moltenvk": "MoltenVK",
+          "kosmickrisp": "KosmicKrisp",
+          "powervr": "PowerVR",
+          "panvk": "PanVK",
+          "v3dv": "V3DV"
+        }
+      }
+    },
+    "proxy": {
+      "title": "프록시",
+      "settings": {
+        "enabled": {
+          "title": "게임 프로세스에 프록시 사용",
+          "description": "사용하지 않으면 게임이 시스템 프록시를 자동으로 사용합니다"
+        }
+      }
+    },
+    "workaround": {
+      "title": "문제 해결",
+      "settings": {
+        "noJvmArgs": "기본 Java VM 인수를 추가하지 않음",
+        "gameFileValidatePolicy": {
+          "title": "게임 파일 검사 정책",
+          "disable": "검사 안 함",
+          "normal": "일반 검사",
+          "full": "전체 검사",
+          "disableDesc": "",
+          "normalDesc": "파일이 있는지 확인하고, 누락된 파일을 자동으로 다운로드합니다",
+          "fullDesc": "파일의 SHA1 무결성을 확인하고, 누락된 파일을 자동으로 다운로드합니다(시간이 더 걸립니다)"
+        },
+        "dontCheckJvmValidity": {
+          "title": "Java VM 호환성을 확인하지 않음"
+        },
+        "dontPatchNatives": {
+          "title": "네이티브 라이브러리를 자동으로 교체하지 않음"
+        },
+        "useLwjglUnsafeAgent": {
+          "title": "LWJGL Unsafe Agent 사용",
+          "description": "영향을 받는 Minecraft 버전에서 HMCL의 <hmcl>LWJGL Unsafe Agent</hmcl>를 자동으로 사용해 성능 문제를 해결합니다."
+        },
+        "useCustomAuthlibInjector": {
+          "title": "사용자 지정 Authlib Injector 사용",
+          "description": {
+            "notSet": "사용자 지정 경로가 설정되지 않아 내장 버전을 사용합니다"
+          },
+          "select": "변경"
+        },
+        "useNativeGlfw": {
+          "title": "시스템 GLFW 사용(Linux 전용)"
+        },
+        "useNativeOpenal": {
+          "title": "시스템 OpenAL 사용(Linux 전용)"
+        },
+        "autoCloseGameCrashWindow": {
+          "title": "충돌 알림 창 자동으로 닫기",
+          "disabled": "자동으로 닫지 않음",
+          "tenSeconds": "10초 후 닫기",
+          "thirtySeconds": "30초 후 닫기"
+        }
+      }
+    }
+  },
+  "GameErrorPage": {
+    "title": "게임이 예기치 않게 종료되었습니다. 로그를 확인하거나 도움을 요청하세요.",
+    "basicInfo": {
+      "arch": "아키텍처",
+      "launcherVersion": "런처 버전",
+      "os": "운영 체제"
+    },
+    "gameInfo": {
+      "gameVersion": "Minecraft 버전"
+    },
+    "javaInfo": {
+      "javaVersion": "Java 버전"
+    },
+    "button": {
+      "exportGameInfo": "충돌 보고서 내보내기",
+      "gameLogs": "게임 로그",
+      "help": "도움말"
+    },
+    "autoCloseCountdown": "이 창은 {{seconds}}초 후 자동으로 닫힙니다(창의 아무 곳이나 클릭하면 취소됩니다)",
+    "bottomAlert": "도움을 요청할 때는 이 페이지의 스크린샷 대신 충돌 보고서를 내보내서 보내 주세요.",
+    "helpUrl": "https://mc.sjtu.cn/sjmcl/en/docs/user-group.html",
+    "crashDetails": {
+      "title": "충돌 세부 정보",
+      "OPENJ9": "OpenJ9 JVM은 지원되지 않습니다. HotSpot JVM을 사용하세요.",
+      "NEED_JDK11": "JDK 11 기능이 필요합니다. JDK 11을 선택해 실행하세요.",
+      "TOO_OLD_JAVA": "Java 버전이 너무 오래되었습니다. 최신 Java 버전을 사용하세요.",
+      "JVM_32BIT": "메모리 할당이 32비트 JVM의 한도를 초과했습니다. 시스템이 64비트라면 64비트 Java를 사용하세요.",
+      "GL_OPERATION_FAILURE": "모드, 셰이더 팩, 리소스 팩 또는 텍스처 팩으로 인해 문제가 발생했습니다. 이를 비활성화한 뒤 다시 실행해 보세요.",
+      "OPENGL_NOT_SUPPORTED": "그래픽 드라이버가 OpenGL을 지원하지 않습니다. 그래픽 드라이버를 확인하거나 다른 렌더러를 사용해 보세요.",
+      "GRAPHICS_DRIVER": "그래픽 드라이버 문제로 충돌이 발생했습니다. 그래픽 드라이버를 업데이트하세요.",
+      "MACOS_FAILED_TO_FIND_SERVICE_PORT_FOR_DISPLAY": "Apple Silicon 플랫폼에서 OpenGL 창을 초기화하지 못했습니다.",
+      "OUT_OF_MEMORY": "메모리가 부족합니다. 게임 메모리 할당량을 줄이거나 다른 프로그램을 종료해 보세요.",
+      "MEMORY_EXCEEDED": "메모리 할당이 한도를 초과했습니다. 게임 메모리 할당량을 줄이거나 다른 프로그램을 종료해 보세요.",
+      "RESOLUTION_TOO_HIGH": "해상도가 너무 높습니다. 더 낮은 해상도의 리소스 팩/텍스처 팩을 사용해 보세요.",
+      "JDK_9": "JDK 9 기능이 필요합니다. JDK 9를 선택해 실행하세요.",
+      "MAC_JDK_8U261": "Forge/OptiFine과 Java 간의 충돌로 게임이 중단되었습니다. Forge/OptiFine을 업데이트하거나 Java 8u251 이하 버전을 사용해 보세요.",
+      "FILE_CHANGED": "파일 검증에 실패했습니다. 파일 무결성을 확인하세요.",
+      "NO_SUCH_METHOD_ERROR": "불완전한 코드가 감지되었습니다. 모드가 누락되었거나, 불완전하거나, 호환되지 않을 수 있습니다. 게임과 모드를 다시 설치하거나 도움을 요청하세요.",
+      "NO_CLASS_DEF_FOUND_ERROR": "불완전한 코드가 감지되었습니다. 모드가 누락되었거나, 불완전하거나, 호환되지 않을 수 있습니다. 게임과 모드를 다시 설치하거나 도움을 요청하세요.",
+      "ILLEGAL_ACCESS_ERROR": "모드로 인해 접근 문제가 발생했습니다. {{param1}}을(를) 알고 있다면 해당 모드를 업데이트하거나 제거해 보세요.",
+      "DUPLICATED_MOD": "모드 {{param1}}이(가) 여러 번 설치되어 있습니다. 중복된 모드를 제거한 뒤 다시 시도하세요.",
+      "MOD_RESOLUTION": "모드 의존성 문제가 감지되었습니다. Fabric이 제공한 정보는 다음과 같습니다: {{param1}}",
+      "FORGEMOD_RESOLUTION": "모드 의존성 문제가 감지되었습니다. Forge/NeoForge가 제공한 정보는 다음과 같습니다: {{param1}}",
+      "FORGE_FOUND_DUPLICATE_MODS": "중복된 모드가 감지되었습니다. Forge/NeoForge가 제공한 정보는 다음과 같습니다: {{param1}}",
+      "MOD_RESOLUTION_CONFLICT": "모드 {{param1}}과(와) {{param2}} 사이에 충돌이 있습니다.",
+      "MOD_RESOLUTION_MISSING": "모드 {{param1}}에 필요한 의존성 {{param2}}이(가) 없습니다.",
+      "MOD_RESOLUTION_MISSING_MINECRAFT": "모드 {{param1}}을(를) 실행하려면 Minecraft {{param2}}이(가) 필요합니다.",
+      "MOD_RESOLUTION_COLLECTION": "모드 {{param1}}에 필요한 의존성 {{param2}}이(가) 없습니다.",
+      "FILE_ALREADY_EXISTS": "{{param1}}이(가) 이미 있습니다. 이 파일을 삭제해도 된다고 생각되면 백업한 뒤 삭제하고 다시 시작해 보세요.",
+      "LOADING_CRASHED_FORGE": "모드 {{param1}}({{param2}})에서 오류가 발생했습니다. 이 모드를 삭제하거나 업데이트해 보세요.",
+      "BOOTSTRAP_FAILED": "모드 {{param1}}(으)로 인해 시작 문제가 발생했습니다. 이 모드를 삭제하거나 업데이트해 보세요.",
+      "LOADING_CRASHED_FABRIC": "모드 {{param1}}에서 오류가 발생했습니다. 이 모드를 삭제하거나 업데이트해 보세요.",
+      "FABRIC_VERSION_0_12": "Fabric Loader 0.12 이상은 설치된 모드와 호환되지 않을 수 있습니다. Fabric Loader를 0.11.7로 다운그레이드하세요.",
+      "MODLAUNCHER_8": "Forge 버전과 Java 버전 사이에 충돌이 있습니다. Forge를 36.2.26 이상으로 업데이트하거나, 1.8.0.320 미만의 Java를 사용하세요.",
+      "DEBUG_CRASH": "수동 충돌이 실행되었습니다.",
+      "CONFIG": "모드 {{param1}}의 설정 파일 {{param2}}을(를) 분석하지 못했습니다.",
+      "FABRIC_WARNINGS": "Fabric이 몇 가지 경고 메시지를 제공했습니다: {{param1}}",
+      "ENTITY": "엔티티(유형 {{param1}}, 위치 {{param2}})가 제대로 작동하지 않습니다. MCEdit으로 해당 엔티티를 삭제하거나 관련 모드를 제거해 보세요.",
+      "BLOCK": "블록(유형 {{param1}}, 위치 {{param2}})이 제대로 작동하지 않습니다. MCEdit으로 해당 블록을 삭제하거나 관련 모드를 제거해 보세요.",
+      "UNSATISFIED_LINK_ERROR": "누락된 네이티브 라이브러리: {{param1}}",
+      "OPTIFINE_IS_NOT_COMPATIBLE_WITH_FORGE": "OptiFine이 Forge와 호환되지 않습니다. 최신 OptiFine을 사용하거나 OptiFine을 사용하지 마세요.",
+      "MOD_FILES_ARE_DECOMPRESSED": "모드 파일의 압축이 해제되어 있습니다. 모드 파일 전체를 mods 폴더에 그대로 넣으세요.",
+      "OPTIFINE_CAUSES_THE_WORLD_TO_FAIL_TO_LOAD": "특정 버전에서는 OptiFine으로 인해 세계를 불러오지 못할 수 있습니다.",
+      "TOO_MANY_MODS_LEAD_TO_EXCEEDING_THE_ID_LIMIT": "설치된 모드가 너무 많아 게임의 ID 한도를 초과했습니다. JEID 같은 모드를 설치하거나 일부 대형 모드를 제거해 보세요.",
+      "MODMIXIN_FAILURE": "모드 주입 실패가 감지되었습니다. 모드 호환성을 확인하거나 모드를 교체해 보세요.",
+      "MIXIN_APPLY_MOD_FAILED": "Mixin을 모드 {{param1}}에 적용하지 못했습니다. 이 모드를 삭제하거나 업데이트해 보세요.",
+      "FORGE_ERROR": "Forge/NeoForge가 제공한 오류 메시지는 다음과 같습니다: {{param1}}",
+      "MOD_RESOLUTION0": "일부 모드에서 문제가 감지되었습니다. 로그를 확인해 문제가 있는 모드를 찾으세요.",
+      "FORGE_REPEAT_INSTALLATION": "Forge / NeoForge가 중복 설치된 것이 감지되었습니다. 인스턴스를 삭제하고 직접 다시 설치하세요.",
+      "OPTIFINE_REPEAT_INSTALLATION": "OptiFine이 중복 설치된 것이 감지되었습니다. 인스턴스를 삭제하고 직접 다시 설치하세요.",
+      "JAVA_VERSION_IS_TOO_HIGH": "Java 버전이 너무 높습니다. Java 8 이하 버전을 사용하세요.",
+      "INSTALL_MIXINBOOTSTRAP": "MixinBootstrap이 설치되어 있지 않습니다. MixinBootstrap을 설치한 뒤 다시 시도하세요.",
+      "MOD_NAME": "모드 파일 이름에는 반각 영문자(A-Z, a-z), 숫자(0-9), 하이픈(-), 밑줄(_), 점(.)만 사용해야 합니다. mods 폴더에서 규칙에 맞지 않는 모드 파일의 이름을 모두 변경하세요.",
+      "INCOMPLETE_FORGE_INSTALLATION": "Forge 설치가 완료되지 않았습니다. Forge를 다시 설치해 보세요.",
+      "NIGHT_CONFIG_FIXES": "Night Config 라이브러리에서 문제가 감지되었습니다. Night Config Fixes 모드를 설치하면 도움이 될 수 있습니다.",
+      "SHADERS_MOD": "OptiFine과 Shaders 모드가 모두 설치되어 있습니다. Shaders 모드를 제거하세요.",
+      "RTSS_FOREST_SODIUM": "RTSS는 Sodium과 호환되지 않습니다.",
+      "NATIVE_LIBRARY_ARCH_INCOMPATIBLE": "게임에서 사용하는 일부 네이티브 라이브러리가 시스템 아키텍처와 호환되지 않습니다.",
+      "MAC_DS_STORE": "Mac의 .DS_Store 파일 때문에 인스턴스를 계속 실행할 수 없습니다. 게임 경로에 있는 .DS_Store 파일을 삭제한 뒤 다시 시도하세요.",
+      "LEVEL_DAT_CORRUPTED": "세계 저장 파일 level.dat이 손상되어 인스턴스를 계속 실행할 수 없습니다. 세계를 복구하거나 백업에서 복원해 보세요.",
+      "GL_OUT_OF_MEMORY": "OpenGL 메모리가 부족하여 인스턴스를 계속 실행할 수 없습니다. 게임 해상도를 낮추거나, 셰이더를 끄거나, 다른 프로그램을 종료해 보세요.",
+      "MOD_JAVA_VERSION_MISMATCH": "모드와 Java 버전이 맞지 않아 인스턴스를 계속 실행할 수 없습니다. 모드에 필요한 Java 버전을 확인하세요.",
+      "DUPLICATE_MOD_INSTALLED": "모드가 중복 설치되어 인스턴스를 계속 실행할 수 없습니다. 모드 목록을 확인하고 중복된 모드를 제거하세요.",
+      "MOD_ZIP_CORRUPTED": "모드 zip 파일이 손상되어 인스턴스를 계속 실행할 수 없습니다. 모드를 다시 다운로드해 보세요.",
+      "MOD_INTERNET_ERROR": "모드 다운로드에 실패하여 인스턴스를 계속 실행할 수 없습니다. 네트워크 연결을 확인하거나 프록시를 사용하세요.",
+      "VICS_MODERN_WARFARE_ERROR": "Vic's Modern Warfare 모드 오류로 인스턴스를 계속 실행할 수 없습니다. 모드를 업데이트하거나 제거해 보세요.",
+      "FORGE_LITELOADER_CONFLICT": "Forge와 LiteLoader의 충돌로 인스턴스를 계속 실행할 수 없습니다. LiteLoader를 제거하거나 Forge 버전을 변경해 보세요.",
+      "UNKNOWN": "충돌 원인을 확인할 수 없습니다. 로그에서 자세한 내용을 확인하거나 충돌 보고서를 내보내세요."
+    }
+  },
+  "GameLogPage": {
+    "placeholder": "텍스트로 필터",
+    "revealRawLog": "원본 로그 파일 표시",
+    "clearLogs": "모든 로그 지우기",
+    "scrollToBottom": "맨 아래로 스크롤"
+  },
+  "GameVersionSelector": {
+    "old_beta": "베타",
+    "release": "정식",
+    "snapshot": "스냅샷",
+    "april_fools": "만우절",
+    "searchPlaceholder": "검색"
+  },
+  "General": {
+    "add": "추가",
+    "alert": {
+      "noFullLogin": {
+        "title": "지금은 이 기능을 사용할 수 없습니다",
+        "description": "이 기능을 사용하려면 먼저 Microsoft 계정으로 로그인하세요."
+      }
+    },
+    "browse": "찾아보기",
+    "cancel": "취소",
+    "close": "닫기",
+    "confirm": "확인",
+    "copy": {
+      "text": "복사",
+      "toast": {
+        "success": "클립보드에 복사했습니다",
+        "error": "클립보드에 복사하지 못했습니다"
+      }
+    },
+    "copyOrMove": {
+      "linux": "복사 / 이동",
+      "macos": "복사 / 이동",
+      "windows": "복사 / 이동"
+    },
+    "delete": "삭제",
+    "dialog": {
+      "filterName": {
+        "image": "이미지",
+        "modpack": "모드팩"
+      }
+    },
+    "disable": "비활성화",
+    "dontShowAgain": "다시 표시하지 않음",
+    "download": "다운로드",
+    "edit": "편집",
+    "enable": "활성화",
+    "exit": "종료",
+    "finish": "완료",
+    "import": "가져오기",
+    "launch": "실행",
+    "more": "더 보기",
+    "new": "새 버전",
+    "next": "다음",
+    "notice": "알림",
+    "open": "열기",
+    "openFolder": "폴더 열기",
+    "optional": "선택 사항",
+    "previous": "이전",
+    "refresh": "새로 고침",
+    "revealFile": "{{opener}}에서 보기",
+    "search": "검색",
+    "settings": "설정",
+    "share": {
+      "text": "공유",
+      "toast": {
+        "error": "공유하지 못했습니다"
+      }
+    },
+    "skip": "건너뛰기",
+    "version": {
+      "dev": "개발 버전",
+      "nightly": "나이틀리 빌드",
+      "beta": "베타 버전",
+      "test-build": "테스트 빌드"
+    },
+    "viewOnWiki": "Minecraft Wiki에서 보기"
+  },
+  "GeneralSettingsPage": {
+    "language": {
+      "title": "언어",
+      "settings": {
+        "language": {
+          "title": "언어 (Language)",
+          "communityAck": ""
+        },
+        "resourceTranslation": {
+          "title": "리소스 번역",
+          "description": "중국어 간체에서만 사용할 수 있습니다"
+        },
+        "translatedFilenamePrefix": {
+          "title": "다운로드한 리소스 파일 이름에 번역 접두사 추가",
+          "description": "중국어 간체에서만 사용할 수 있습니다"
+        },
+        "skipFirstScreenOptions": {
+          "title": "인스턴스 언어 자동 설정",
+          "description": "사용하면 새 인스턴스가 런처 언어를 따르며, 게임 내 접근성 설정 화면을 건너뜁니다."
+        }
+      }
+    },
+    "functions": {
+      "title": "기능",
+      "settings": {
+        "discoverPage": {
+          "title": "둘러보기 페이지",
+          "description": "둘러보기 페이지에서 Minecraft 및 커뮤니티 소식을 편리하게 살펴보고, 게임 리소스를 검색하고 다운로드할 수 있습니다.",
+          "on": "켜기",
+          "search-only": "검색만",
+          "off": "숨기기"
+        },
+        "instancesNavType": {
+          "title": "인스턴스 페이지 탐색 방식",
+          "description": "인스턴스 페이지 왼쪽 탐색 표시줄의 표시 여부와 그룹화 방식을 변경합니다.",
+          "instance": "인스턴스별",
+          "directory": "디렉터리별",
+          "tag": "태그별",
+          "hidden": "숨기기"
+        },
+        "launchPageQuickSwitch": {
+          "title": "계정 및 인스턴스 빠른 전환",
+          "description": "사용하면 실행 페이지의 전환 버튼을 클릭할 때 다른 페이지로 이동하지 않고 계정과 인스턴스를 바로 선택할 수 있습니다."
+        },
+        "autoDownloadJava": {
+          "title": "적합한 Java 런타임 자동 다운로드",
+          "description": "사용하면 새 인스턴스를 만들 때 적합한 Java 런타임이 없을 경우 전용 디렉터리에 자동으로 설치합니다"
+        }
+      }
+    },
+    "sync": {
+      "title": "동기화",
+      "settings": {
+        "internetSync": {
+          "title": "인터넷으로 런처 설정 동기화",
+          "import": "가져오기",
+          "export": "내보내기"
+        }
+      }
+    },
+    "advanced": {
+      "title": "고급",
+      "settings": {
+        "openConfigJson": {
+          "title": "런처 설정 파일",
+          "description": "{{opener}}에서 원본 런처 설정 파일을 표시합니다."
+        },
+        "launcherLogDir": {
+          "title": "런처 로그 디렉터리"
+        },
+        "autoPurgeLauncherLogs": {
+          "title": "런처 로그 자동 정리",
+          "description": "30일이 지난 런처 로그 파일을 자동으로 삭제합니다"
+        },
+        "resetAll": {
+          "title": "모든 설정 초기화",
+          "description": "모든 런처 설정을 기본값으로 되돌립니다",
+          "reset": "초기화"
+        }
+      }
+    }
+  },
+  "GlobalGameSettingsPage": {
+    "directories": {
+      "title": "게임 디렉터리",
+      "settings": {
+        "directories": {
+          "special": {
+            "CURRENT_DIR": "현재 디렉터리",
+            "APP_DATA_SUBDIR": "SJMCL 데이터",
+            "OFFICIAL_DIR": "공식 런처"
+          }
+        }
+      },
+      "deleteDialog": {
+        "title": "게임 디렉터리 삭제",
+        "content": "게임 디렉터리 {{dirName}}을(를) 제거하시겠습니까? (SJMCL이 더 이상 이 디렉터리를 검색하지 않지만, 파일은 디스크에 그대로 남습니다.)"
+      },
+      "directoryNotExist": "디렉터리가 존재하지 않습니다. 경로를 다시 추가하세요."
+    },
+    "gameJava": {
+      "title": "게임 Java",
+      "settings": {
+        "autoSelect": {
+          "title": "게임 Java 자동 선택"
+        },
+        "execPath": {
+          "title": "Java 버전 지정"
+        }
+      }
+    },
+    "gameWindow": {
+      "title": "게임 창",
+      "settings": {
+        "resolution": {
+          "title": "게임 해상도",
+          "preset": "프리셋",
+          "switch": "전체 화면",
+          "warning": "해상도가 모니터 한도를 초과할 수 있습니다"
+        },
+        "customTitle": {
+          "title": "사용자 지정 창 제목"
+        },
+        "customInfo": {
+          "title": "사용자 지정 정보",
+          "description": "게임 메인 화면의 왼쪽 아래와 F3 디버그 화면의 왼쪽 위에 표시됩니다(Minecraft 26.1 이전 버전에서만 적용됩니다)."
+        }
+      }
+    },
+    "performance": {
+      "title": "성능",
+      "settings": {
+        "autoMemAllocation": {
+          "title": "메모리 자동 할당"
+        },
+        "maxMemAllocation": {
+          "title": "최대 메모리 할당량"
+        },
+        "memoryUsage": {
+          "title": "메모리 사용량",
+          "description": "사용 중인 메모리 {{usedMemory}}GiB, 게임 할당 {{allocatedMemory}}GiB, 전체 메모리 {{totalMemory}}GiB"
+        },
+        "processPriority": {
+          "title": "프로세스 우선순위",
+          "low": "낮음",
+          "belowNormal": "보통 미만",
+          "normal": "보통",
+          "aboveNormal": "보통 초과",
+          "high": "높음"
+        }
+      }
+    },
+    "versionIsolation": {
+      "settings": {
+        "title": "인스턴스 격리 사용"
+      }
+    },
+    "moreOptions": {
+      "title": "추가 옵션",
+      "settings": {
+        "launcherVisibility": {
+          "title": "런처 표시 방식",
+          "startHidden": "게임 시작 후 런처 숨기기",
+          "runningHidden": "게임 실행 중 런처 숨기기",
+          "always": "런처 항상 표시"
+        },
+        "autoJoinGameServer": {
+          "title": "게임 서버 자동 접속"
+        },
+        "serverUrl": {
+          "title": "서버 주소"
+        },
+        "displayGameLog": {
+          "title": "게임 로그 표시"
+        },
+        "advancedOptions": {
+          "title": "고급 실행 옵션",
+          "button": "고급 옵션 편집"
+        }
+      }
+    },
+    "topWarning": {
+      "specGameConfigWarning": "현재 인스턴스 \"{{instance}}\"에 인스턴스 전용 게임 설정이 사용 중이므로, 이 페이지의 옵션은 이 인스턴스에 적용되지 않습니다. ",
+      "editInstanceSettings": "인스턴스 전용 게임 설정 편집"
+    }
+  },
+  "GuidedTourProvider": {
+    "step1": {
+      "title": "인스턴스 페이지",
+      "content": "여기에서 Minecraft 게임 인스턴스를 추가하고 선택할 수 있으며, 다양한 게임 리소스를 다운로드하고 관리할 수 있습니다."
+    },
+    "step2": {
+      "title": "계정 페이지",
+      "content": "여기에서 계정을 추가하고 플레이할 플레이어를 선택할 수 있습니다."
+    },
+    "step3": {
+      "title": "둘러보기 페이지",
+      "content": "여기에서 Minecraft 및 커뮤니티 소식을 살펴보고, 모드, 맵, 모드팩 등 다양한 관련 리소스를 찾아 다운로드할 수 있습니다.<br/>단축키 <key>{{keyname}}</key> + <key>F</key>로 \"전체 검색\"을 빠르게 열 수도 있습니다."
+    },
+    "step4": {
+      "title": "Minecraft 실행!",
+      "content": "인스턴스와 플레이어를 선택하고 관련 설정을 조정한 다음, 실행 버튼을 클릭해 게임을 즐기세요! 🥳"
+    }
+  },
+  "HeadNavBar": {
+    "navList": {
+      "launch": "실행",
+      "instances": "게임",
+      "accounts": "계정",
+      "discover": "둘러보기",
+      "search": "검색",
+      "settings": "설정"
+    }
+  },
+  "HelpSettingsPage": {
+    "community": {
+      "title": "대학 플레이어 커뮤니티",
+      "settings": {
+        "MUA": {
+          "title": "Minecraft 대학 연합(MUA)",
+          "description": "중국 전역의 대학생 플레이어와 함께 플레이하세요",
+          "url": "https://www.mualliance.cn/en"
+        },
+        "SJMC": {
+          "title": "상하이교통대학교 Minecraft 동아리(SJMC)",
+          "url": "https://mc.sjtu.cn/en/"
+        }
+      }
+    },
+    "minecraft": {
+      "title": "Minecraft",
+      "settings": {
+        "mcWiki": {
+          "title": "Minecraft Wiki",
+          "description": "가장 자세한 Minecraft 백과사전",
+          "url": "https://minecraft.wiki/"
+        },
+        "mcMod": {
+          "title": "MCMod",
+          "description": "중국어 Minecraft 모드 백과사전"
+        },
+        "curseforge": {
+          "title": "CurseForge",
+          "description": "세계 최대의 Minecraft 모드 저장소를 둘러보세요"
+        },
+        "modrinth": {
+          "title": "Modrinth",
+          "description": "오픈 소스 기반의 현대적인 Minecraft 리소스 플랫폼"
+        }
+      }
+    },
+    "top": {
+      "settings": {
+        "LauncherDocs": {
+          "title": "SJMC Launcher 문서",
+          "url": "https://mc.sjtu.cn/sjmcl/en/docs"
+        },
+        "UserGroup": {
+          "title": "사용자 커뮤니티",
+          "description": "QQ 그룹이나 GitHub Discussions에 참여해 문제를 보고하거나, 기능을 요청하거나, 도움을 받으세요",
+          "url": "https://mc.sjtu.cn/sjmcl/en/docs/user-group"
+        }
+      }
+    }
+  },
+  "HomeWidget": {
+    "extraOpMenu": {
+      "moveUp": "이 위젯을 위로 이동",
+      "moveDown": "이 위젯을 아래로 이동",
+      "extensionInfo": "확장 프로그램 정보 보기",
+      "settings": "확장 프로그램 설정 열기"
+    }
+  },
+  "ImportAccountInfoModal": {
+    "header": {
+      "title": "플레이어 및 인증 서버 가져오기"
+    },
+    "launcherName": {
+      "HMCL": "HMCL (3.16+)",
+      "LegacyHMCL": "HMCL (< 3.16)",
+      "MultiMC": "MultiMC"
+    },
+    "launcherDesc": {
+      "HMCL": "Hello Minecraft! Launcher",
+      "LegacyHMCL": "Hello Minecraft! Launcher",
+      "MultiMC": "MultiMC"
+    },
+    "body": {
+      "authServers": "인증 서버",
+      "players": "플레이어"
+    },
+    "footer": {
+      "parentDirHint": "추가된 게임 디렉터리의 상위 경로에서 계정 파일을 찾습니다."
+    },
+    "tooltips": {
+      "existingServer": "주소가 같은 기존 인증 서버 데이터를 덮어씁니다.",
+      "existingPlayer": "UUID가 같은 기존 플레이어 데이터를 덮어씁니다.",
+      "expired": "이 플레이어의 토큰이 만료되어 가져올 수 없습니다."
+    }
+  },
+  "ImportModpackModal": {
+    "header": {
+      "title": "모드팩 가져오기"
+    },
+    "label": {
+      "instanceSettings": "인스턴스 설정",
+      "modpackInfo": "모드팩 정보",
+      "modpackName": "모드팩 이름",
+      "modpackVersion": "모드팩 버전",
+      "author": "작성자",
+      "modLoader": "모드 로더",
+      "gameVersion": "게임 버전"
+    }
+  },
+  "InstanceBasicSettings": {
+    "selectDirectory": "게임 디렉터리 선택"
+  },
+  "InstanceDetailsLayout": {
+    "secMenu": {
+      "createShortcut": "실행 바로 가기 만들기",
+      "exportModPack": "모드팩으로 내보내기",
+      "star": "이 인스턴스에 별표 표시",
+      "unstar": "별표 해제"
+    },
+    "instanceTabList": {
+      "overview": "개요",
+      "worlds": "세계",
+      "mods": "모드",
+      "resourcepacks": "리소스 팩",
+      "schematics": "스키매틱",
+      "shaderpacks": "셰이더 팩",
+      "screenshots": "스크린샷",
+      "settings": "설정"
+    },
+    "button": {
+      "launch": "인스턴스 실행"
+    }
+  },
+  "InstanceIconSelector": {
+    "customize": "아이콘 사용자 지정"
+  },
+  "InstanceMenu": {
+    "label": {
+      "details": "인스턴스 세부 정보",
+      "delete": "삭제"
+    }
+  },
+  "InstanceModsPage": {
+    "fileDnD": {
+      "title": "모드 설치",
+      "desc": "모드 파일 {{fileName}}을(를) 이 인스턴스에 설치합니다"
+    },
+    "modLoaderList": {
+      "title": "모드 로더",
+      "notInstalled": "설치되지 않음",
+      "installed": "설치됨"
+    },
+    "modList": {
+      "title": "모드",
+      "warning": "모드 로더를 찾을 수 없어 이 모드들이 제대로 작동하지 않을 수 있습니다",
+      "menu": {
+        "alert": "호환되지 않을 수 있음",
+        "info": "모드 정보",
+        "update": "업데이트",
+        "search": "검색",
+        "placeholder": " 모드 검색..."
+      }
+    }
+  },
+  "InstanceResourcePacksPage": {
+    "fileDnD": {
+      "title": "리소스 팩 추가",
+      "desc": "리소스 팩 파일 {{fileName}}을(를) 이 인스턴스에 추가합니다"
+    },
+    "resourcePackList": {
+      "title": "전역 리소스 팩"
+    },
+    "serverResPackList": {
+      "title": "서버 리소스 팩"
+    }
+  },
+  "InstanceSchematicsPage": {
+    "fileDnD": {
+      "title": "스키매틱 추가",
+      "desc": "스키매틱 파일 {{fileName}}을(를) 이 인스턴스에 추가합니다"
+    },
+    "schematicList": {
+      "title": "스키매틱"
+    }
+  },
+  "InstanceSettingsPage": {
+    "name": "인스턴스 이름",
+    "description": "인스턴스 설명",
+    "colorTag": "색상 태그",
+    "icon": "인스턴스 아이콘",
+    "applySettings": "다음 인스턴스 전용 설정 적용",
+    "resetSettings": "인스턴스 전용 설정 초기화",
+    "resetSettingsDesc": "다음 인스턴스 전용 설정을 전역 게임 설정으로 되돌립니다.",
+    "reset": "초기화",
+    "errorMessage": {
+      "error-1": "인스턴스 이름은 비워 둘 수 없습니다",
+      "error-2": "인스턴스 이름이 올바르지 않습니다",
+      "error-3": "인스턴스 이름이 너무 깁니다"
+    },
+    "tipsToGlobal": {
+      "content": "이 인스턴스는 전용 설정을 사용하지 않습니다. <toGlobal>전역 게임 설정으로 이동</toGlobal>"
+    }
+  },
+  "InstanceShaderPacksPage": {
+    "fileDnD": {
+      "title": "셰이더 팩 추가",
+      "desc": "셰이더 팩 파일 {{fileName}}을(를) 이 인스턴스에 추가합니다"
+    },
+    "shaderLoaderList": {
+      "title": "로더",
+      "notInstalled": "설치되지 않음"
+    },
+    "shaderPackList": {
+      "title": "셰이더 팩"
+    }
+  },
+  "InstanceWidgets": {
+    "basicInfo": {
+      "title": "기본 정보",
+      "gameVersion": "버전",
+      "playTime": "플레이 시간"
+    },
+    "screenshots": {
+      "title": "스크린샷"
+    },
+    "mods": {
+      "title": "모드",
+      "summary": "모드 {{totalMods}}개, {{enabledMods}}개 활성화됨",
+      "manage": "관리"
+    },
+    "lastPlayed": {
+      "title": "최근 플레이",
+      "continuePlaying": "계속하기"
+    },
+    "more": {
+      "title": "더 보기"
+    }
+  },
+  "InstanceWorldsPage": {
+    "fileDnD": {
+      "title": "세계 추가",
+      "desc": "세계 파일 {{fileName}}을(를) 이 인스턴스에 추가합니다"
+    },
+    "worldList": {
+      "title": "세계",
+      "lastPlayedAt": "마지막 플레이:",
+      "difficulty": {
+        "peaceful": "평화로움",
+        "easy": "쉬움",
+        "normal": "보통",
+        "hard": "어려움",
+        "hardcore": "하드코어"
+      },
+      "gamemode": {
+        "survival": "서바이벌 모드",
+        "creative": "크리에이티브 모드",
+        "adventure": "모험 모드",
+        "spectator": "관전 모드"
+      },
+      "gamemodeDesc": ", {{gamemode}}",
+      "difficultyDesc": " (난이도: {{difficulty}})",
+      "viewLevelData": "세계 데이터 보기",
+      "launch": "이 세계 플레이"
+    },
+    "serverList": {
+      "title": "서버",
+      "players": "플레이어",
+      "tag": {
+        "online": "온라인",
+        "offline": "오프라인"
+      },
+      "launch": "이 서버에서 플레이"
+    }
+  },
+  "InstancesView": {
+    "clearSearch": "검색 지우기",
+    "searchPlaceholder": "인스턴스 검색..."
+  },
+  "IntelligenceSettingsPage": {
+    "title": "SJMCL Intelligence",
+    "description": "AI 모델을 런처와 Minecraft 플레이 경험에 통합합니다.",
+    "mcpServer": {
+      "title": "MCP 서비스",
+      "headExtra": "다시 시작 필요",
+      "settings": {
+        "enabled": {
+          "title": "런처 MCP 서비스",
+          "description": "로컬 MCP 서비스를 사용해 외부 에이전트 애플리케이션을 연결하고 런처를 자동으로 제어합니다."
+        },
+        "docs": {
+          "title": "사용 안내",
+          "description": "런처를 외부 에이전트 애플리케이션(Claude, Cherry Studio 등)에 연결하는 방법을 알아보세요.",
+          "url": "https://mc.sjtu.cn/sjmcl/en/docs/intelligence/launcher-mcp"
+        },
+        "port": {
+          "title": "포트",
+          "description": "런처 MCP 서비스가 사용하는 고정 로컬 포트입니다."
+        }
+      }
+    }
+  },
+  "JavaSettingsPage": {
+    "javaList": {
+      "title": "Java 관리",
+      "download": "Java 다운로드",
+      "add": "Java 추가",
+      "remove": "이 Java 제거"
+    },
+    "toast": {
+      "addSuccess": {
+        "title": "Java를 추가했습니다",
+        "description": "Java가 추가되었습니다"
+      },
+      "addFailed": {
+        "title": "Java를 추가하지 못했습니다",
+        "invalid": "올바른 Java 실행 파일이 아니거나 현재 플랫폼과 호환되지 않습니다",
+        "duplicated": "이미 추가된 경로입니다"
+      }
+    },
+    "confirmDelete": {
+      "title": "Java 삭제",
+      "description": "이 Java를 제거하시겠습니까? (SJMCL이 더 이상 이 디렉터리를 검색하지 않지만, 파일은 디스크에 그대로 남습니다.)"
+    }
+  },
+  "LanguageMenu": {
+    "localeName": {
+      "en": "영어",
+      "es": "스페인어",
+      "fr": "프랑스어",
+      "ja": "일본어",
+      "ko": "",
+      "ru": "러시아어",
+      "lzh": "고전 중국어(문언문)",
+      "zh-Hans": "중국어(간체)",
+      "zh-Hant": "중국어(번체)"
+    }
+  },
+  "LastExitedAbnormallyDialog": {
+    "dialog": {
+      "title": "이전 실행이 비정상적으로 종료됨",
+      "content": "지난번 실행 중 SJMCL이 비정상적으로 종료되었습니다. 로그를 <community>커뮤니티</community>에 보내거나 <github>GitHub</github>에 이슈를 올려 도움을 받을 수 있습니다.",
+      "viewLog": "로그 보기"
+    }
+  },
+  "LaunchPage": {
+    "button": {
+      "launch": "게임 실행",
+      "instanceSettings": "인스턴스 설정"
+    },
+    "SwitchButton": {
+      "tooltip": {
+        "switchPlayer": "플레이어 전환",
+        "addPlayer": "플레이어 추가",
+        "switchInstance": "게임 인스턴스 전환",
+        "addInstance": "게임 인스턴스 추가"
+      }
+    },
+    "Text": {
+      "noSelectedPlayer": "선택된 플레이어 없음",
+      "noSelectedGame": "선택된 게임 인스턴스 없음"
+    }
+  },
+  "LaunchProcessModal": {
+    "header": {
+      "title": "게임 실행 - {{name}}"
+    },
+    "step": {
+      "selectSuitableJRE": "적합한 Java 런타임 선택",
+      "validateGameFiles": "게임 및 의존성 파일 검사",
+      "validateSelectedPlayer": "플레이어 자격 증명 확인",
+      "launchGame": "게임이 실행되기를 기다리는 중"
+    },
+    "toast": {
+      "noSelectedPlayer": "먼저 플레이어를 추가하고 선택하세요",
+      "noSelectedInstance": "먼저 게임 인스턴스를 추가하고 선택하세요"
+    }
+  },
+  "LoaderSelector": {
+    "stable": "안정",
+    "beta": "베타",
+    "releaseDate": "{{date}} 출시",
+    "notCompatibleWith": "{{item}}과(와) 호환되지 않음",
+    "noVersionSelected": "선택된 버전 없음"
+  },
+  "MainLayout": {
+    "fileDnD": {
+      "title": "모드팩 가져오기",
+      "desc": "모드팩 파일 {{fileName}}을(를) SJMCL로 가져옵니다"
+    }
+  },
+  "ManageSkinModal": {
+    "skinManage": "스킨 관리",
+    "default": "기본값",
+    "steve": "Steve",
+    "alex": "Alex",
+    "upload": "로컬 스킨 선택",
+    "skin": "스킨",
+    "cape": "망토",
+    "model": {
+      "label": "모델",
+      "default": "기본",
+      "slim": "슬림"
+    }
+  },
+  "ManualAddJavaPathModal": {
+    "modal": {
+      "header": "Java 추가"
+    },
+    "label": {
+      "javaPath": "Java 경로"
+    },
+    "placeholder": {
+      "javaPath": "Java 실행 파일 경로를 입력하거나 선택하세요"
+    }
+  },
+  "MCVersionNumberHelper": {
+    "content": "2026년부터 Minecraft는 새로운 버전 번호 체계를 도입합니다. 버전 번호는 기존의 1.x 방식 대신 출시 연도로 시작합니다(예: 26.1).",
+    "linkText": "공식 글 읽기",
+    "url": "https://www.minecraft.net/en-us/article/minecraft-new-version-numbering-system"
+  },
+  "MemoryStatusProgress": {
+    "title": "메모리 상태",
+    "info": "{{used}} / {{total}} GiB 사용 중",
+    "label": {
+      "now": "사용 중",
+      "maxAllocation": "Minecraft 최대 할당량"
+    }
+  },
+  "MenuSelector": {
+    "selectedCount": "{{count}}개 선택됨"
+  },
+  "MicrosoftFriendsModal": {
+    "title": "Microsoft 계정 {{name}}의 Minecraft 친구",
+    "placeholder": {
+      "playerName": "친구로 추가할 플레이어 이름을 입력하세요"
+    },
+    "group": {
+      "requests": "요청",
+      "friends": "친구"
+    },
+    "request": {
+      "incoming": "받은 친구 요청",
+      "outgoing": "보낸 친구 요청"
+    },
+    "button": {
+      "add": "추가",
+      "accept": "수락",
+      "decline": "거절",
+      "revoke": "취소",
+      "remove": "친구 삭제",
+      "xboxSettings": "XBOX 설정"
+    },
+    "empty": {
+      "requests": "요청 없음",
+      "friends": "친구 없음"
+    },
+    "status": {
+      "INVITED": "회원님을 세계에 초대했습니다",
+      "ONLINE": "온라인",
+      "PLAYING_OFFLINE": "오프라인으로 플레이 중",
+      "PLAYING_REALMS": "Realms에서 플레이 중",
+      "PLAYING_SERVER": "서버에서 플레이 중",
+      "PLAYING_HOSTED_SERVER": "LAN 세계 호스팅 중",
+      "OFFLINE": "오프라인"
+    }
+  },
+  "NoSuitableJavaDialog": {
+    "title": "이 인스턴스에 적합한 Java 런타임을 찾을 수 없습니다",
+    "body": "이 인스턴스에 사용할 수 있는 적합한 Java 런타임이 없습니다. \"확인\"을 클릭해 Java 관리 페이지를 열고 Java를 직접 추가하거나 다운로드하세요."
+  },
+  "NotFoundPage": {
+    "text": "페이지를 찾을 수 없습니다. {{seconds}}초 후 실행 페이지로 이동합니다..."
+  },
+  "NotifyNewVersionModal": {
+    "title": "새 버전 사용 가능"
+  },
+  "OptionItemGroup": {
+    "button": {
+      "loadMore": "더 불러오기 (+{{left}})",
+      "showAll": "모두 표시 (+{{left}})"
+    }
+  },
+  "PingTestPage": {
+    "PingServerList": {
+      "title": "서비스 연결 테스트",
+      "offline": "오프라인",
+      "bmclapi": "BMCLAPI",
+      "curseforge": "CurseForge",
+      "modrinth": "Modrinth",
+      "mojang": "Mojang",
+      "forge": "Forge",
+      "fabric": "Fabric",
+      "neoforge": "NeoForge",
+      "authlibInjector": "Authlib Injector",
+      "github": "GitHub",
+      "sjmclapi": "SJMC Launcher API"
+    }
+  },
+  "PlayerMenu": {
+    "label": {
+      "friends": "친구",
+      "manageSkin": "스킨 관리",
+      "viewSkin": "스킨 보기",
+      "delete": "삭제",
+      "copyUUID": "UUID 복사"
+    },
+    "toast": {
+      "refreshing": "플레이어 정보를 새로 고치는 중",
+      "deleting": "플레이어를 삭제하는 중"
+    }
+  },
+  "ProxySettingsGroup": {
+    "type": {
+      "title": "프록시 유형"
+    },
+    "host": {
+      "title": "호스트"
+    },
+    "port": {
+      "title": "포트"
+    }
+  },
+  "ReLoginPlayerModal": {
+    "modal": {
+      "title": "다시 로그인"
+    },
+    "label": {
+      "user": "사용자 이름",
+      "password": "비밀번호"
+    },
+    "placeholder": {
+      "password": "비밀번호"
+    },
+    "button": {
+      "login": "로그인"
+    }
+  },
+  "RemoveModLoaderDialog": {
+    "dialog": {
+      "title": "모드 로더 제거",
+      "content": "{{instanceName}}에 설치된 {{type}} {{version}}을(를) 제거하시겠습니까? 모드가 작동하지 않을 수 있습니다."
+    }
+  },
+  "RemoveOptifineDialog": {
+    "dialog": {
+      "title": "OptiFine 제거",
+      "content": "{{instanceName}}에 설치된 OptiFine {{version}}을(를) 제거하시겠습니까? 셰이더 팩이 작동하지 않을 수 있습니다."
+    }
+  },
+  "ResetConfigConfirmDialog": {
+    "title": "런처 설정 초기화",
+    "body": "모든 런처 설정이 기본값으로 초기화됩니다. 계속하시겠습니까?"
+  },
+  "ResetInstanceConfigConfirmDialog": {
+    "title": "인스턴스 설정 초기화",
+    "body": "이 인스턴스의 전용 게임 설정이 현재 전역 설정으로 초기화됩니다. 계속하시겠습니까?"
+  },
+  "ResourceDownloader": {
+    "label": {
+      "source": "소스",
+      "gameVer": "게임 버전",
+      "tag": "유형",
+      "sortBy": "정렬 기준",
+      "name": "이름"
+    },
+    "button": {
+      "search": "검색"
+    },
+    "modTagList": {
+      "CurseForge": {
+        "All": "전체",
+        "Addons": "애드온",
+        "Adventure and RPG": "모험 및 RPG",
+        "API and Library": "API 및 라이브러리",
+        "Applied Energistics 2": "Applied Energistics 2",
+        "Armor, Tools, and Weapons": "갑옷, 도구 및 무기",
+        "Automation": "자동화",
+        "Biomes": "생물 군계",
+        "Blood Magic": "Blood Magic",
+        "Buildcraft": "Buildcraft",
+        "Bug Fixes": "버그 수정",
+        "Cosmetic": "꾸미기",
+        "CraftTweaker": "CraftTweaker",
+        "Create": "Create",
+        "Dimensions": "차원",
+        "Education": "교육",
+        "Energy": "에너지",
+        "Energy, Fluid, and Item Transport": "에너지, 유체 및 아이템 운송",
+        "Farming": "농사",
+        "Food": "음식",
+        "Forestry": "Forestry",
+        "Galacticraft": "Galacticraft",
+        "Genetics": "유전학",
+        "Industrial Craft": "Industrial Craft",
+        "Integrated Dynamics": "Integrated Dynamics",
+        "KubeJS": "KubeJS",
+        "Magic": "마법",
+        "Map and Information": "지도 및 정보",
+        "MCreator": "MCreator",
+        "Miscellaneous": "기타",
+        "Mobs": "몹",
+        "Ores and Resources": "광석 및 자원",
+        "Performance": "성능",
+        "Player Transport": "플레이어 이동",
+        "Processing": "가공",
+        "Redstone": "레드스톤",
+        "Server Utility": "서버",
+        "Skyblock": "스카이블록",
+        "Storage": "저장",
+        "Structures": "구조물",
+        "Technology": "기술",
+        "Thaumcraft": "Thaumcraft",
+        "Thermal Expansion": "Thermal Expansion",
+        "Tinker's Construct": "Tinker's Construct",
+        "Twilight Forest": "Twilight Forest",
+        "Twitch Integration": "Twitch 연동",
+        "Utility & QoL": "유틸리티 및 편의성",
+        "World Gen": "세계 생성",
+        "Auxiliary": "보조",
+        "World": "세계"
+      },
+      "Modrinth": {
+        "All": "전체",
+        "adventure": "모험",
+        "cursed": "기묘함",
+        "decoration": "장식",
+        "economy": "경제",
+        "equipment": "장비",
+        "food": "음식",
+        "game-mechanics": "게임 메커니즘",
+        "library": "라이브러리",
+        "magic": "마법",
+        "management": "관리",
+        "minigame": "미니게임",
+        "mobs": "몹",
+        "optimization": "최적화",
+        "social": "소셜",
+        "storage": "저장",
+        "technology": "기술",
+        "transportation": "운송",
+        "utility": "유틸리티",
+        "worldgen": "세계 생성"
+      }
+    },
+    "worldTagList": {
+      "CurseForge": {
+        "All": "전체",
+        "Types": "유형",
+        "Adventure": "모험",
+        "Creation": "창작",
+        "Game Map": "게임 맵",
+        "Modded World": "모드 세계",
+        "Parkour": "파쿠르",
+        "Puzzle": "퍼즐",
+        "Survival": "서바이벌"
+      }
+    },
+    "resourcepackTagList": {
+      "CurseForge": {
+        "All": "전체",
+        "Resolution": "해상도",
+        "16x": "16x",
+        "32x": "32x",
+        "64x": "64x",
+        "128x": "128x",
+        "256x": "256x",
+        "512x and Higher": "512x 이상",
+        "Styles": "스타일",
+        "Animated": "애니메이션",
+        "Special": "특수",
+        "Data Packs": "데이터 팩",
+        "Font Packs": "글꼴 팩",
+        "Medieval": "중세",
+        "Miscellaneous": "기타",
+        "Mod Support": "모드 지원",
+        "Modern": "현대",
+        "Photo Realistic": "사실적",
+        "Steampunk": "스팀펑크",
+        "Traditional": "전통"
+      },
+      "Modrinth": {
+        "All": "전체",
+        "Resolution": "해상도",
+        "8x-": "8x 이하",
+        "16x": "16x",
+        "32x": "32x",
+        "64x": "64x",
+        "128x": "128x",
+        "256x": "256x",
+        "512x+": "512x 이상",
+        "Styles": "스타일",
+        "audio": "오디오",
+        "blocks": "블록",
+        "core-shaders": "코어 셰이더",
+        "entities": "엔티티",
+        "environment": "환경",
+        "equipment": "장비",
+        "fonts": "글꼴",
+        "gui": "GUI",
+        "items": "아이템",
+        "locale": "언어",
+        "models": "모델",
+        "combat": "전투",
+        "cursed": "기묘함",
+        "decoration": "장식",
+        "modded": "모드용",
+        "realistic": "사실적",
+        "simplistic": "단순함",
+        "themed": "테마",
+        "tweaks": "조정",
+        "utility": "유틸리티",
+        "vanilla-like": "바닐라 스타일"
+      }
+    },
+    "shaderTagList": {
+      "CurseForge": {
+        "All": "전체",
+        "Styles": "스타일",
+        "Fantasy": "판타지",
+        "Realistic": "사실적",
+        "Vanilla": "바닐라"
+      },
+      "Modrinth": {
+        "All": "전체",
+        "Styles": "스타일",
+        "cartoon": "카툰",
+        "cursed": "기묘함",
+        "fantasy": "판타지",
+        "realistic": "사실적",
+        "semi-realistic": "반실사풍",
+        "vanilla-like": "바닐라 스타일",
+        "atmosphere": "대기",
+        "bloom": "블룸",
+        "colored-lighting": "컬러 조명",
+        "foliage": "식물",
+        "path-tracing": "경로 추적",
+        "pbr": "PBR",
+        "reflections": "반사",
+        "shadows": "그림자",
+        "potato": "저사양",
+        "performance": "성능 영향",
+        "low": "낮음",
+        "medium": "중간",
+        "high": "높음",
+        "screenshot": "스크린샷용"
+      }
+    },
+    "modpackTagList": {
+      "CurseForge": {
+        "All": "전체",
+        "Styles": "스타일",
+        "Adventure and RPG": "모험 및 RPG",
+        "Combat / PvP": "전투 / PvP",
+        "Exploration": "탐험",
+        "Extra Large": "초대형",
+        "FTB Official Pack": "FTB 공식 팩",
+        "Hardcore": "하드코어",
+        "Horror": "공포",
+        "Magic": "마법",
+        "Map Based": "맵 기반",
+        "Mini Game": "미니게임",
+        "Multiplayer": "멀티플레이",
+        "Quests": "퀘스트",
+        "Sci-Fi": "SF",
+        "Skyblock": "스카이블록",
+        "Small / Light": "소형 / 경량",
+        "Tech": "기술",
+        "Vanilla+": "바닐라+"
+      },
+      "Modrinth": {
+        "All": "전체",
+        "styles": "스타일",
+        "adventure": "모험",
+        "challenging": "도전",
+        "combat": "전투",
+        "kitchen-sink": "종합",
+        "lightweight": "경량",
+        "magic": "마법",
+        "multiplayer": "멀티플레이",
+        "optimization": "최적화",
+        "quests": "퀘스트",
+        "technology": "기술"
+      }
+    },
+    "datapackTagList": {
+      "CurseForge": {
+        "All": "전체",
+        "Styles": "스타일",
+        "Magic": "마법",
+        "Miscellaneous": "기타",
+        "Fantasy": "판타지",
+        "Mod Support": "모드 지원",
+        "Tech": "기술",
+        "Library": "라이브러리",
+        "Utility": "유틸리티",
+        "Adventure": "모험"
+      },
+      "Modrinth": {
+        "All": "전체",
+        "styles": "스타일",
+        "adventure": "모험",
+        "cursed": "기묘함",
+        "decoration": "장식",
+        "economy": "경제",
+        "equipment": "장비",
+        "food": "음식",
+        "game-mechanics": "게임 메커니즘",
+        "library": "라이브러리",
+        "magic": "마법",
+        "management": "관리",
+        "minigame": "미니게임",
+        "mobs": "몹",
+        "optimization": "최적화",
+        "social": "소셜",
+        "storage": "저장",
+        "technology": "기술",
+        "transportation": "운송",
+        "utility": "유틸리티",
+        "worldgen": "세계 생성"
+      }
+    },
+    "sortByList": {
+      "CurseForge": {
+        "Popularity": "인기순",
+        "Latest update": "업데이트순",
+        "Creation date": "생성일순",
+        "Total downloads": "다운로드순",
+        "A-Z": "A-Z"
+      },
+      "Modrinth": {
+        "relevance": "관련성순",
+        "downloads": "다운로드순",
+        "follows": "팔로워순",
+        "newest": "게시일순",
+        "updated": "업데이트순"
+      }
+    },
+    "versionList": {
+      "All": "전체"
+    }
+  },
+  "RestartForUpdateConfirmDialog": {
+    "title": "런처 업데이트",
+    "body": "새 버전을 다운로드했습니다. 업데이트를 완료하려면 SJMCL을 다시 시작하세요.",
+    "bodyWinInstaller": "새 버전을 다운로드했습니다. 설치를 클릭하면 SJMCL이 종료되고 설치 프로그램이 실행됩니다.",
+    "button": {
+      "restart": "다시 시작",
+      "install": "설치",
+      "later": "나중에"
+    }
+  },
+  "RevealConfigJsonConfirmDialog": {
+    "body": "원본 런처 설정 파일은 신중하게 편집하세요. 형식이 잘못되면 기존 설정이 사라지거나 런처가 제대로 작동하지 않을 수 있습니다."
+  },
+  "ScreenshotPreviewModal": {
+    "menu": {
+      "setAsBg": "런처 배경으로 설정",
+      "share": "공유"
+    }
+  },
+  "SelectInstanceModal": {
+    "header": {
+      "title": "인스턴스 선택",
+      "titleForLaunch": "실행할 인스턴스 선택"
+    }
+  },
+  "SelectPlayerModal": {
+    "header": {
+      "title": "플레이어 선택",
+      "titleForAdd": "추가할 새 플레이어 선택",
+      "titleForLaunch": "플레이할 플레이어 선택"
+    }
+  },
+  "Services": {
+    "config": {
+      "retrieveLauncherConfig": {
+        "error": {
+          "title": "런처 설정을 가져오지 못했습니다"
+        }
+      },
+      "updateLauncherConfig": {
+        "error": {
+          "title": "런처 설정을 업데이트하지 못했습니다"
+        }
+      },
+      "resetLauncherConfig": {
+        "success": "런처 설정을 초기화했습니다",
+        "error": {
+          "title": "런처 설정을 초기화하지 못했습니다"
+        }
+      },
+      "exportLauncherConfig": {
+        "success": "런처 설정을 내보냈습니다",
+        "error": {
+          "title": "런처 설정을 내보내지 못했습니다",
+          "description": {
+            "FETCH_ERROR": "메타 서버에 연결하지 못했습니다"
+          }
+        }
+      },
+      "importLauncherConfig": {
+        "success": "런처 설정을 가져왔습니다",
+        "error": {
+          "title": "런처 설정을 가져오지 못했습니다",
+          "description": {
+            "FETCH_ERROR": "메타 서버에 연결하지 못했습니다",
+            "INVALID_CODE": "코드가 올바르지 않습니다",
+            "CODE_EXPIRED": "코드가 만료되었습니다",
+            "VERSION_MISMATCH": "런처 버전이 일치하지 않습니다"
+          }
+        }
+      },
+      "retrieveCustomBackgroundList": {
+        "success": "사용자 지정 배경 목록을 가져왔습니다",
+        "error": {
+          "title": "사용자 지정 배경 목록을 가져오지 못했습니다"
+        }
+      },
+      "addCustomBackground": {
+        "success": "사용자 지정 배경을 추가했습니다",
+        "error": {
+          "title": "사용자 지정 배경을 추가하지 못했습니다"
+        }
+      },
+      "deleteCustomBackground": {
+        "success": "사용자 지정 배경을 삭제했습니다",
+        "error": {
+          "title": "사용자 지정 배경을 삭제하지 못했습니다"
+        }
+      },
+      "retrieveJavaList": {
+        "error": {
+          "title": "설치된 Java 목록을 가져오지 못했습니다"
+        }
+      },
+      "validateJava": {
+        "error": {
+          "title": "Java를 검증하지 못했습니다",
+          "description": {
+            "JAVA_EXEC_INVALID": "Java 실행 파일이 올바르지 않습니다"
+          }
+        }
+      },
+      "fetchMojangJavaVersions": {
+        "error": {
+          "title": "사용 가능한 Mojang Java 버전을 가져오지 못했습니다",
+          "description": {
+            "FETCH_ERROR": "Mojang Java 런타임 목록을 가져올 수 없습니다. 네트워크 연결을 확인하세요."
+          }
+        }
+      },
+      "downloadMojangJava": {
+        "error": {
+          "title": "Mojang Java 런타임을 다운로드하지 못했습니다",
+          "description": {
+            "DOWNLOAD_ENGINE_ERROR": "다운로드 엔진이 작업을 완료하지 못했습니다",
+            "FETCH_ERROR": "Mojang Java 런타임 목록을 가져올 수 없습니다. 네트워크 연결을 확인하세요.",
+            "MOJANG_JAVA_UNAVAILABLE": "Mojang은 현재 플랫폼용 이 Java 버전을 제공하지 않습니다. 다른 공급업체를 선택하거나 Java를 직접 추가하세요."
+          }
+        }
+      },
+      "checkGameDirectory": {
+        "error": {
+          "title": "게임 디렉터리가 올바르지 않습니다",
+          "description": {
+            "GAME_DIR_ALREADY_ADDED": "이미 추가된 디렉터리입니다",
+            "GAME_DIR_NOT_EXIST": "디렉터리가 존재하지 않습니다"
+          }
+        }
+      },
+      "clearDownloadCache": {
+        "success": "다운로드 캐시를 지웠습니다",
+        "error": {
+          "title": "다운로드 캐시를 지우지 못했습니다",
+          "description": {
+            "HAS_ACTIVE_DOWNLOAD_TASKS": "진행 중인 다운로드 작업이 있습니다.",
+            "FILE_DELETION_FAILED": "파일을 삭제하지 못했습니다. 파일이 사용 중일 수 있습니다.",
+            "DOWNLOAD_ENGINE_ERROR": "다운로드 엔진이 작업을 완료하지 못했습니다"
+          }
+        }
+      },
+      "downloadLauncherUpdate": {
+        "error": {
+          "title": "런처 업데이트를 다운로드하지 못했습니다",
+          "description": {
+            "DOWNLOAD_ENGINE_ERROR": "다운로드 엔진이 작업을 완료하지 못했습니다"
+          }
+        }
+      }
+    },
+    "account": {
+      "retrievePlayerList": {
+        "error": {
+          "title": "플레이어 목록을 가져오지 못했습니다"
+        }
+      },
+      "addPlayerOffline": {
+        "success": "오프라인 플레이어를 추가했습니다",
+        "error": {
+          "title": "오프라인 플레이어를 추가하지 못했습니다",
+          "description": {
+            "DUPLICATE": "이미 있는 플레이어입니다",
+            "FULL_LOGIN_UNAVAILABLE": "이 기능을 사용하려면 먼저 Microsoft 계정으로 로그인하세요.",
+            "INVALID": "UUID가 올바르지 않습니다",
+            "TEXTURE_ERROR": "플레이어 텍스처를 가져올 수 없습니다"
+          }
+        }
+      },
+      "fetchOAuthCode": {
+        "error": {
+          "title": "인증 코드를 가져오지 못했습니다",
+          "description": {
+            "NETWORK_ERROR": "서버에 연결할 수 없습니다",
+            "PARSE_ERROR": "서버가 잘못된 형식의 데이터를 반환했습니다",
+            "INVALID": "플레이어 유형이 올바르지 않습니다",
+            "NOT_FOUND": "서버가 존재하지 않습니다"
+          }
+        }
+      },
+      "addPlayerOAuth": {
+        "success": "플레이어를 추가했습니다",
+        "error": {
+          "title": "플레이어를 추가하지 못했습니다",
+          "description": {
+            "DUPLICATE": "이미 있는 플레이어입니다",
+            "FULL_LOGIN_UNAVAILABLE": "이 기능을 사용하려면 먼저 Microsoft 계정으로 로그인하세요.",
+            "NETWORK_ERROR": "서버에 연결할 수 없습니다",
+            "PARSE_ERROR": "서버가 잘못된 형식의 데이터를 반환했습니다",
+            "NOT_FOUND": "인증 서버가 존재하지 않습니다",
+            "CANCELLED": "OAuth 로그인이 취소되었습니다",
+            "INVALID": "서버 유형이 올바르지 않습니다",
+            "NO_MINECRAFT_PROFILE": "Minecraft 프로필을 찾을 수 없습니다",
+            "XSTS_BANNED": "계정이 XBOX 서비스에서 차단되었습니다",
+            "XSTS_PARENTAL_RESTRICTION": "자녀 보호 설정으로 인해 계정이 차단되었습니다",
+            "XSTS_NO_XBOX_ACCOUNT": "Microsoft 계정이 XBOX 계정에 연결되어 있지 않습니다. minecraft.net에서 설정하세요",
+            "XSTS_TERMS_NOT_ACCEPTED": "계속하려면 XBOX 서비스 약관에 동의해야 합니다",
+            "XSTS_REGION_BANNED": "XBOX Live를 사용할 수 없는 국가 또는 지역의 계정입니다",
+            "XSTS_CHILD_ACCOUNT": "미성년자 계정이므로 보호자의 동의가 필요합니다. family.microsoft.com에서 승인하세요",
+            "XSTS_UNKNOWN_ERROR": "알 수 없는 XSTS 인증 오류가 발생했습니다"
+          }
+        }
+      },
+      "reloginPlayerOAuth": {
+        "success": "다시 로그인했습니다",
+        "error": {
+          "title": "다시 로그인하지 못했습니다",
+          "description": {
+            "NOT_FOUND": "플레이어가 존재하지 않습니다",
+            "EXPIRED": "액세스 토큰이 만료되었습니다. 다시 로그인하세요",
+            "PARSE_ERROR": "서버가 잘못된 형식의 데이터를 반환했습니다",
+            "NETWORK_ERROR": "서버에 연결하지 못했습니다",
+            "INVALID": "플레이어 유형이 올바르지 않습니다",
+            "CANCELLED": "OAuth 재로그인이 취소되었습니다",
+            "NO_MINECRAFT_PROFILE": "Minecraft 프로필을 찾을 수 없습니다",
+            "XSTS_BANNED": "계정이 XBOX 서비스에서 차단되었습니다",
+            "XSTS_PARENTAL_RESTRICTION": "자녀 보호 설정으로 인해 계정이 차단되었습니다",
+            "XSTS_NO_XBOX_ACCOUNT": "Microsoft 계정이 XBOX 계정에 연결되어 있지 않습니다. minecraft.net에서 설정하세요",
+            "XSTS_TERMS_NOT_ACCEPTED": "계속하려면 XBOX 서비스 약관에 동의해야 합니다",
+            "XSTS_REGION_BANNED": "XBOX Live를 사용할 수 없는 국가 또는 지역의 계정입니다",
+            "XSTS_CHILD_ACCOUNT": "미성년자 계정이므로 보호자의 동의가 필요합니다. family.microsoft.com에서 승인하세요",
+            "XSTS_UNKNOWN_ERROR": "알 수 없는 XSTS 인증 오류가 발생했습니다"
+          }
+        }
+      },
+      "addPlayer3rdPartyPassword": {
+        "success": "플레이어를 추가했습니다",
+        "error": {
+          "title": "플레이어를 추가하지 못했습니다",
+          "description": {
+            "DUPLICATE": "이미 있는 플레이어입니다",
+            "FULL_LOGIN_UNAVAILABLE": "이 기능을 사용하려면 먼저 Microsoft 계정으로 로그인하세요.",
+            "NETWORK_ERROR": "서버에 연결할 수 없습니다",
+            "PARSE_ERROR": "서버가 잘못된 형식의 데이터를 반환했습니다",
+            "INVALID": "계정 또는 비밀번호가 올바르지 않습니다",
+            "NOT_FOUND": "서버가 존재하지 않습니다",
+            "EXPIRED": "액세스 토큰이 만료되었습니다. 다시 로그인하세요"
+          }
+        }
+      },
+      "reloginPlayer3rdPartyPassword": {
+        "success": "다시 로그인했습니다",
+        "error": {
+          "title": "다시 로그인하지 못했습니다",
+          "description": {
+            "NOT_FOUND": "플레이어가 존재하지 않습니다",
+            "EXPIRED": "액세스 토큰이 만료되었습니다. 다시 로그인하세요",
+            "PARSE_ERROR": "서버가 잘못된 형식의 데이터를 반환했습니다",
+            "NETWORK_ERROR": "서버에 연결하지 못했습니다",
+            "INVALID": "계정 또는 비밀번호가 올바르지 않습니다"
+          }
+        }
+      },
+      "addPlayerFromSelection": {
+        "success": "플레이어를 추가했습니다",
+        "error": {
+          "title": "플레이어를 추가하지 못했습니다",
+          "description": {
+            "DUPLICATE": "이미 있는 플레이어입니다",
+            "FULL_LOGIN_UNAVAILABLE": "이 기능을 사용하려면 먼저 Microsoft 계정으로 로그인하세요.",
+            "NETWORK_ERROR": "서버에 연결하지 못했습니다",
+            "PARSE_ERROR": "서버가 잘못된 형식의 데이터를 반환했습니다",
+            "EXPIRED": "액세스 토큰이 만료되었습니다. 다시 로그인하세요"
+          }
+        }
+      },
+      "updatePlayerSkinOfflinePreset": {
+        "success": "플레이어 스킨을 업데이트했습니다",
+        "error": {
+          "title": "플레이어 스킨을 업데이트하지 못했습니다",
+          "description": {
+            "NOT_FOUND": "플레이어가 존재하지 않습니다",
+            "INVALID": "플레이어 유형이 올바르지 않습니다",
+            "TEXTURE_ERROR": "플레이어 텍스처를 가져올 수 없습니다"
+          }
+        }
+      },
+      "updatePlayerSkinOfflineLocal": {
+        "success": "플레이어 스킨을 업데이트했습니다",
+        "error": {
+          "title": "플레이어 스킨을 업데이트하지 못했습니다",
+          "description": {
+            "NOT_FOUND": "플레이어가 존재하지 않습니다",
+            "INVALID": "플레이어 유형이 올바르지 않습니다",
+            "TEXTURE_ERROR": "플레이어 텍스처를 가져올 수 없습니다"
+          }
+        }
+      },
+      "deletePlayer": {
+        "success": "플레이어를 삭제했습니다",
+        "error": {
+          "title": "플레이어를 삭제하지 못했습니다",
+          "description": {
+            "NOT_FOUND": "플레이어가 존재하지 않습니다"
+          }
+        }
+      },
+      "refreshPlayer": {
+        "success": "플레이어 정보를 새로 고쳤습니다",
+        "error": {
+          "title": "플레이어 정보를 새로 고치지 못했습니다",
+          "description": {
+            "NOT_FOUND": "플레이어가 존재하지 않습니다",
+            "EXPIRED": "액세스 토큰이 만료되었습니다. 다시 로그인하세요",
+            "PARSE_ERROR": "서버가 잘못된 형식의 데이터를 반환했습니다",
+            "NETWORK_ERROR": "서버에 연결하지 못했습니다",
+            "INVALID": "플레이어 유형이 올바르지 않습니다"
+          }
+        }
+      },
+      "retrieveMicrosoftFriendList": {
+        "success": "친구 목록을 가져왔습니다",
+        "error": {
+          "title": "Microsoft 친구 목록을 가져오지 못했습니다",
+          "description": {
+            "NOT_FOUND": "플레이어가 존재하지 않습니다",
+            "INVALID": "현재 플레이어는 Microsoft 계정이 아닙니다",
+            "EXPIRED": "액세스 토큰이 만료되었습니다. 다시 로그인하세요",
+            "PARSE_ERROR": "서버가 잘못된 형식의 데이터를 반환했습니다",
+            "NETWORK_ERROR": "Minecraft 서비스에 연결하지 못했습니다",
+            "FORBIDDEN": "이 계정은 친구 기능을 사용할 수 없습니다",
+            "TOO_MANY_REQUESTS": "요청이 너무 많습니다. 나중에 다시 시도하세요",
+            "SERVICE_UNAVAILABLE": "Minecraft 서비스를 일시적으로 사용할 수 없습니다"
+          }
+        }
+      },
+      "updateMicrosoftFriend": {
+        "success": "친구 관계를 업데이트했습니다",
+        "error": {
+          "title": "Microsoft 친구 관계를 업데이트하지 못했습니다",
+          "description": {
+            "NOT_FOUND": "플레이어가 존재하지 않습니다",
+            "INVALID": "친구 작업 매개변수가 올바르지 않습니다",
+            "EXPIRED": "액세스 토큰이 만료되었습니다. 다시 로그인하세요",
+            "PARSE_ERROR": "서버가 잘못된 형식의 데이터를 반환했습니다",
+            "NETWORK_ERROR": "Minecraft 서비스에 연결하지 못했습니다",
+            "FORBIDDEN": "지금은 친구를 추가할 수 없습니다. 본인과 상대 플레이어의 관련 계정 설정을 확인하세요",
+            "TOO_MANY_REQUESTS": "요청이 너무 많습니다. 나중에 다시 시도하세요",
+            "SERVICE_UNAVAILABLE": "Minecraft 서비스를 일시적으로 사용할 수 없습니다",
+            "UNKNOWN_PROFILE": "대상 플레이어가 존재하지 않습니다",
+            "CANNOT_ADD_SELF": "자기 자신을 친구로 추가할 수 없습니다",
+            "DUPLICATED_PROFILES": "중복된 친구 작업 요청입니다"
+          }
+        }
+      },
+      "retrieveAuthServerList": {
+        "error": {
+          "title": "서버 목록을 가져오지 못했습니다"
+        }
+      },
+      "fetchAuthServer": {
+        "error": {
+          "title": "인증 서버 정보를 가져오지 못했습니다",
+          "description": {
+            "DUPLICATE": "이미 추가된 서버입니다",
+            "INVALID": "서버 URL이 올바르지 않습니다",
+            "NOT_FOUND": "서버가 존재하지 않습니다"
+          }
+        }
+      },
+      "addAuthServer": {
+        "success": "인증 서버를 추가했습니다",
+        "error": {
+          "title": "인증 서버를 추가하지 못했습니다",
+          "description": {
+            "DUPLICATE": "이미 추가된 서버입니다",
+            "INVALID": "서버 URL이 올바르지 않습니다",
+            "NOT_FOUND": "서버가 존재하지 않습니다"
+          }
+        }
+      },
+      "deleteAuthServer": {
+        "success": "인증 서버를 삭제했습니다",
+        "error": {
+          "title": "인증 서버를 삭제하지 못했습니다",
+          "description": {
+            "NOT_FOUND": "인증 서버가 존재하지 않습니다"
+          }
+        }
+      },
+      "retrieveOtherLauncherAccountInfo": {
+        "error": {
+          "title": "외부 계정 정보를 가져오지 못했습니다",
+          "description": {
+            "NOT_FOUND": "외부 계정 정보 파일을 읽지 못했습니다."
+          }
+        }
+      },
+      "importExternalAccountInfo": {
+        "success": "외부 플레이어와 인증 서버를 가져왔습니다",
+        "error": {
+          "title": "외부 플레이어와 인증 서버를 가져오지 못했습니다"
+        }
+      }
+    },
+    "launch": {
+      "selectSuitableJRE": {
+        "error": {
+          "title": "적합한 JRE를 선택하지 못했습니다",
+          "description": {
+            "INSTANCE_NOT_FOUND_BY_ID": "인스턴스 ID가 존재하지 않습니다",
+            "NO_SUITABLE_JAVA": "적합한 Java 버전을 찾을 수 없습니다",
+            "SELECTED_JAVA_UNAVAILABLE": "직접 선택한 Java 런타임이 제거되었거나 사용할 수 없습니다"
+          }
+        }
+      },
+      "validateGameFiles": {
+        "error": {
+          "title": "게임 파일을 검증하지 못했습니다",
+          "description": {
+            "MOD_LOADER_NOT_INSTALLED": "모드 로더 설치가 완료되지 않았습니다",
+            "OPTIFINE_NOT_INSTALLED": "OptiFine 설치가 완료되지 않았습니다",
+            "INSTANCE_NOT_FOUND_BY_ID": "인스턴스 ID가 존재하지 않습니다",
+            "GAME_FILES_INCOMPLETE": "게임 파일이 불완전합니다",
+            "LAUNCHING_STATE_NOT_FOUND": "실행 상태를 찾을 수 없습니다",
+            "DOWNLOAD_ENGINE_ERROR": "다운로드 엔진이 작업을 완료하지 못했습니다"
+          }
+        }
+      },
+      "validateSelectedPlayer": {
+        "error": {
+          "title": "플레이어를 검증하지 못했습니다",
+          "description": {
+            "NOT_FOUND": "플레이어가 존재하지 않습니다",
+            "EXPIRED": "액세스 토큰이 만료되었습니다. 다시 로그인하세요",
+            "NETWORK_ERROR": "서버에 연결하지 못했습니다",
+            "PARSE_ERROR": "서버가 잘못된 형식의 데이터를 반환했습니다",
+            "AUTHLIB_INJECTOR_NOT_READY": "Authlib-Injector를 다운로드하지 못했습니다. 인터넷 연결을 확인하세요",
+            "SAVE_ERROR": "Authlib-Injector를 저장하지 못했습니다",
+            "LAUNCHING_STATE_NOT_FOUND": "실행 상태를 찾을 수 없습니다"
+          }
+        }
+      },
+      "launchGame": {
+        "error": {
+          "title": "게임을 실행하지 못했습니다",
+          "description": {
+            "LAUNCHING_STATE_NOT_FOUND": "실행 상태를 찾을 수 없습니다",
+            "AUTH_SERVER_NOT_FOUND": "인증 서버를 찾을 수 없습니다"
+          }
+        }
+      }
+    },
+    "resource": {
+      "fetchGameVersionList": {
+        "error": {
+          "title": "게임 버전 목록을 가져오지 못했습니다",
+          "description": {
+            "PARSE_ERROR": "서버가 잘못된 형식의 데이터를 반환했습니다",
+            "NETWORK_ERROR": "서버에 연결하지 못했습니다"
+          }
+        }
+      },
+      "fetchGameVersionSpecific": {
+        "error": {
+          "title": "게임 버전 메타데이터를 가져오지 못했습니다",
+          "description": {
+            "PARSE_ERROR": "서버가 잘못된 형식의 데이터를 반환했습니다",
+            "NETWORK_ERROR": "서버에 연결하지 못했습니다",
+            "CLIENT_VERSION_NOT_FOUND": "요청한 게임 버전이 존재하지 않습니다"
+          }
+        }
+      },
+      "fetchModLoaderVersionList": {
+        "error": {
+          "title": "모드 로더 버전 목록을 가져오지 못했습니다",
+          "description": {
+            "PARSE_ERROR": "서버가 잘못된 형식의 데이터를 반환했습니다",
+            "NETWORK_ERROR": "서버에 연결하지 못했습니다",
+            "NO_DOWNLOAD_API": "사용 가능한 다운로드 방식이 없습니다. 인터넷 연결을 확인하세요"
+          }
+        }
+      },
+      "fetchOptiFineVersionList": {
+        "error": {
+          "title": "OptiFine 버전 목록을 가져오지 못했습니다",
+          "description": {
+            "NETWORK_ERROR": "서버에 연결하지 못했습니다"
+          }
+        }
+      },
+      "fetchResourceListByName": {
+        "error": {
+          "title": "리소스 목록을 가져오지 못했습니다",
+          "description": {
+            "PARSE_ERROR": "서버가 잘못된 형식의 데이터를 반환했습니다",
+            "NETWORK_ERROR": "서버에 연결하지 못했습니다",
+            "NO_DOWNLOAD_API": "사용 가능한 다운로드 방식이 없습니다. 인터넷 연결을 확인하세요"
+          }
+        }
+      },
+      "fetchResourceVersionPacks": {
+        "error": {
+          "title": "리소스 버전 목록을 가져오지 못했습니다",
+          "description": {
+            "PARSE_ERROR": "서버가 잘못된 형식의 데이터를 반환했습니다",
+            "NETWORK_ERROR": "서버에 연결하지 못했습니다",
+            "NO_DOWNLOAD_API": "사용 가능한 다운로드 방식이 없습니다. 인터넷 연결을 확인하세요"
+          }
+        }
+      },
+      "downloadGameServer": {
+        "error": {
+          "title": "게임 서버를 다운로드하지 못했습니다",
+          "description": {
+            "PARSE_ERROR": "서버가 잘못된 형식의 데이터를 반환했습니다",
+            "NETWORK_ERROR": "서버에 연결하지 못했습니다",
+            "DOWNLOAD_ENGINE_ERROR": "다운로드 엔진이 작업을 완료하지 못했습니다"
+          }
+        }
+      },
+      "fetchRemoteResourceByLocal": {
+        "error": {
+          "title": "원격 리소스를 가져오지 못했습니다",
+          "description": {
+            "PARSE_ERROR": "서버가 잘못된 형식의 데이터를 반환했습니다",
+            "NETWORK_ERROR": "서버에 연결하지 못했습니다",
+            "NO_DOWNLOAD_API": "사용 가능한 다운로드 방식이 없습니다. 인터넷 연결을 확인하세요"
+          }
+        }
+      },
+      "updateMods": {
+        "error": {
+          "title": "최신 모드를 다운로드하지 못했습니다",
+          "description": {
+            "PARSE_ERROR": "서버가 잘못된 형식의 데이터를 반환했습니다",
+            "NETWORK_ERROR": "서버에 연결하지 못했습니다",
+            "FILE_OPERATION_ERROR": "이전 모드 파일의 이름을 바꾸지 못했습니다",
+            "DOWNLOAD_ENGINE_ERROR": "다운로드 엔진이 작업을 완료하지 못했습니다"
+          }
+        }
+      }
+    },
+    "instance": {
+      "retrieveInstanceList": {
+        "error": {
+          "title": "게임 인스턴스 목록을 가져오지 못했습니다",
+          "description": {
+            "INVALID_NAME_ERROR": "인스턴스 이름이 올바르지 않습니다",
+            "INVALID_SOURCE_PATH": "원본 경로가 올바르지 않습니다",
+            "CONFLICT_NAME_ERROR": "이미 있는 인스턴스 이름입니다",
+            "FILE_MOVE_FAILED": "인스턴스 파일을 이동하지 못했습니다"
+          }
+        }
+      },
+      "createInstance": {
+        "error": {
+          "title": "인스턴스 다운로드 작업을 만들지 못했습니다",
+          "description": {
+            "CONFLICT_NAME_ERROR": "이미 있는 인스턴스 이름입니다",
+            "FOLDER_CREATION_FAILED": "대상 폴더를 만들지 못했습니다",
+            "FILE_CREATION_FAILED": "대상 파일을 만들지 못했습니다",
+            "NETWORK_ERROR": "서버에 연결하지 못했습니다",
+            "CLIENT_JSON_PARSE_ERROR": "인스턴스 버전 정보를 분석하지 못했습니다",
+            "ASSET_INDEX_PARSE_ERROR": "에셋 인덱스를 분석하지 못했습니다",
+            "DOWNLOAD_ENGINE_ERROR": "다운로드 엔진이 작업을 완료하지 못했습니다",
+            "FETCH_ERROR": "Mojang Java 런타임 목록을 가져올 수 없습니다. 네트워크 연결을 확인하세요.",
+            "MOJANG_JAVA_UNAVAILABLE": "Mojang은 현재 플랫폼용 이 Java 버전을 제공하지 않습니다. 다른 공급업체를 선택하거나 Java를 직접 추가하세요."
+          }
+        }
+      },
+      "updateInstanceConfig": {
+        "error": {
+          "title": "인스턴스 설정을 업데이트하지 못했습니다",
+          "description": {
+            "INSTANCE_NOT_FOUND_BY_ID": "인스턴스 ID가 존재하지 않습니다",
+            "NOT_FOUND": "인스턴스를 찾을 수 없습니다"
+          }
+        }
+      },
+      "retrieveInstanceGameConfig": {
+        "error": {
+          "title": "인스턴스 게임 설정을 가져오지 못했습니다",
+          "description": {
+            "INSTANCE_NOT_FOUND_BY_ID": "인스턴스 ID가 존재하지 않습니다"
+          }
+        }
+      },
+      "resetInstanceGameConfig": {
+        "success": "인스턴스 게임 설정을 초기화했습니다",
+        "error": {
+          "title": "인스턴스 게임 설정을 초기화하지 못했습니다",
+          "description": {
+            "INSTANCE_NOT_FOUND_BY_ID": "인스턴스 ID가 존재하지 않습니다",
+            "SAVE_ERROR": "인스턴스 설정을 저장하지 못했습니다"
+          }
+        }
+      },
+      "retrieveInstanceSubdirPath": {
+        "error": {
+          "title": "인스턴스 디렉터리 경로를 가져오지 못했습니다",
+          "description": {
+            "INSTANCE_NOT_FOUND_BY_ID": "인스턴스 ID가 존재하지 않거나 유형 오류가 있습니다"
+          }
+        }
+      },
+      "deleteInstance": {
+        "success": "인스턴스를 삭제했습니다",
+        "error": {
+          "title": "인스턴스를 삭제하지 못했습니다",
+          "description": {
+            "INSTANCE_NOT_FOUND_BY_ID": "인스턴스 ID가 존재하지 않습니다"
+          }
+        }
+      },
+      "renameInstance": {
+        "error": {
+          "title": "인스턴스 이름을 바꾸지 못했습니다",
+          "description": {
+            "INSTANCE_NOT_FOUND_BY_ID": "인스턴스 ID가 존재하지 않습니다",
+            "CONFLICT_NAME_ERROR": "같은 이름의 인스턴스가 이미 있습니다",
+            "INVALID_NAME_ERROR": "인스턴스 이름이 올바르지 않습니다",
+            "INVALID_SOURCE_PATH": "원본 경로가 올바르지 않습니다",
+            "FILE_MOVE_FAILED": "인스턴스 파일을 이동하지 못했습니다"
+          }
+        }
+      },
+      "copyResourcesToInstances": {
+        "success": "리소스를 복사했습니다",
+        "error": {
+          "title": "리소스를 복사하지 못했습니다",
+          "description": {
+            "INSTANCE_NOT_FOUND_BY_ID": "인스턴스 ID가 존재하지 않거나 유형 오류가 있습니다",
+            "INVALID_SOURCE_PATH": "원본 경로가 올바르지 않습니다",
+            "ZIP_FILE_PROCESS_FAILED": "zip 파일을 처리하지 못했습니다",
+            "FILE_COPY_FAILED": "파일 복사 명령을 실행하지 못했습니다",
+            "FOLDER_CREATION_FAILED": "대상 폴더를 만들지 못했습니다"
+          }
+        }
+      },
+      "moveResourceToInstance": {
+        "success": "리소스를 이동했습니다",
+        "error": {
+          "title": "리소스를 이동하지 못했습니다",
+          "description": {
+            "INSTANCE_NOT_FOUND_BY_ID": "인스턴스 ID가 존재하지 않거나 유형 오류가 있습니다",
+            "INVALID_SOURCE_PATH": "원본 경로가 올바르지 않습니다",
+            "FILE_MOVE_FAILED": "파일 이동 명령을 실행하지 못했습니다",
+            "FOLDER_CREATION_FAILED": "대상 폴더를 만들지 못했습니다"
+          }
+        }
+      },
+      "retrieveWorldList": {
+        "error": {
+          "title": "세계 목록을 가져오지 못했습니다"
+        }
+      },
+      "retrieveGameServerList": {
+        "error": {
+          "title": "게임 서버 목록을 가져오지 못했습니다",
+          "description": {
+            "SERVER_NBT_READ_ERROR": "servers.dat 파일이 손상되었을 수 있습니다"
+          }
+        }
+      },
+      "addGameServer": {
+        "success": "게임 서버를 추가했습니다",
+        "error": {
+          "title": "게임 서버를 추가하지 못했습니다",
+          "description": {
+            "INSTANCE_NOT_FOUND_BY_ID": "인스턴스 ID가 존재하지 않습니다",
+            "FILE_OPERATION_ERROR": "서버 정보를 쓰지 못했습니다",
+            "DUPLICATE_SERVER": "이미 있는 서버입니다"
+          }
+        }
+      },
+      "deleteGameServer": {
+        "success": "게임 서버를 삭제했습니다",
+        "error": {
+          "title": "게임 서버를 삭제하지 못했습니다",
+          "description": {
+            "INSTANCE_NOT_FOUND_BY_ID": "인스턴스 ID가 존재하지 않습니다",
+            "FILE_OPERATION_ERROR": "서버 정보를 쓰지 못했습니다",
+            "SERVER_NOT_FOUND": "서버를 찾을 수 없습니다"
+          }
+        }
+      },
+      "retrieveLocalModList": {
+        "error": {
+          "title": "로컬 모드 목록을 가져오지 못했습니다",
+          "description": {
+            "INSTANCE_NOT_FOUND_BY_ID": "인스턴스 ID가 존재하지 않습니다"
+          }
+        }
+      },
+      "retrieveResourcePackList": {
+        "error": {
+          "title": "리소스 팩 목록을 가져오지 못했습니다"
+        }
+      },
+      "retrieveServerResourcePackList": {
+        "error": {
+          "title": "서버 리소스 팩 목록을 가져오지 못했습니다"
+        }
+      },
+      "retrieveSchematicList": {
+        "error": {
+          "title": "스키매틱 목록을 가져오지 못했습니다"
+        }
+      },
+      "retrieveShaderPackList": {
+        "error": {
+          "title": "셰이더 팩 목록을 가져오지 못했습니다"
+        }
+      },
+      "retrieveScreenshotList": {
+        "error": {
+          "title": "스크린샷 목록을 가져오지 못했습니다"
+        }
+      },
+      "toggleModByExtension": {
+        "error": {
+          "title": "모드 상태를 전환하지 못했습니다",
+          "description": {
+            "FILE_NOT_FOUND_ERROR": "모드 파일이 존재하지 않습니다. 이름이 바뀌었거나, 이동되었거나, 삭제되었을 수 있습니다"
+          }
+        }
+      },
+      "retrieveWorldDetails": {
+        "error": {
+          "title": "세계 세부 정보를 가져오지 못했습니다",
+          "description": {
+            "WORLD_NOT_EXIST_ERROR": "세계가 존재하지 않습니다",
+            "LEVEL_NOT_EXIST_ERROR": "세계 데이터가 존재하지 않습니다",
+            "LEVEL_PARSE_ERROR": "세계 데이터를 분석하지 못했습니다"
+          }
+        }
+      },
+      "createLaunchDesktopShortcut": {
+        "success": "실행 바로 가기를 바탕 화면에 추가했습니다",
+        "error": {
+          "title": "실행 바로 가기를 만들지 못했습니다",
+          "description": {
+            "SHORTCUT_CREATION_FAILED": "명령을 실행하지 못했습니다",
+            "INSTANCE_NOT_FOUND_BY_ID": "인스턴스 ID가 존재하지 않습니다"
+          }
+        }
+      },
+      "checkChangeModLoaderAvailablity": {
+        "error": {
+          "title": "모드 로더를 변경할 수 없습니다",
+          "description": {
+            "NOT_SUPPORT_CHANGE_MOD_LOADER": "외부 프로세스로 설치되어 설정할 수 없습니다"
+          }
+        }
+      },
+      "changeModLoader": {
+        "error": {
+          "title": "모드 로더를 변경하지 못했습니다",
+          "description": {
+            "NOT_SUPPORT_CHANGE_MOD_LOADER": "외부 프로세스로 설치되어 설정할 수 없습니다",
+            "DOWNLOAD_ENGINE_ERROR": "다운로드 엔진이 작업을 완료하지 못했습니다"
+          }
+        }
+      },
+      "changeOptiFine": {
+        "error": {
+          "title": "OptiFine을 변경하지 못했습니다",
+          "description": {
+            "DOWNLOAD_ENGINE_ERROR": "다운로드 엔진이 작업을 완료하지 못했습니다"
+          }
+        }
+      },
+      "removeModLoader": {
+        "success": "모드 로더를 제거했습니다",
+        "error": {
+          "title": "모드 로더를 제거하지 못했습니다",
+          "description": {
+            "INSTANCE_NOT_FOUND_BY_ID": "인스턴스 ID가 존재하지 않습니다",
+            "FILE_CREATION_FAILED": "인스턴스 설정을 저장하지 못했습니다"
+          }
+        }
+      },
+      "removeOptifine": {
+        "success": "OptiFine을 제거했습니다",
+        "error": {
+          "title": "OptiFine을 제거하지 못했습니다",
+          "description": {
+            "INSTANCE_NOT_FOUND_BY_ID": "인스턴스 ID가 존재하지 않습니다",
+            "FILE_CREATION_FAILED": "인스턴스 설정을 저장하지 못했습니다"
+          }
+        }
+      },
+      "retrieveModpackMetaInfo": {
+        "error": {
+          "title": "모드팩 리소스 정보를 가져오지 못했습니다",
+          "description": {
+            "FILE_NOT_FOUND_ERROR": "모드팩 파일을 찾을 수 없습니다. 이름이 바뀌었거나, 이동되었거나, 삭제되었을 수 있습니다",
+            "MODPACK_MANIFEST_PARSE_ERROR": "모드팩 매니페스트 파일을 분석하지 못했습니다",
+            "NETWORK_ERROR": "모드팩에 필요한 모드 로더 정보를 가져오지 못했습니다",
+            "MOD_LOADER_VERSION_PARSE_ERROR": "이 모드팩에 필요한 모드 로더 버전을 인식할 수 없습니다"
+          }
+        }
+      },
+      "retrieveExportableFileList": {
+        "error": {
+          "title": "내보낼 수 있는 파일 목록을 가져오지 못했습니다"
+        }
+      },
+      "exportModpack": {
+        "success": "모드팩을 내보냈습니다",
+        "error": {
+          "title": "모드팩을 내보내지 못했습니다"
+        }
+      },
+      "addCustomInstanceIcon": {
+        "success": "사용자 지정 인스턴스 아이콘을 추가했습니다",
+        "error": {
+          "title": "사용자 지정 인스턴스 아이콘을 추가하지 못했습니다"
+        }
+      }
+    },
+    "extension": {
+      "retrieveExtensionList": {
+        "error": {
+          "title": "확장 프로그램 목록을 가져오지 못했습니다"
+        }
+      },
+      "addExtension": {
+        "success": "확장 프로그램을 추가했습니다",
+        "error": {
+          "title": "확장 프로그램을 추가하지 못했습니다",
+          "description": {
+            "INVALID_PACKAGE_FORMAT": "확장 프로그램 패키지의 내용 형식이 올바르지 않습니다",
+            "INVALID_IDENTIFIER": "확장 프로그램 식별자가 올바르지 않습니다",
+            "IDENTIFIER_MISMATCH": "확장 프로그램 식별자가 예상과 일치하지 않습니다",
+            "INVALID_NAME": "확장 프로그램 이름이 올바르지 않습니다",
+            "LAUNCHER_VERSION_TOO_LOW": "런처 버전이 너무 낮습니다",
+            "EXTENSION_NOT_FOUND": "대상 패키지 파일을 찾을 수 없습니다"
+          }
+        }
+      },
+      "deleteExtension": {
+        "success": "확장 프로그램을 삭제했습니다",
+        "error": {
+          "title": "확장 프로그램을 삭제하지 못했습니다",
+          "description": {
+            "INVALID_IDENTIFIER": "확장 프로그램 식별자가 올바르지 않습니다",
+            "EXTENSION_NOT_FOUND": "확장 프로그램을 찾을 수 없습니다"
+          }
+        }
+      }
+    },
+    "task": {
+      "common": {
+        "title": "다운로드 작업에 실패했습니다",
+        "description": {
+          "NETWORK_ERROR": "네트워크 오류: {{details}}",
+          "HTTP_ERROR": "HTTP 오류: {{status}}",
+          "IO_ERROR": "파일 작업 실패: {{details}}",
+          "CHECKSUM_MISMATCH": "파일 체크섬 불일치: 예상 값 {{expected}}, 실제 값 {{actual}}",
+          "CORRUPT_FILES": "손상된 파일: {{paths, list}}",
+          "MISSING_FIELD": "작업 필드 누락: {{field}}",
+          "UNKNOWN_EXECUTOR": "알 수 없는 작업 실행기: {{executor}}",
+          "INVALID_CONTENT_RANGE": "서버가 올바르지 않은 Content-Range를 반환했습니다",
+          "RESUME_OFFSET_MISMATCH": "이어받기 오프셋 불일치: 예상 값 {{expected}}, 실제 값 {{actual}}",
+          "OTHER_ERROR": "작업 실패: {{details}}",
+          "EMPTY_GROUP": "작업 그룹에는 작업이 하나 이상 있어야 합니다",
+          "CHANNEL_CLOSED": "다운로드 엔진 연결이 닫혔습니다",
+          "UNKNOWN_GROUP": "작업 그룹 {{groupId}}을(를) 찾을 수 없습니다",
+          "INVALID_STATE": "작업 그룹 {{groupId}}은(는) 현재 상태에서 이 작업을 수행할 수 없습니다",
+          "STORAGE_ERROR": "다운로드 상태를 저장하지 못했습니다: {{details}}",
+          "ENGINE_NOT_INITIALIZED": "다운로드 엔진이 초기화되지 않았습니다",
+          "INSTALLATION_INSTANCE_MISMATCH": "설치 대상 인스턴스가 작업과 일치하지 않습니다",
+          "MOD_LOADER_CHANGED": "설치 중에 모드 로더가 변경되었습니다",
+          "OPTIFINE_MISSING": "OptiFine이 없습니다",
+          "OPTIFINE_CHANGED": "설치 중에 OptiFine이 변경되었습니다"
+        }
+      },
+      "onDownloadGroupUpdate": {
+        "status": {
+          "Started": "{{param}} 다운로드를 시작했습니다",
+          "Failed": "{{param}} 다운로드가 일부 실패했습니다. 다시 시도하세요",
+          "Completed": "{{param}} 다운로드를 완료했습니다",
+          "Stopped": "{{param}} 다운로드가 중지되었습니다",
+          "Cancelled": "{{param}} 다운로드가 취소되었습니다"
+        }
+      }
+    },
+    "utils": {
+      "deleteFile": {
+        "success": "파일을 삭제했습니다",
+        "error": {
+          "title": "파일을 삭제하지 못했습니다"
+        }
+      }
+    }
+  },
+  "SettingsLayout": {
+    "settingsDomainList": {
+      "global-game": "게임 설정",
+      "java": "Java",
+      "general": "일반",
+      "appearance": "모양",
+      "download": "다운로드",
+      "intelligence": "인텔리전스",
+      "extension": "확장 프로그램",
+      "help": "문서 및 도움말",
+      "about": "정보"
+    }
+  },
+  "SkinPreview": {
+    "cape": "망토",
+    "animation": {
+      "idle": "대기",
+      "walk": "걷기",
+      "run": "달리기",
+      "wave": "손 흔들기"
+    },
+    "button": {
+      "saveToLocal": "로컬에 저장",
+      "enableRotation": "회전 사용",
+      "disableRotation": "회전 사용 안 함",
+      "play": "재생",
+      "pause": "일시 정지"
+    },
+    "error": {
+      "loadSkin": "스킨을 불러오지 못했습니다"
+    },
+    "toast": {
+      "error": "스킨을 로컬에 저장하지 못했습니다",
+      "success": "스킨을 로컬에 저장했습니다"
+    }
+  },
+  "SpotlightSearchModal": {
+    "input": {
+      "placeholder": "전체 검색"
+    },
+    "tip": "로컬 및 온라인 게임 리소스를 한곳에서 검색하세요",
+    "empty": "검색 결과 없음",
+    "resource": {
+      "mod": "{{query}} 관련 모드 검색",
+      "world": "{{query}} 관련 세계 검색",
+      "resourcepack": "{{query}} 관련 리소스 팩 검색",
+      "shader": "{{query}} 관련 셰이더 팩 검색",
+      "datapack": "{{query}} 관련 데이터 팩 검색",
+      "modpack": "{{query}} 관련 모드팩 검색",
+      "curseforge": "CurseForge에서",
+      "modrinth": "Modrinth에서"
+    },
+    "result": {
+      "page": "페이지",
+      "recentViewed": "최근 본 항목",
+      "instance": "인스턴스",
+      "player": "플레이어",
+      "curseforge": "CurseForge에서 검색",
+      "modrinth": "Modrinth에서 검색"
+    }
+  },
+  "StarUsModal": {
+    "header": {
+      "title": "GitHub에서 별표 남기기"
+    },
+    "body": "저희 제품이 마음에 들고 응원하고 싶으시다면 GitHub에서 별표를 남겨 주시겠어요? 작은 행동이지만 저희에게는 큰 의미가 있으며, 새로운 기능과 경험을 계속 선보이는 데 큰 힘이 됩니다.",
+    "button": {
+      "later": "나중에",
+      "starUs": "별표 남기기"
+    }
+  },
+  "SyncConfigExportModal": {
+    "header": {
+      "title": "설정 동기화 - 내보내기"
+    },
+    "label": {
+      "token": "토큰"
+    },
+    "helper": "설정을 받을 기기에 위 토큰을 입력하세요",
+    "countdown": "{{seconds}}초 후 새로 고침"
+  },
+  "SyncConfigImportModal": {
+    "header": {
+      "title": "설정 동기화 - 가져오기"
+    },
+    "label": {
+      "token": "토큰"
+    },
+    "helper": "설정을 내보내는 기기에서 생성된 토큰을 입력하세요"
+  },
+  "Tauri": {
+    "windowTitle": {
+      "gameLog": "게임 로그",
+      "gameError": "이런! 게임이 충돌했습니다."
+    }
+  },
+  "UnavailableExePathAlertDialog": {
+    "dialog": {
+      "title": "안전하지 않은 실행 경로",
+      "content": "SJMCL이 현재 임시 디렉터리 또는 올바르지 않은 디렉터리에서 실행되고 있습니다. 설정과 게임 데이터가 사라질 수 있습니다. SJMCL을 다른 위치로 옮긴 뒤 다시 실행하세요.",
+      "btnContinue": "그래도 실행"
+    }
+  },
+  "Utils": {
+    "byteSize": {
+      "b": "B",
+      "kib": "KiB",
+      "mib": "MiB",
+      "gib": "GiB"
+    },
+    "datetime": {
+      "formatRelativeTime": {
+        "now": "방금",
+        "minutes-ago": "{{count}}분 전",
+        "last-hour": "1시간 전",
+        "hours-ago": "{{count}}시간 전",
+        "yesterday": "어제",
+        "others": "{{time}}"
+      }
+    },
+    "env": {
+      "checkFrontendCompatibility": {
+        "warning": {
+          "title": "시스템의 WebView 버전이 오래되었습니다. 일부 UI 요소가 올바르게 표시되지 않을 수 있습니다."
+        }
+      }
+    },
+    "wiki": {
+      "baseUrl": "https://minecraft.wiki/w/{{key}}",
+      "key": {
+        "javaEdition": "Java_Edition_{{version}}"
+      }
+    }
+  },
+  "ViewSkinModal": {
+    "skinView": "스킨 보기"
+  },
+  "WelcomeAndTermsModal": {
+    "header": {
+      "title": "환영합니다!"
+    },
+    "body": {
+      "text": "SJMCL에 오신 것을 환영합니다! 시작하기 전에 <terms>사용자 약관</terms>을 반드시 읽고 동의해 주세요."
+    },
+    "warning": {
+      "unstableVersion": "현재 사용 중인 SJMCL은 {{versionLabel}}입니다. 일부 기능이 불안정하거나 완성되지 않았을 수 있습니다. 버그 신고와 기능 제안을 환영합니다.",
+      "winArm64Notice": "SJMCL은 이제 Windows on Arm을 지원합니다. <b>QUALCOMM</b> 플랫폼을 사용 중이라면 게임을 실행하기 전에 <glpack>OpenGL 호환성 팩</glpack>을 설치해야 할 수 있습니다."
+    },
+    "button": {
+      "agree": "동의"
+    }
+  },
+  "WindowTitlebar": {
+    "extensionProvidedPage": "이 페이지는 확장 프로그램 {{name}}에서 제공합니다"
+  },
+  "WorldLevelDataModal": {
+    "header": {
+      "title": "세계 데이터 - {{worldName}}"
+    }
+  }
+}
