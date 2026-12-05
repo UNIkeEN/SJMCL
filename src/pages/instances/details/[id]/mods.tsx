@@ -72,9 +72,10 @@ const getToggledModInfo = (
 ): LocalModInfo => {
   let newFilePath = mod.filePath;
   let newRelativePath = mod.relativePath;
-  if (enable && newFilePath.endsWith(".disabled")) {
-    newFilePath = newFilePath.slice(0, -9);
-    newRelativePath = newRelativePath.slice(0, -9);
+  if (enable) {
+    // the backend strips every trailing ".disabled", case-insensitively.
+    newFilePath = newFilePath.replace(/(\.disabled)+$/i, "");
+    newRelativePath = newRelativePath.replace(/(\.disabled)+$/i, "");
   }
   if (!enable && !newFilePath.endsWith(".disabled")) {
     newFilePath = newFilePath + ".disabled";
@@ -447,16 +448,14 @@ const InstanceModsPage = () => {
         const failedResponses = responses.filter(
           (response) => response.status !== "success"
         );
-        const deletedCount = responses.length - failedResponses.length;
-        if (deletedCount > 0) {
+        if (failedResponses.length === 0) {
           toast({
             title: t("InstanceModsPage.modList.batch.toast.deleteSuccess", {
-              count: deletedCount,
+              count: responses.length,
             }),
             status: "success",
           });
-        }
-        if (failedResponses.length > 0) {
+        } else {
           toast({
             title: t("InstanceModsPage.modList.batch.toast.deleteFailed", {
               count: failedResponses.length,
@@ -546,7 +545,7 @@ const InstanceModsPage = () => {
       label: t("InstanceModsPage.modList.batch.exit"),
       danger: false,
       onClick: handleExitBatchMode,
-      disable: false,
+      disable: isBatchProcessing,
     },
   ];
 
