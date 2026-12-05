@@ -1169,7 +1169,7 @@
     "import": "가져오기",
     "launch": "실행",
     "more": "더 보기",
-    "new": "새로 만들기",
+    "new": "새 버전",
     "next": "다음",
     "notice": "알림",
     "open": "열기",
@@ -2024,7 +2024,7 @@
       "Modrinth": {
         "All": "전체",
         "adventure": "모험",
-        "cursed": "괴짜",
+        "cursed": "기묘함",
         "decoration": "장식",
         "economy": "경제",
         "equipment": "장비",
@@ -2103,7 +2103,7 @@
         "locale": "언어",
         "models": "모델",
         "combat": "전투",
-        "cursed": "괴짜",
+        "cursed": "기묘함",
         "decoration": "장식",
         "modded": "모드용",
         "realistic": "사실적",
@@ -2126,10 +2126,10 @@
         "All": "전체",
         "Styles": "스타일",
         "cartoon": "카툰",
-        "cursed": "괴짜",
+        "cursed": "기묘함",
         "fantasy": "판타지",
         "realistic": "사실적",
-        "semi-realistic": "반사실적",
+        "semi-realistic": "반실사풍",
         "vanilla-like": "바닐라 스타일",
         "atmosphere": "대기",
         "bloom": "블룸",
@@ -2201,7 +2201,7 @@
         "All": "전체",
         "styles": "스타일",
         "adventure": "모험",
-        "cursed": "괴짜",
+        "cursed": "기묘함",
         "decoration": "장식",
         "economy": "경제",
         "equipment": "장비",
@@ -2224,17 +2224,17 @@
     "sortByList": {
       "CurseForge": {
         "Popularity": "인기순",
-        "Latest update": "최근 업데이트순",
+        "Latest update": "업데이트순",
         "Creation date": "생성일순",
-        "Total downloads": "총 다운로드순",
-        "A-Z": "이름순(A-Z)"
+        "Total downloads": "다운로드순",
+        "A-Z": "A-Z"
       },
       "Modrinth": {
         "relevance": "관련성순",
         "downloads": "다운로드순",
         "follows": "팔로워순",
         "newest": "게시일순",
-        "updated": "업데이트일순"
+        "updated": "업데이트순"
       }
     },
     "versionList": {
