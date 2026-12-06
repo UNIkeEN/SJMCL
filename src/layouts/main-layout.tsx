@@ -260,7 +260,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
   const linuxBorderStyle = {
     border: "0.5px solid",
     borderColor: "gray.500",
-    borderRadius: "lg",
+    // Linux windows are opaque; rounded content corners expose the WebView background.
   };
 
   if (isStandAlone) {
