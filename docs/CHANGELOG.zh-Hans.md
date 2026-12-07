@@ -2,6 +2,30 @@
 
 SJMCL 遵循 [语义化版本规范 2.0.0](https://semver.org/lang/zh-CN/)。
 
+## 1.5.0
+
+`2026-12-04`
+
+- 🌟 新增“减弱动态效果”选项，支持关闭界面动画。#2144 @NopeCharon @UNIkeEN
+- 🌟 支持部分对话框按回车键确认。#2145 @NopeCharon @UNIkeEN
+- 🌟 支持单独检查更新特定模组，优化检查更新窗口的信息显示。#2150 @NopeCharon
+- 🌟 支持在首页、资源下载页的实例选择菜单中搜索实例。#2191 @UNIkeEN
+- 🐛 修复旧版 Forge 的安装问题，并根据所选 Java 的架构匹配原生库。#2107 @xunying123
+- 🐛 完善 Java 运行时的选择与检测，修复部分平台无法正确下载 Mojang Java 的问题。#2107 @xunying123
+- 🐛 修复不受 Fabric 或 Quilt 支持的游戏版本加载器列表错误的问题。#2130 @NopeCharon
+- 🐛 修复无法获取 Minecraft 1.21 对应 NeoForge 版本的问题。#2142 @SanDiegoPolis
+- 🐛 在模组加载器列表中隐藏停止支持的 Cleanroom 0.7.0 及以上版本。#2149 @CiiLu @UNIkeEN
+- 🐛 修复重新打开模组更新对话框后，旧检查结果影响当前检查的问题。#2150 @NopeCharon
+- 🐛 在受支持的平台上，为 LWJGL 应用 Mojang 修补后的 FreeType 依赖，以应对安全问题。#2182 @xunying123 @UNIkeEN
+- 🛠 在部分场景引入基于启动器图标制作的新加载动画。#2180 @NopeCharon @UNIkeEN @RobertZhang0901
+- 🇷🇺 新增启动器界面的俄语支持。#2136 @CotalorrEE0000 @UNIkeEN
+- 🌐 修复多语言文本中的缺失项与翻译错误。#2146 @HsxMark
+- 📦 更新多项前后端依赖。#2137 #2158 #2160 #2166 #2168 #2174 #2186 #2187 #2189 @CotalorrEE0000 @xunying123 @UNIkeEN @dependabot[bot]
+- 📦 补全 macOS 安装包中西班牙语的本地化元信息。@UNIkeEN
+- 工作流：
+   - 为 Rust 安全审计自动创建的 Issue 添加标签。#2148 @pangbo13
+   - 新增前端开发预览 Skill，用于复现界面问题、检查视觉改动。#2170 @UNIkeEN
+
 ## 1.4.1
 
 `2026-11-07`
