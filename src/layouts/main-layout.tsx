@@ -260,7 +260,9 @@ const MainLayout = ({ children }: MainLayoutProps) => {
   const linuxBorderStyle = {
     border: "0.5px solid",
     borderColor: "gray.500",
-    // Linux windows are opaque; rounded content corners expose the WebView background.
+    // borderRadius: "lg",
+    // After Linux windows were made opaque to address lag (da498b9b), we removed
+    // the rounded corners to avoid exposing the WebView background (#2196).
   };
 
   if (isStandAlone) {
