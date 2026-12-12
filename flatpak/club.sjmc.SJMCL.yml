@@ -42,7 +42,8 @@ build-options:
     RUSTUP_HOME: /run/build/sjmcl/rustup
     HUSKY: "0"
     NEXT_TELEMETRY_DISABLED: "1"
-    SJMCL_BUILD_TYPE: Release
+    # BuildType is parsed with strum's kebab-case naming; keep it lowercase.
+    SJMCL_BUILD_TYPE: release
   secret-env:
     - SJMCL_CURSEFORGE_API_KEY
     - SJMCL_COMMIT_SHA
