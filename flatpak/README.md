@@ -39,3 +39,35 @@ also be triggered manually with `workflow_dispatch`.
   users can still point the launcher at a JRE through the file chooser.
 - `--filesystem=home` is granted because game directories can be anywhere in
   the user's home. This can be narrowed later through the document portal.
+
+## Rendering / performance notes
+
+The manifest sets `WEBKIT_DISABLE_DMABUF_RENDERER=1` in `finish-args` to avoid
+WebKitGTK DMA-BUF rendering problems on some drivers (notably Wayland with
+NVIDIA). Disabling the zero-copy path can cost some rendering performance, so it
+is kept as the conservative default and should be re-evaluated on the target
+hardware before changing.
+
+To compare on a local install:
+
+```bash
+# Keep the default (DMA-BUF renderer disabled).
+flatpak run club.sjmc.SJMCL
+
+# Enable WebKitGTK's DMA-BUF renderer for one run.
+flatpak run --env=WEBKIT_DISABLE_DMABUF_RENDERER=0 club.sjmc.SJMCL
+
+# Persist the override for the current user.
+flatpak override --user --env=WEBKIT_DISABLE_DMABUF_RENDERER=0 club.sjmc.SJMCL
+```
+
+Measure the WebKit web process while scrolling instance, mod and screenshot
+lists:
+
+```bash
+ps -eo pid,ppid,pcpu,rss,comm | grep -i webkit
+pidstat -p <WebKitWebProcess pid> 1
+```
+
+Keep the workaround unless the target hardware shows a clear CPU or frame-time
+win without visual artifacts, and document any driver-specific decision here.
