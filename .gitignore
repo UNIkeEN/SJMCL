@@ -70,3 +70,9 @@ package-lock.json
 .cursor/
 
 /.prototools
+# flatpak
+/.flatpak-builder/
+/build-dir/
+flatpak_app/
+/repo/
+*.flatpak
