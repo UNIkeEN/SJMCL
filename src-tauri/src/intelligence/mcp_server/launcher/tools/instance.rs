@@ -316,7 +316,7 @@ pub fn tool_routes() -> Vec<ToolRoute<McpContext>> {
           return Err(MCPError::ToolNeedsConfirmation.into());
         }
 
-        delete_instance(app, params.instance_id)
+        delete_instance(app, params.instance_id).await
       }
     ),
     mcp_tool!(
@@ -347,6 +347,7 @@ pub fn tool_routes() -> Vec<ToolRoute<McpContext>> {
           params.instance_id,
           params.icon_src.unwrap_or_else(|| "custom".to_string()),
         )
+        .await
       }
     ),
     mcp_tool!(
@@ -407,7 +408,7 @@ pub fn tool_routes() -> Vec<ToolRoute<McpContext>> {
       }
     ),
     mcp_tool!(
-      sync "retrieve_screenshot_list",
+      "retrieve_screenshot_list",
       retrieve_screenshot_list,
       "Retrieve screenshots for a Minecraft instance.",
       #[serde(deny_unknown_fields)]

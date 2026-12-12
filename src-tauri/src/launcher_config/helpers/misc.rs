@@ -2,6 +2,7 @@ use rand::Rng;
 use sjmcl_downloader::storage::DOWNLOAD_HISTORY_RETENTION;
 use sjmcl_types::error::SJMCLResult;
 use sjmcl_types::partial::{PartialAccess, PartialUpdate};
+use sjmcl_types::storage::Storage;
 use std::fs;
 use std::path::{MAIN_SEPARATOR, PathBuf};
 use std::sync::{Arc, Condvar, Mutex};
