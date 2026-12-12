@@ -24,6 +24,11 @@ on:
         required: false
         type: string
         default: 'release'
+      windows_signing:
+        description: 'Prepare Windows build inputs for the signing workflow'
+        required: false
+        type: boolean
+        default: false
     secrets:
       SJMCL_CURSEFORGE_API_KEY:
         required: true
@@ -46,22 +51,23 @@ jobs:
             target: aarch64-pc-windows-msvc
             platform: windows
             arch: aarch64
-          - os: macos-latest
-            target: aarch64-apple-darwin
-            platform: macos
-            arch: aarch64
-          - os: macos-latest
-            target: x86_64-apple-darwin
-            platform: macos
-            arch: x86_64
-          - os: ubuntu-22.04
-            target: x86_64-unknown-linux-gnu
-            platform: linux
-            arch: x86_64
-          - os: ubuntu-22.04-arm
-            target: aarch64-unknown-linux-gnu
-            platform: linux
-            arch: aarch64
+# [TESTING COMMENTED]
+#          - os: macos-latest
+#            target: aarch64-apple-darwin
+#            platform: macos
+#            arch: aarch64
+#          - os: macos-latest
+#            target: x86_64-apple-darwin
+#            platform: macos
+#            arch: x86_64
+#          - os: ubuntu-22.04
+#            target: x86_64-unknown-linux-gnu
+#            platform: linux
+#            arch: x86_64
+#          - os: ubuntu-22.04-arm
+#            target: aarch64-unknown-linux-gnu
+#            platform: linux
+#            arch: aarch64
 
     runs-on: ${{ matrix.os }}
     
@@ -118,29 +124,64 @@ jobs:
           workspaces: "./src-tauri -> target"
           key: ${{ matrix.os }}-${{ matrix.target }}
 
-      - name: Build the app
+      - name: Build the app (Windows)
+        if: matrix.platform == 'windows'
+        run: pnpm tauri build --target ${{ matrix.target }} --no-bundle
+        env:
+          SJMCL_CURSEFORGE_API_KEY: ${{ secrets.SJMCL_CURSEFORGE_API_KEY }}
+          SJMCL_BUILD_TYPE: ${{ inputs.build_type }}
+          SJMCL_COMMIT_SHA: ${{ steps.build_metadata.outputs.commit_sha }}
+
+      - name: Build the app (non-Windows)
+        if: matrix.platform != 'windows'
         run: pnpm tauri build --target ${{ matrix.target }}
         env:
           SJMCL_CURSEFORGE_API_KEY: ${{ secrets.SJMCL_CURSEFORGE_API_KEY }}
           SJMCL_BUILD_TYPE: ${{ inputs.build_type }}
           SJMCL_COMMIT_SHA: ${{ steps.build_metadata.outputs.commit_sha }}
 
-      - name: Patch portable executable
-        if: matrix.platform == 'windows' || matrix.platform == 'linux'
+      - name: Prepare Windows build input artifact
+        if: matrix.platform == 'windows' && inputs.windows_signing
         shell: bash
         run: |
-          if [ "${{ matrix.platform }}" = "windows" ]; then
-            python scripts/release/bundle_portable_assets.py -p "src-tauri/target/${{ matrix.target }}/release/" -o "SJMCL-patched.exe" "SJMCL.exe"
-          elif [ "${{ matrix.platform }}" = "linux" ]; then
-            python scripts/release/bundle_portable_assets.py -p "src-tauri/target/${{ matrix.target }}/release/" -o "SJMCL-patched" "SJMCL"
-          fi
+          mkdir -p windows-build-input/app
+          cp "src-tauri/target/${{ matrix.target }}/release/SJMCL.exe" windows-build-input/app/
+          cp -r out windows-build-input/out
+
+      - name: Upload Windows build input artifact
+        if: matrix.platform == 'windows' && inputs.windows_signing && inputs.upload_artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-build-input-${{ inputs.version }}-${{ matrix.arch }}
+          path: windows-build-input/
+          if-no-files-found: error
+
+      - name: Bundle unsigned Windows installer
+        if: matrix.platform == 'windows' && inputs.windows_signing == false
+        run: pnpm tauri bundle --target ${{ matrix.target }} --bundles nsis --no-binary-patching --no-sign
+
+      - name: Bundle unsigned Windows portable executable
+        if: matrix.platform == 'windows' && inputs.windows_signing == false
+        shell: bash
+        run: |
+          mkdir -p "src-tauri/target/${{ matrix.target }}/release/assets"
+          cp -r src-tauri/assets/* "src-tauri/target/${{ matrix.target }}/release/assets/"
+          python scripts/release/bundle_portable_assets.py -p "src-tauri/target/${{ matrix.target }}/release/" -o "SJMCL-patched.exe" "SJMCL.exe"
+
+      - name: Patch portable executable
+        if: matrix.platform == 'linux'
+        shell: bash
+        run: |
+          python scripts/release/bundle_portable_assets.py -p "src-tauri/target/${{ matrix.target }}/release/" -o "SJMCL-patched" "SJMCL"
 
       - name: Setup artifact name
+        if: matrix.platform != 'windows' || inputs.windows_signing == false
         shell: bash
         run: |
           echo "ARTIFACT_NAME=SJMCL_${{ inputs.version }}_${{ matrix.platform }}_${{ matrix.arch }}" >> $GITHUB_ENV
 
       - name: Calculate SHA256 checksums
+        if: matrix.platform != 'windows' || inputs.windows_signing == false
         shell: bash
         run: |
           ARTIFACT_NAME="${{ env.ARTIFACT_NAME }}"
@@ -159,6 +200,7 @@ jobs:
           cat "${ARTIFACT_NAME}.sha256"
 
       - name: Prepare release artifact
+        if: matrix.platform != 'windows' || inputs.windows_signing == false
         shell: bash
         env:
           VERSION: ${{ inputs.version }}
@@ -185,9 +227,9 @@ jobs:
           ls -la artifacts
 
       - name: Upload artifact
-        if: inputs.upload_artifacts
+        if: inputs.upload_artifacts && (matrix.platform != 'windows' || inputs.windows_signing == false)
         uses: actions/upload-artifact@v4
         with:
           name: ${{ env.ARTIFACT_NAME }}
           path: "artifacts/*"
-          if-no-files-found: error 
+          if-no-files-found: error
