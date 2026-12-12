@@ -220,7 +220,8 @@ async fn translate_resource_description(
 /// Overlay cached translations onto a mod list. Kept cheap: one lock and an
 /// in-memory lookup per mod, no I/O.
 pub fn apply_cached_local_mod_translations(app: &AppHandle, mod_infos: &mut [LocalModInfo]) {
-  let Ok(cache) = app.state::<Mutex<LocalModTranslationsCache>>().lock() else {
+  let cache_state = app.state::<Mutex<LocalModTranslationsCache>>();
+  let Ok(cache) = cache_state.lock() else {
     return;
   };
 
@@ -268,7 +269,8 @@ pub fn spawn_local_mod_translation_warmup(
   targets: Vec<(PathBuf, String)>,
 ) {
   let pending: Vec<(PathBuf, String)> = {
-    let Ok(cache) = app.state::<Mutex<LocalModTranslationsCache>>().lock() else {
+    let cache_state = app.state::<Mutex<LocalModTranslationsCache>>();
+    let Ok(cache) = cache_state.lock() else {
       app
         .state::<LocalModTranslationWarmup>()
         .release(&instance_id);
