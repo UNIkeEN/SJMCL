@@ -2,10 +2,10 @@ use serde::{Deserialize, Serialize};
 use serde_json::json;
 use sjmcl_types::error::SJMCLResult;
 use tauri::{AppHandle, Manager};
-use tauri_plugin_http::reqwest;
 
 use crate::account::helpers::authlib_injector::common::{parse_profile, retrieve_profile};
 use crate::account::models::{AccountError, PlayerInfo};
+use crate::utils::web::AccountClient;
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -28,7 +28,7 @@ pub async fn login(
   username: String,
   password: String,
 ) -> SJMCLResult<(Vec<PlayerInfo>, bool)> {
-  let client = app.state::<reqwest::Client>();
+  let client = app.state::<AccountClient>();
 
   let response = client
     .post(format!("{}/authserver/authenticate", auth_server_url))
@@ -105,7 +105,7 @@ pub async fn refresh(
   player: &PlayerInfo,
   is_new_bind: bool,
 ) -> SJMCLResult<PlayerInfo> {
-  let client = app.state::<reqwest::Client>();
+  let client = app.state::<AccountClient>();
 
   let response = client
     .post(format!(

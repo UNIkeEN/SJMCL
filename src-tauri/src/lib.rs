@@ -27,7 +27,7 @@ use std::path::PathBuf;
 use std::sync::{LazyLock, Mutex, OnceLock};
 use tauri::Manager;
 use utils::portable::is_portable;
-use utils::web::{build_sjmcl_download_client, build_sjmcl_general_client};
+use utils::web::{AccountClient, build_sjmcl_download_client, build_sjmcl_general_client};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 use tauri::path::BaseDirectory;
@@ -240,6 +240,9 @@ pub async fn run() {
 
         let client = build_sjmcl_general_client(app.handle(), true);
         app.manage(client);
+
+        // account login and authentication requests don't use the download proxy
+        app.manage(AccountClient::new(app.handle()));
 
         let download_client = build_sjmcl_download_client(app.handle(), true);
         app

@@ -53,6 +53,27 @@ pub fn build_sjmcl_download_client(app: &AppHandle, use_proxy: bool) -> Client {
   build_sjmcl_client(app, use_proxy, Some(builder))
 }
 
+/// The client for account login and authentication requests, managed as its own Tauri state.
+///
+/// The proxy setting in the launcher config only covers downloads ("Enable Proxy for Downloads"),
+/// so this client is built without it (the system proxy still applies, as when that setting is off).
+/// It derefs to `Client`, so `app.state::<AccountClient>()` is used like `app.state::<Client>()`.
+pub struct AccountClient(Client);
+
+impl AccountClient {
+  pub fn new(app: &AppHandle) -> Self {
+    Self(build_sjmcl_general_client(app, false))
+  }
+}
+
+impl std::ops::Deref for AccountClient {
+  type Target = Client;
+
+  fn deref(&self) -> &Client {
+    &self.0
+  }
+}
+
 fn build_sjmcl_client(app: &AppHandle, use_proxy: bool, builder: Option<ClientBuilder>) -> Client {
   let mut builder = builder.unwrap_or_default();
 
