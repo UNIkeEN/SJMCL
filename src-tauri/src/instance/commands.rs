@@ -37,9 +37,13 @@ use crate::instance::helpers::modpack::export::{
 use crate::instance::helpers::modpack::import::{
   ModpackMetaInfo, extract_overrides, get_download_params,
 };
+use crate::instance::helpers::mods::cache::{
+  ModListCache, ModListScanLock, build_fingerprint, load_from_disk,
+  remove as remove_mod_list_cache, save_to_disk,
+};
 use crate::instance::helpers::mods::common::{
   check_potential_incompatibility, compress_icon, discover_local_mod_paths, get_mod_info_from_dir,
-  get_mod_info_from_jar,
+  get_mod_info_from_jar_blocking,
 };
 use crate::instance::helpers::options_txt::get_minecraft_lang_tag;
 use crate::instance::helpers::resourcepack::{
@@ -64,8 +68,8 @@ use crate::launcher_config::helpers::misc::get_global_game_config;
 use crate::launcher_config::models::{GameConfig, GameDirectory, LauncherConfig};
 use crate::resource::helpers::misc::{get_download_urls, get_source_priority_list};
 use crate::resource::helpers::translation::{
-  LOCAL_MOD_TRANSLATION_CACHE_EXPIRY_HOURS, LocalModTranslationEntry, LocalModTranslationsCache,
-  add_local_mod_translations,
+  LocalModTranslationWarmup, apply_cached_local_mod_translations,
+  should_translate_resource_description, spawn_local_mod_translation_warmup,
 };
 use crate::resource::models::{
   GameClientResourceInfo, ModLoaderResourceInfo, OptiFineResourceInfo, ResourceType,
@@ -285,6 +289,8 @@ pub async fn delete_instance(app: AppHandle, instance_id: String) -> SJMCLResult
   .map_err(|e| SJMCLError(format!("Failed to delete instance directory: {e}")))??;
 
   // not update state here. if send success to frontend, it will call retrieve_instance_list and update state there.
+  app.state::<ModListCache>().remove(&instance_id);
+  remove_mod_list_cache(&instance_id);
 
   if is_selected {
     let config_binding = app.state::<Mutex<LauncherConfig>>();
@@ -613,114 +619,110 @@ pub async fn retrieve_local_mod_list(
     None => return Ok(Vec::new()),
   };
 
-  let mod_paths = discover_local_mod_paths(&mods_dir, installed_loader_type);
-  let mut tasks = Vec::new();
-  let semaphore = Arc::new(Semaphore::new(
-    std::thread::available_parallelism().map_or(1, std::num::NonZeroUsize::get),
-  ));
-  for path in mod_paths {
-    let relative_path = path.strip_prefix(&mods_dir).unwrap_or(&path).to_path_buf();
-    let permit = semaphore
-      .clone()
-      .acquire_owned()
-      .await
-      .map_err(|_| InstanceError::SemaphoreAcquireFailed)?;
-    let task = tokio::spawn(async move {
-      log::debug!("Load mod info from jar: {}", path.display());
-      let mut info = get_mod_info_from_jar(&path, installed_loader_type)
-        .await
-        .ok()?;
-      info.relative_path = relative_path;
-      drop(permit);
-      Some(info)
-    });
-    tasks.push(task);
-  }
-  #[cfg(debug_assertions)]
-  {
-    // mod information detection from folders is only used for debugging.
-    let mod_paths = get_subdirectories(&mods_dir)
-      .unwrap_or_default()
-      .into_iter()
-      .filter(|path| {
-        path
-          .file_name()
-          .is_some_and(|name| !name.to_string_lossy().eq_ignore_ascii_case(".connector"))
-      });
-    for path in mod_paths {
-      let relative_path = path.strip_prefix(&mods_dir).unwrap_or(&path).to_path_buf();
-      let permit = semaphore
-        .clone()
-        .acquire_owned()
-        .await
-        .map_err(|_| InstanceError::SemaphoreAcquireFailed)?;
-      let task = tokio::spawn(async move {
-        log::debug!("Load mod info from dir: {}", path.display());
-        let mut info = get_mod_info_from_dir(&path, installed_loader_type)
-          .await
-          .ok()?;
-        info.relative_path = relative_path;
-        drop(permit);
-        Some(info)
-      });
-      tasks.push(task);
-    }
-  }
-  let mut mod_infos = Vec::new();
-  for task in tasks {
-    if let Ok(Some(mod_info)) = task.await {
-      mod_infos.push(mod_info);
-    }
-  }
+  // Serialize scans of the same instance (page + widget can open together).
+  let scan_lock = app.state::<ModListScanLock>();
+  let scan_guard = scan_lock.0.lock().await;
 
-  // check potential incompatibility
-  check_potential_incompatibility(&mut mod_infos, installed_loader_type, &game_version);
+  // Walking the directory and stat-ing every jar is blocking I/O.
+  let (mod_paths, fingerprint) = {
+    let mods_dir = mods_dir.clone();
+    let game_version = game_version.clone();
+    tokio::task::spawn_blocking(move || {
+      let paths = discover_local_mod_paths(&mods_dir, installed_loader_type);
+      let fingerprint = build_fingerprint(
+        &mods_dir,
+        installed_loader_type.unwrap_or_default(),
+        &game_version,
+        &paths,
+      );
+      (paths, fingerprint)
+    })
+    .await
+    .map_err(|e| SJMCLError(format!("Failed to scan mods directory: {e}")))?
+  };
 
-  // Add translations for mod names and descriptions concurrently
-  let mut translation_tasks = Vec::new();
-  for mut mod_info in mod_infos {
-    let app = app.clone();
-    let permit = semaphore
-      .clone()
-      .acquire_owned()
-      .await
-      .map_err(|_| InstanceError::SemaphoreAcquireFailed)?;
-    let task = tokio::spawn(async move {
-      log::debug!("Translating mod: {}", mod_info.file_name);
-      let _ = add_local_mod_translations(&app, &mut mod_info).await;
-      drop(permit);
-      mod_info
-    });
-    translation_tasks.push(task);
-  }
-  let mut mod_infos = Vec::new();
-  for task in translation_tasks {
-    if let Ok(mod_info) = task.await {
-      mod_infos.push(mod_info);
-    }
-  }
-  // sort by name (and version)
-  mod_infos.sort();
-  let local_mod_translations_cache_state = app.state::<Mutex<LocalModTranslationsCache>>();
-  let mut cache = local_mod_translations_cache_state.lock()?;
-  for info in mod_infos.iter() {
-    let cache_key = info.file_path.to_string_lossy().to_string();
-    if let Some(entry) = cache.translations.get(&cache_key)
-      && !entry.is_expired(LOCAL_MOD_TRANSLATION_CACHE_EXPIRY_HOURS)
+  let cache = app.state::<ModListCache>();
+  let mut mod_infos = if let Some(cached) = cache.get(&instance_id, &fingerprint) {
+    cached
+  } else if let Some(cached) = load_from_disk(&instance_id, &fingerprint) {
+    cache.insert(instance_id.clone(), fingerprint.clone(), cached.clone());
+    cached
+  } else {
+    let mut parsed = parse_local_mod_infos(&mod_paths, &mods_dir, installed_loader_type).await;
+
+    #[cfg(debug_assertions)]
     {
-      continue;
+      // mod information detection from folders is only used for debugging.
+      let dir_paths = get_subdirectories(&mods_dir)
+        .unwrap_or_default()
+        .into_iter()
+        .filter(|path| {
+          path
+            .file_name()
+            .is_some_and(|name| !name.to_string_lossy().eq_ignore_ascii_case(".connector"))
+        });
+      for path in dir_paths {
+        let relative_path = path.strip_prefix(&mods_dir).unwrap_or(&path).to_path_buf();
+        if let Ok(mut info) = get_mod_info_from_dir(&path, installed_loader_type).await {
+          info.relative_path = relative_path;
+          parsed.push(info);
+        }
+      }
     }
-    cache.translations.insert(
-      cache_key,
-      LocalModTranslationEntry::new(
-        info.translated_name.clone(),
-        info.translated_description.clone(),
-      ),
-    );
+
+    parsed.sort();
+    check_potential_incompatibility(&mut parsed, installed_loader_type, &game_version);
+
+    cache.insert(instance_id.clone(), fingerprint.clone(), parsed.clone());
+    save_to_disk(&instance_id, fingerprint, parsed.clone());
+    parsed
+  };
+
+  drop(scan_guard);
+
+  // Translations are kept out of the cached payload and applied on every read,
+  // so results from the background warmup show up without invalidating the scan.
+  apply_cached_local_mod_translations(&app, &mut mod_infos);
+
+  if should_translate_resource_description(&app)
+    && app
+      .state::<LocalModTranslationWarmup>()
+      .try_claim(&instance_id)
+  {
+    let targets = mod_infos
+      .iter()
+      .map(|info| (info.file_path.clone(), info.file_name.clone()))
+      .collect();
+    spawn_local_mod_translation_warmup(app.clone(), instance_id.clone(), targets);
   }
-  cache.save()?;
 
   Ok(mod_infos)
+}
+
+async fn parse_local_mod_infos(
+  paths: &[PathBuf],
+  mods_dir: &Path,
+  loader_type: Option<ModLoaderType>,
+) -> Vec<LocalModInfo> {
+  let concurrency = std::thread::available_parallelism().map_or(1, std::num::NonZeroUsize::get);
+
+  futures::stream::iter(paths.iter().cloned().map(|path| {
+    let relative_path = path.strip_prefix(mods_dir).unwrap_or(&path).to_path_buf();
+    async move {
+      log::debug!("Load mod info from jar: {}", path.display());
+      let mut info =
+        tokio::task::spawn_blocking(move || get_mod_info_from_jar_blocking(&path, loader_type))
+          .await
+          .ok()?
+          .ok()?;
+      info.relative_path = relative_path;
+      Some(info)
+    }
+  }))
+  .buffer_unordered(concurrency)
+  .filter_map(|info| async move { info })
+  .collect()
+  .await
 }
 
 #[tauri::command]

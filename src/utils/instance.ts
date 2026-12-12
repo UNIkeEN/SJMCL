@@ -38,16 +38,29 @@ export const getGameDirName = (dir: string | GameDirectory) => {
     : name;
 };
 
+// Bumped after uploading a custom instance icon so only the affected image URL
+// changes instead of adding a fresh cache-busting query on every render.
+const instanceIconVersions = new Map<string, number>();
+
+export const bumpInstanceIconVersion = (instanceId?: string) => {
+  if (!instanceId) return;
+  instanceIconVersions.set(instanceId, Date.now());
+};
+
+export const getInstanceIconVersion = (instanceId?: string): number =>
+  instanceId ? (instanceIconVersions.get(instanceId) ?? 0) : 0;
+
 export const getInstanceIconSrc = (
   src?: string,
-  versionPath?: string
+  versionPath?: string,
+  cacheKey?: string | number
 ): string => {
   if (!src) return "";
   if (!versionPath) return src;
+  if (src !== "custom") return src;
 
-  return src === "custom"
-    ? convertFileSrc(`${versionPath}/icon`) + `?t=${Date.now()}`
-    : src;
+  const iconSrc = convertFileSrc(`${versionPath}/icon`);
+  return cacheKey ? `${iconSrc}?v=${cacheKey}` : iconSrc;
 };
 
 export const parseModLoaderVersion = (version: string): string => {
