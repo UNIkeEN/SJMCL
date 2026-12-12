@@ -36,7 +36,11 @@ import { OtherResourceSource, OtherResourceType } from "@/enums/resource";
 import { OtherResourceInfo } from "@/models/resource";
 import { ResourceService } from "@/services/resource";
 import { generatePlayerDesc } from "@/utils/account";
-import { generateInstanceDesc, getInstanceIconSrc } from "@/utils/instance";
+import {
+  generateInstanceDesc,
+  getInstanceIconSrc,
+  getInstanceIconVersion,
+} from "@/utils/instance";
 import { translateTag } from "@/utils/resource";
 
 interface SearchResult {
@@ -175,7 +179,8 @@ const SpotlightSearchModal: React.FC<Omit<ModalProps, "children">> = ({
                 type: "instance",
                 icon: getInstanceIconSrc(
                   instance.iconSrc,
-                  instance.versionPath
+                  instance.versionPath,
+                  getInstanceIconVersion(instance.id)
                 ),
                 title: instance.name,
                 description: generateInstanceDesc(instance),

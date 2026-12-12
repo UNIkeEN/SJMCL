@@ -2,10 +2,11 @@ use rand::Rng;
 use sjmcl_downloader::storage::DOWNLOAD_HISTORY_RETENTION;
 use sjmcl_types::error::SJMCLResult;
 use sjmcl_types::partial::{PartialAccess, PartialUpdate};
+use sjmcl_types::storage::Storage;
 use std::fs;
 use std::path::{MAIN_SEPARATOR, PathBuf};
-use std::sync::Mutex;
-use std::time::SystemTime;
+use std::sync::{Arc, Condvar, Mutex};
+use std::time::{Duration, SystemTime};
 use tauri::path::BaseDirectory;
 use tauri::{AppHandle, Manager};
 
@@ -288,4 +289,82 @@ pub async fn auto_clear_download_cache(app: &AppHandle) -> SJMCLResult<()> {
   }
 
   Ok(())
+}
+
+/// Debounces launcher config persistence.
+///
+/// Settings such as sliders update the in-memory config and notify the frontend
+/// immediately; writing the whole JSON file on every tick is wasteful and blocks
+/// the calling thread. This keeps a background thread that saves after a short
+/// quiet period.
+pub struct ConfigPersist {
+  state: Arc<(Mutex<bool>, Condvar)>,
+}
+
+impl ConfigPersist {
+  pub fn start(app: AppHandle) -> Self {
+    let state = Arc::new((Mutex::new(false), Condvar::new()));
+    let thread_state = Arc::clone(&state);
+
+    std::thread::Builder::new()
+      .name("config-persist".into())
+      .spawn(move || {
+        let (lock, cvar) = &*thread_state;
+        loop {
+          let mut dirty = lock.lock().unwrap();
+          while !*dirty {
+            dirty = cvar.wait(dirty).unwrap();
+          }
+
+          // Wait for 300 ms without further updates so bursts (slider drags)
+          // collapse into a single disk write.
+          loop {
+            let (guard, timeout) = cvar
+              .wait_timeout(dirty, Duration::from_millis(300))
+              .unwrap();
+            dirty = guard;
+            if timeout.timed_out() {
+              break;
+            }
+          }
+
+          *dirty = false;
+          drop(dirty);
+
+          let binding = app.state::<Mutex<LauncherConfig>>();
+          if let Ok(config) = binding.lock() {
+            if let Err(error) = config.save() {
+              log::warn!("Failed to persist launcher config: {error}");
+            }
+          }
+        }
+      })
+      .expect("failed to start config persist thread");
+
+    Self { state }
+  }
+
+  /// Mark the in-memory config as pending a disk write.
+  pub fn mark_dirty(&self) {
+    let (lock, cvar) = &*self.state;
+    if let Ok(mut dirty) = lock.lock() {
+      *dirty = true;
+      cvar.notify_all();
+    }
+  }
+
+  /// Write the current in-memory config immediately, e.g. before exiting.
+  pub fn flush(&self, app: &AppHandle) {
+    let (lock, _) = &*self.state;
+    if let Ok(mut dirty) = lock.lock() {
+      *dirty = false;
+    }
+
+    let binding = app.state::<Mutex<LauncherConfig>>();
+    if let Ok(config) = binding.lock() {
+      if let Err(error) = config.save() {
+        log::warn!("Failed to persist launcher config on exit: {error}");
+      }
+    }
+  }
 }

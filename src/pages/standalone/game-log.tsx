@@ -12,7 +12,14 @@ import {
 import { appLogDir, join } from "@tauri-apps/api/path";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
 import { revealItemInDir } from "@tauri-apps/plugin-opener";
-import { MouseEvent, useEffect, useMemo, useRef, useState } from "react";
+import {
+  MouseEvent,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { LuChevronsDown, LuFileInput, LuTrash } from "react-icons/lu";
 import {
@@ -31,10 +38,63 @@ import { clamp } from "@/utils/math";
 import { parseIdFromWindowLabel } from "@/utils/window";
 
 type LogLevel = "FATAL" | "ERROR" | "WARN" | "INFO" | "DEBUG";
+type LogEntry = { text: string; level: LogLevel };
 type LogSelectionRange = { start: number; end: number };
 type LogSelectionState = {
   range: LogSelectionRange | null;
   selecting: boolean;
+};
+
+const LOG_LEVEL_REGEX =
+  /\[\d{2}:\d{2}:\d{2}]\s+\[.*?\/(INFO|WARN|ERROR|DEBUG|FATAL)]/i;
+const LOG_ERROR_REGEX = /exception|error|invalid|failed|错误/i;
+
+const classifyLogLine = (line: string, lastLevel: LogLevel): LogLevel => {
+  const match = line.match(LOG_LEVEL_REGEX);
+  if (match) {
+    return match[1].toUpperCase() as LogLevel;
+  }
+
+  if (
+    !(
+      /^\s+at /.test(line) ||
+      /^\s+Caused by:/.test(line) ||
+      /^\s+/.test(line)
+    ) &&
+    LOG_ERROR_REGEX.test(line)
+  ) {
+    return "ERROR";
+  }
+
+  return lastLevel;
+};
+
+const appendLogEntries = (
+  target: LogEntry[],
+  lines: string[],
+  lastLevel: LogLevel
+): LogLevel => {
+  for (const line of lines) {
+    lastLevel = classifyLogLine(line, lastLevel);
+    target.push({ text: line, level: lastLevel });
+  }
+  return lastLevel;
+};
+
+const emptyLogCounts = (): Record<LogLevel, number> => ({
+  FATAL: 0,
+  ERROR: 0,
+  WARN: 0,
+  INFO: 0,
+  DEBUG: 0,
+});
+
+const countLogEntries = (entries: LogEntry[]): Record<LogLevel, number> => {
+  const counts = emptyLogCounts();
+  for (const entry of entries) {
+    counts[entry.level]++;
+  }
+  return counts;
 };
 
 const GameLogPage: React.FC = () => {
@@ -43,7 +103,10 @@ const GameLogPage: React.FC = () => {
   const primaryColor = config.appearance.theme.primaryColor;
   const logFontFamily = config.appearance.font.logFontFamily;
 
-  const [logs, setLogs] = useState<string[]>([]);
+  const [logs, setLogs] = useState<LogEntry[]>([]);
+  const [logCounts, setLogCounts] =
+    useState<Record<LogLevel, number>>(emptyLogCounts);
+  const [searchInput, setSearchInput] = useState<string>("");
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [filterStates, setFilterStates] = useState<{ [key: string]: boolean }>({
     FATAL: true,
@@ -58,6 +121,9 @@ const GameLogPage: React.FC = () => {
   const listRef = useRef<List>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const userScrolledRef = useRef(false);
+  const lastLevelRef = useRef<LogLevel>("INFO");
+  const pendingLogsRef = useRef<string[]>([]);
+  const flushTimerRef = useRef<number | null>(null);
   const cacheRef = useRef(
     new CellMeasurerCache({
       fixedWidth: true,
@@ -70,6 +136,40 @@ const GameLogPage: React.FC = () => {
     selecting: false,
   });
 
+  const flushPendingLogs = useCallback(() => {
+    if (flushTimerRef.current !== null) {
+      window.clearTimeout(flushTimerRef.current);
+      flushTimerRef.current = null;
+    }
+
+    const lines = pendingLogsRef.current;
+    if (lines.length === 0) return;
+    pendingLogsRef.current = [];
+
+    const entries: LogEntry[] = [];
+    lastLevelRef.current = appendLogEntries(
+      entries,
+      lines,
+      lastLevelRef.current
+    );
+
+    setLogs((prevLogs) => prevLogs.concat(entries));
+    setLogCounts((prevCounts) => {
+      const counts = { ...prevCounts };
+      for (const entry of entries) {
+        counts[entry.level]++;
+      }
+      return counts;
+    });
+  }, []);
+
+  const scheduleFlush = useCallback(() => {
+    // Coalesce bursts into one state update. The delay is far below one frame,
+    // so streaming logs still feel immediate.
+    if (flushTimerRef.current !== null) return;
+    flushTimerRef.current = window.setTimeout(flushPendingLogs, 30);
+  }, [flushPendingLogs]);
+
   useEffect(() => {
     (async () => {
       launchingIdRef.current = parseIdFromWindowLabel(
@@ -80,7 +180,13 @@ const GameLogPage: React.FC = () => {
 
       const res = await LaunchService.retrieveGameLog(launchingId);
       if (res.status === "success" && Array.isArray(res.data)) {
-        setLogs(res.data);
+        const entries: LogEntry[] = [];
+        lastLevelRef.current = appendLogEntries(entries, res.data, "INFO");
+        // Lines that arrived while the file was being read are already part of the
+        // file snapshot; drop them to avoid duplicates.
+        pendingLogsRef.current = [];
+        setLogs(entries);
+        setLogCounts(countLogEntries(entries));
       }
     })();
   }, []);
@@ -89,10 +195,25 @@ const GameLogPage: React.FC = () => {
 
   useEffect(() => {
     const unlisten = LaunchService.onGameProcessOutput((payload) => {
-      setLogs((prevLogs) => [...prevLogs, payload]);
+      const lines = typeof payload === "string" ? [payload] : payload;
+      if (lines.length === 0) return;
+      pendingLogsRef.current.push(...lines);
+      scheduleFlush();
     });
-    return () => unlisten();
-  }, []);
+    return () => {
+      unlisten();
+      if (flushTimerRef.current !== null) {
+        window.clearTimeout(flushTimerRef.current);
+        flushTimerRef.current = null;
+      }
+    };
+  }, [scheduleFlush]);
+
+  // Debounce the search input so keystrokes do not rescan the whole log.
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSearchTerm(searchInput), 250);
+    return () => window.clearTimeout(timer);
+  }, [searchInput]);
 
   useEffect(() => {
     if (userScrolledRef.current) return;
@@ -121,62 +242,22 @@ const GameLogPage: React.FC = () => {
     },
   };
 
-  const logLevels = useMemo<LogLevel[]>(() => {
-    const levels: LogLevel[] = [];
-    let lastLevel: LogLevel = "INFO";
+  const filteredLogs = useMemo(() => {
+    const term = searchTerm.trim().toLowerCase();
+    const hasHiddenLevel = Object.values(filterStates).some(
+      (enabled) => !enabled
+    );
 
-    for (const log of logs) {
-      const match = log.match(
-        /\[\d{2}:\d{2}:\d{2}]\s+\[.*?\/(INFO|WARN|ERROR|DEBUG|FATAL)]/i
-      );
-
-      if (match) {
-        lastLevel = match[1].toUpperCase() as LogLevel;
-      } else if (
-        !(
-          /^\s+at /.test(log) ||
-          /^\s+Caused by:/.test(log) ||
-          /^\s+/.test(log)
-        ) &&
-        /exception|error|invalid|failed|错误/i.test(log)
-      ) {
-        lastLevel = "ERROR";
-      }
-
-      levels.push(lastLevel);
+    if (term === "" && !hasHiddenLevel) {
+      return logs;
     }
 
-    return levels;
-  }, [logs]);
-
-  const logCounts = useMemo<Record<LogLevel, number>>(() => {
-    const counts: Record<LogLevel, number> = {
-      FATAL: 0,
-      ERROR: 0,
-      WARN: 0,
-      INFO: 0,
-      DEBUG: 0,
-    };
-
-    logLevels.forEach((level) => {
-      counts[level]++;
-    });
-
-    return counts;
-  }, [logLevels]);
-
-  const filteredLogs = useMemo(() => {
-    return logs
-      .map((log, index) => ({
-        log,
-        level: logLevels[index],
-      }))
-      .filter(
-        ({ log, level }) =>
-          filterStates[level] &&
-          log.toLowerCase().includes(searchTerm.toLowerCase())
-      );
-  }, [logs, logLevels, filterStates, searchTerm]);
+    return logs.filter(
+      (entry) =>
+        filterStates[entry.level] &&
+        (term === "" || entry.text.toLowerCase().includes(term))
+    );
+  }, [logs, filterStates, searchTerm]);
 
   // ------- Custom multi-row selection and copy handler (to fix issue#1462) -------
 
@@ -268,7 +349,7 @@ const GameLogPage: React.FC = () => {
 
       const text = filteredLogs
         .slice(start, end + 1)
-        .map(({ log }) => log)
+        .map(({ text }) => text)
         .join("\n");
       if (text.length === 0) return;
 
@@ -295,7 +376,17 @@ const GameLogPage: React.FC = () => {
 
   // --------------------------------------------------
 
-  const clearLogs = () => setLogs([]);
+  const clearLogs = () => {
+    pendingLogsRef.current = [];
+    if (flushTimerRef.current !== null) {
+      window.clearTimeout(flushTimerRef.current);
+      flushTimerRef.current = null;
+    }
+    lastLevelRef.current = "INFO";
+    setLogs([]);
+    setLogCounts(emptyLogCounts());
+    cacheRef.current.clearAll();
+  };
 
   const revealRawLogFile = async () => {
     if (!launchingIdRef.current) return;
@@ -311,7 +402,7 @@ const GameLogPage: React.FC = () => {
   };
 
   const rowRenderer: ListRowRenderer = ({ key, index, style, parent }) => {
-    const { log, level } = filteredLogs[index];
+    const { text, level } = filteredLogs[index];
 
     return (
       <CellMeasurer
@@ -341,7 +432,7 @@ const GameLogPage: React.FC = () => {
             lineHeight="1.4"
             userSelect={"text"}
           >
-            {log}
+            {text}
           </ChakraText>
         </div>
       </CellMeasurer>
@@ -362,8 +453,8 @@ const GameLogPage: React.FC = () => {
         <Input
           type="text"
           placeholder={t("GameLogPage.placeholder")}
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
+          value={searchInput}
+          onChange={(e) => setSearchInput(e.target.value)}
           size="sm"
           w="200px"
           mr={4}

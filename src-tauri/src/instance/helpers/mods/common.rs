@@ -105,7 +105,7 @@ pub trait LocalModMetadataParser {
     let mut meta = Self::get_mod_metadata_from_jar(jar).ok()?;
     let icon_src = Self::get_icon_from_jar(&mut meta, jar);
     let mut info = LocalModInfo::from(meta);
-    info.icon_src = icon_src;
+    info.icon_src = icon_src.to_base64_png();
     Some(info)
   }
 
@@ -117,7 +117,7 @@ pub trait LocalModMetadataParser {
     let mut meta = Self::get_mod_metadata_from_dir(dir_path).await.ok()?;
     let icon_src = Self::get_icon_from_dir(&mut meta, dir_path).await;
     let mut info = LocalModInfo::from(meta);
-    info.icon_src = icon_src;
+    info.icon_src = icon_src.to_base64_png();
     Some(info)
   }
 }
@@ -231,7 +231,26 @@ pub async fn get_mod_info_from_jar(
   path: &PathBuf,
   prior_loader_type: Option<ModLoaderType>,
 ) -> SJMCLResult<LocalModInfo> {
-  let file = Cursor::new(tokio::fs::read(path).await?);
+  let bytes = tokio::fs::read(path).await?;
+  parse_mod_info_from_jar_bytes(path, bytes, prior_loader_type)
+}
+
+/// Blocking variant used by the mod list scanner. Reading and unzipping jars is
+/// file/CPU work and must not run on the async runtime.
+pub fn get_mod_info_from_jar_blocking(
+  path: &PathBuf,
+  prior_loader_type: Option<ModLoaderType>,
+) -> SJMCLResult<LocalModInfo> {
+  let bytes = std::fs::read(path)?;
+  parse_mod_info_from_jar_bytes(path, bytes, prior_loader_type)
+}
+
+fn parse_mod_info_from_jar_bytes(
+  path: &Path,
+  bytes: Vec<u8>,
+  prior_loader_type: Option<ModLoaderType>,
+) -> SJMCLResult<LocalModInfo> {
+  let file = Cursor::new(bytes);
   let file_name = path
     .file_name()
     .map(|name| name.to_string_lossy().to_string())
@@ -241,7 +260,7 @@ pub async fn get_mod_info_from_jar(
     .file_stem()
     .map(|stem| stem.to_string_lossy().to_string())
     .unwrap_or_else(|| normalized_file_name.to_string());
-  let file_path = path.clone();
+  let file_path = path.to_path_buf();
   let enabled = !file_name.ends_with(".disabled");
   let mut jar = ZipArchive::new(file)?;
 

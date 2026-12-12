@@ -1,4 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
+import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { InstanceSubdirType } from "@/enums/instance";
 import { GameConfig, GameDirectory } from "@/models/config";
 import {
@@ -21,6 +22,8 @@ import {
 } from "@/models/resource";
 import { InvokeResponse } from "@/models/response";
 import { responseHandler } from "@/utils/response";
+
+export const LOCAL_MODS_TRANSLATED_EVENT = "instance:local-mods-translated";
 
 /**
  * Service class for managing instances and its local resources.
@@ -599,5 +602,25 @@ export class InstanceService {
       options,
       files,
     });
+  }
+
+  /**
+   * LISTEN for background mod translation updates.
+   * @param callback - The callback to be invoked when translations are ready.
+   * @returns {() => void}
+   */
+  static onLocalModsTranslated(
+    callback: (payload: { instanceId: string }) => void
+  ): () => void {
+    const unlisten = getCurrentWebview().listen<{ instanceId: string }>(
+      LOCAL_MODS_TRANSLATED_EVENT,
+      (event) => {
+        callback(event.payload);
+      }
+    );
+
+    return () => {
+      unlisten.then((f) => f());
+    };
   }
 }

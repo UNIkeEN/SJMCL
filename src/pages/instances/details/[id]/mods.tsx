@@ -183,6 +183,16 @@ const InstanceModsPage = () => {
     return unlisten;
   }, [getLocalModListWrapper]);
 
+  // Background translation warmup finished: refresh once so translated names
+  // appear without re-parsing the jars (the backend cache makes this cheap).
+  useEffect(() => {
+    const unlisten = InstanceService.onLocalModsTranslated((payload) => {
+      if (payload.instanceId !== instanceId) return;
+      getLocalModListWrapper(true);
+    });
+    return unlisten;
+  }, [instanceId, getLocalModListWrapper]);
+
   useEffect(() => {
     const keywords = query.trim().toLowerCase().split(/\s+/);
     if (keywords.length === 0 || keywords[0] === "") {
