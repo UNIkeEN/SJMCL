@@ -16,7 +16,7 @@ use instance::helpers::misc::{InstanceRefreshLock, refresh_and_update_instances}
 use instance::models::misc::Instance;
 use launch::models::LaunchingState;
 use launcher_config::helpers::java::{JavaDiscovery, ensure_java_discovery};
-use launcher_config::helpers::misc::auto_clear_download_cache;
+use launcher_config::helpers::misc::{ConfigPersist, auto_clear_download_cache};
 use launcher_config::models::{JavaInfo, LauncherConfig};
 use resource::helpers::mod_db::{ModDataBase, initialize_mod_db};
 use resource::helpers::translation::LocalModTranslationsCache;
@@ -213,6 +213,8 @@ pub async fn run() {
         let auto_purge_launcher_logs = launcher_config.general.advanced.auto_purge_launcher_logs;
         let launcher_mcp_config = launcher_config.intelligence.mcp_server.launcher.clone();
         app.manage(Mutex::new(launcher_config));
+        // Debounced persistence for settings written through `update_launcher_config`.
+        app.manage(ConfigPersist::start(app.handle().clone()));
 
         let account_info = AccountInfo::load().unwrap_or_default();
         app.manage(Mutex::new(account_info.clone()));
@@ -389,10 +391,14 @@ pub async fn run() {
           // set normal exit flag.
           tauri::RunEvent::Exit => {
             log::info!("Launcher exited normally.");
-            let _ = LauncherConfig::load().map(|mut config| {
-              config.last_run_exited_normally = true;
-              let _ = config.save();
-            });
+            {
+              let binding = app_handle.state::<Mutex<LauncherConfig>>();
+              if let Ok(mut config) = binding.lock() {
+                config.last_run_exited_normally = true;
+              }
+            }
+            // Flush any settings that were still waiting for the debounced writer.
+            app_handle.state::<ConfigPersist>().flush(app_handle);
           }
           _ => {}
         }

@@ -2,13 +2,13 @@ use sjmcl_types::error::SJMCLResult;
 use std::collections::HashMap;
 use std::fs::File;
 use std::io::prelude::*;
-use std::io::{BufRead, BufReader, Write};
+use std::io::{BufRead, BufReader, BufWriter, Write};
 use std::path::PathBuf;
 use std::process::{Child, Command};
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::mpsc::Sender;
+use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
 use std::sync::{Arc, Mutex};
-use std::time::Instant;
+use std::time::{Duration, Instant};
 use std::{fs, thread};
 use tauri::path::BaseDirectory;
 use tauri::{AppHandle, Emitter, Manager};
@@ -23,13 +23,102 @@ use crate::utils::window::create_webview_window;
 
 const POLLING_OPERATION_INTERVAL_MS: u64 = 2000;
 
-struct OutputPipe<T: Read + Send + 'static> {
+/// Shared, buffered game log file. Both output pipes append through the same writer
+/// so the file keeps a single write order.
+type SharedLogFile = Arc<Mutex<BufWriter<File>>>;
+
+/// Collects lines from both output pipes and forwards them in batches.
+///
+/// A line is emitted as soon as it is received: the sink drains everything already
+/// queued before sending, so a burst becomes one IPC event instead of thousands,
+/// while a lone line is never delayed waiting for more output.
+struct LogSink {
   app: AppHandle,
-  out: T,
   label: String,
-  start_time: Arc<Mutex<Option<Instant>>>,
-  log_file: Arc<Mutex<File>>,
   display_log_window: bool,
+  log_file: SharedLogFile,
+  rx: Receiver<String>,
+  pending: Vec<String>,
+}
+
+impl LogSink {
+  fn spawn(
+    app: AppHandle,
+    label: String,
+    display_log_window: bool,
+    log_file: SharedLogFile,
+    rx: Receiver<String>,
+  ) -> thread::JoinHandle<()> {
+    thread::spawn(move || {
+      let mut sink = LogSink {
+        app,
+        label,
+        display_log_window,
+        log_file,
+        rx,
+        pending: Vec::new(),
+      };
+      sink.run();
+    })
+  }
+
+  fn run(&mut self) {
+    // Bound the batch so one enormous burst cannot create a huge IPC payload.
+    const MAX_BATCH: usize = 512;
+
+    loop {
+      match self.rx.recv_timeout(Duration::from_millis(20)) {
+        Ok(line) => {
+          self.pending.push(line);
+          // Drain what is already queued; this coalesces bursts without adding latency
+          // for the first line.
+          while self.pending.len() < MAX_BATCH {
+            match self.rx.try_recv() {
+              Ok(line) => self.pending.push(line),
+              Err(_) => break,
+            }
+          }
+          self.flush();
+        }
+        // No output for a while: flush anything collected by a previous partial batch.
+        Err(RecvTimeoutError::Timeout) => self.flush(),
+        // All output pipes closed (process exited).
+        Err(RecvTimeoutError::Disconnected) => {
+          self.flush();
+          break;
+        }
+      }
+    }
+  }
+
+  fn flush(&mut self) {
+    if self.pending.is_empty() {
+      return;
+    }
+
+    if let Ok(mut writer) = self.log_file.lock() {
+      for line in &self.pending {
+        if writeln!(writer, "{line}").is_err() {
+          break;
+        }
+      }
+      let _ = writer.flush();
+    }
+
+    if self.display_log_window {
+      let _ = self
+        .app
+        .emit_to(&self.label, GAME_PROCESS_OUTPUT_EVENT, &self.pending);
+    }
+
+    self.pending.clear();
+  }
+}
+
+struct OutputPipe<T: Read + Send + 'static> {
+  out: T,
+  tx: Sender<String>,
+  start_time: Arc<Mutex<Option<Instant>>>,
   ready_tx: Sender<()>,
   game_ready_flag: Arc<AtomicBool>,
 }
@@ -39,12 +128,6 @@ impl<T: Read + Send + 'static> OutputPipe<T> {
     thread::spawn(move || {
       let reader = BufReader::new(self.out);
       for line in reader.lines().map_while(Result::ok) {
-        if self.display_log_window {
-          let _ = self
-            .app
-            .emit_to(&self.label, GAME_PROCESS_OUTPUT_EVENT, &line);
-        }
-        writeln!(self.log_file.lock().unwrap(), "{line}").unwrap();
         // the first time when log contains 'render thread', 'lwjgl version', or 'lwjgl openal', send signal to launch command, close frontend modal.
         if !self.game_ready_flag.load(Ordering::SeqCst)
           && READY_FLAG.iter().any(|p| line.to_lowercase().contains(p))
@@ -57,6 +140,7 @@ impl<T: Read + Send + 'static> OutputPipe<T> {
           }
           let _ = self.ready_tx.send(());
         }
+        let _ = self.tx.send(line);
       }
     })
   }
@@ -103,13 +187,14 @@ pub async fn monitor_process(
     fs::create_dir_all(parent_dir)?;
   }
 
-  let log_file = Arc::new(Mutex::new(
+  let log_file: SharedLogFile = Arc::new(Mutex::new(BufWriter::with_capacity(
+    64 * 1024,
     std::fs::OpenOptions::new()
       .create_new(true)
       .write(true)
       .read(true)
       .open(&log_file_path)?,
-  ));
+  )));
 
   let log_window = if display_log_window {
     create_webview_window(&app, &label, "game_log", None, true)
@@ -122,14 +207,20 @@ pub async fn monitor_process(
   let game_ready_flag = Arc::new(AtomicBool::new(false));
   let start_time: Arc<Mutex<Option<Instant>>> = Arc::new(Mutex::new(None)); // used to calculate play time
 
+  let (log_tx, log_rx) = mpsc::channel::<String>();
+  let log_sink = LogSink::spawn(
+    app.clone(),
+    label.clone(),
+    display_log_window,
+    log_file.clone(),
+    log_rx,
+  );
+
   let stdout = child.stdout.take().map(|out| {
     (OutputPipe {
-      app: app.clone(),
-      label: label.clone(),
       out,
+      tx: log_tx.clone(),
       start_time: start_time.clone(),
-      log_file: log_file.clone(),
-      display_log_window,
       ready_tx: ready_tx.clone(),
       game_ready_flag: game_ready_flag.clone(),
     })
@@ -139,17 +230,15 @@ pub async fn monitor_process(
   // handle game process stderr
   let stderr = child.stderr.take().map(|out| {
     (OutputPipe {
-      app: app.clone(),
-      label: label.clone(),
       out,
+      tx: log_tx.clone(),
       start_time: start_time.clone(),
-      log_file: log_file.clone(),
-      display_log_window,
       ready_tx: ready_tx.clone(),
       game_ready_flag: game_ready_flag.clone(),
     })
     .listen_from_output()
   });
+  drop(log_tx);
 
   // polling thread (for changing window title, etc.)
   let stop_polling_flag = Arc::new(AtomicBool::new(false));
@@ -183,20 +272,24 @@ pub async fn monitor_process(
           let _ = h.join();
         }
 
+        // Output pipes are closed, so the sink flushes its remainder and exits.
+        let _ = log_sink.join();
+
         if !game_ready_flag.load(Ordering::SeqCst) {
           false
         } else {
-          log_file.lock().unwrap().flush().unwrap();
+          if let Ok(mut writer) = log_file.lock() {
+            let _ = writer.flush();
+          }
           status.success()
         }
       }
 
       Err(e) => {
-        writeln!(
-          log_file.lock().unwrap(),
-          "[FATAL] Game process was killed Reason: {e}."
-        )
-        .unwrap();
+        if let Ok(mut writer) = log_file.lock() {
+          let _ = writeln!(writer, "[FATAL] Game process was killed Reason: {e}.");
+          let _ = writer.flush();
+        }
         false
       }
     };

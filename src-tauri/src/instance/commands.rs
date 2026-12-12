@@ -1,7 +1,7 @@
 use futures::{StreamExt, TryStreamExt};
 use lazy_static::lazy_static;
 use regex::{Regex, RegexBuilder};
-use sjmcl_types::error::SJMCLResult;
+use sjmcl_types::error::{SJMCLError, SJMCLResult};
 use sjmcl_types::partial::{PartialError, PartialUpdate};
 use sjmcl_types::storage::{Storage, load_json_async, save_json_async};
 use std::collections::HashMap;
@@ -235,7 +235,7 @@ pub fn retrieve_instance_subdir_path(
 }
 
 // Capability for extensions, CLI and external agents
-#[tauri::command]
+#[tauri::command(async)]
 pub fn read_instance_file(
   app: AppHandle,
   instance_id: String,
@@ -257,37 +257,42 @@ pub fn read_instance_file(
 }
 
 #[tauri::command]
-pub fn delete_instance(app: AppHandle, instance_id: String) -> SJMCLResult<()> {
-  let instance_binding = app.state::<Mutex<HashMap<String, Instance>>>();
-  let instance_state = instance_binding.lock().unwrap();
+pub async fn delete_instance(app: AppHandle, instance_id: String) -> SJMCLResult<()> {
+  // Resolve everything needed before awaiting; mutex guards are not Send.
+  let (version_path, next_instance_id, is_selected) = {
+    let instance_binding = app.state::<Mutex<HashMap<String, Instance>>>();
+    let instance_state = instance_binding.lock().unwrap();
+    let instance = instance_state
+      .get(&instance_id)
+      .ok_or(InstanceError::InstanceNotFoundByID)?;
+    let version_path = instance.version_path.clone();
+    let next_instance_id = instance_state.keys().next().cloned().unwrap_or_default();
 
-  let config_binding = app.state::<Mutex<LauncherConfig>>();
-  let mut config_state = config_binding.lock()?;
+    let config_binding = app.state::<Mutex<LauncherConfig>>();
+    let is_selected = config_binding.lock()?.states.shared.selected_instance_id == instance_id;
 
-  let instance = instance_state
-    .get(&instance_id)
-    .ok_or(InstanceError::InstanceNotFoundByID)?;
+    (version_path, next_instance_id, is_selected)
+  };
 
-  let version_path = &instance.version_path;
-  let path = Path::new(version_path);
+  // Deleting a modpack can remove tens of gigabytes; never do that on the main thread.
+  tokio::task::spawn_blocking(move || -> std::io::Result<()> {
+    if version_path.exists() {
+      fs::remove_dir_all(version_path)?;
+    }
+    Ok(())
+  })
+  .await
+  .map_err(|e| SJMCLError(format!("Failed to delete instance directory: {e}")))??;
 
-  if path.exists() {
-    fs::remove_dir_all(path)?;
-  }
   // not update state here. if send success to frontend, it will call retrieve_instance_list and update state there.
 
-  if config_state.states.shared.selected_instance_id == instance_id {
+  if is_selected {
+    let config_binding = app.state::<Mutex<LauncherConfig>>();
+    let mut config_state = config_binding.lock()?;
     config_state.partial_update(
       &app,
       "states.shared.selected_instance_id",
-      &serde_json::to_string(
-        &instance_state
-          .keys()
-          .next()
-          .cloned()
-          .unwrap_or_else(|| "".to_string()),
-      )
-      .unwrap_or_default(),
+      &serde_json::to_string(&next_instance_id).unwrap_or_default(),
     )?;
     config_state.save()?;
   }
@@ -821,7 +826,7 @@ pub async fn retrieve_server_resource_pack_list(
   Ok(info_list)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn retrieve_schematic_list(
   app: AppHandle,
   instance_id: String,
@@ -864,7 +869,7 @@ pub fn retrieve_schematic_list(
   Ok(schematic_list)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn retrieve_shader_pack_list(
   app: AppHandle,
   instance_id: String,
@@ -896,7 +901,7 @@ pub fn retrieve_shader_pack_list(
 }
 
 #[tauri::command]
-pub fn retrieve_screenshot_list(
+pub async fn retrieve_screenshot_list(
   app: AppHandle,
   instance_id: String,
 ) -> SJMCLResult<Vec<ScreenshotInfo>> {
@@ -910,27 +915,32 @@ pub fn retrieve_screenshot_list(
     return Ok(Vec::new());
   }
 
-  // The default screenshot format in Minecraft is PNG. For broader compatibility, JPG and JPEG formats are also included here.
-  let valid_extensions = RegexBuilder::new(r"\.(jpg|jpeg|png)$")
-    .case_insensitive(true)
-    .build()
-    .unwrap();
-  let mut screenshot_list = Vec::new();
-  for path in get_files_with_regex(screenshots_dir, &valid_extensions)? {
-    let metadata = path.metadata().unwrap();
-    let modified_time = metadata.modified().unwrap();
-    let timestamp = modified_time
-      .duration_since(SystemTime::UNIX_EPOCH)
-      .unwrap()
-      .as_secs();
-    screenshot_list.push(ScreenshotInfo {
-      file_name: path.file_stem().unwrap().to_string_lossy().to_string(),
-      file_path: path,
-      time: timestamp,
-    });
-  }
+  // Walking a large screenshot directory can be slow on network drives.
+  tokio::task::spawn_blocking(move || -> SJMCLResult<Vec<ScreenshotInfo>> {
+    // The default screenshot format in Minecraft is PNG. For broader compatibility, JPG and JPEG formats are also included here.
+    let valid_extensions = RegexBuilder::new(r"\.(jpg|jpeg|png)$")
+      .case_insensitive(true)
+      .build()
+      .unwrap();
+    let mut screenshot_list = Vec::new();
+    for path in get_files_with_regex(screenshots_dir, &valid_extensions)? {
+      let metadata = path.metadata().unwrap();
+      let modified_time = metadata.modified().unwrap();
+      let timestamp = modified_time
+        .duration_since(SystemTime::UNIX_EPOCH)
+        .unwrap()
+        .as_secs();
+      screenshot_list.push(ScreenshotInfo {
+        file_name: path.file_stem().unwrap().to_string_lossy().to_string(),
+        file_path: path,
+        time: timestamp,
+      });
+    }
 
-  Ok(screenshot_list)
+    Ok(screenshot_list)
+  })
+  .await
+  .map_err(|e| SJMCLError(format!("Failed to list screenshots: {e}")))?
 }
 
 lazy_static! {
@@ -994,41 +1004,49 @@ pub async fn retrieve_world_details(
 }
 
 #[tauri::command]
-pub fn create_launch_desktop_shortcut(
+pub async fn create_launch_desktop_shortcut(
   app: AppHandle,
   instance_id: String,
   icon_src: String,
 ) -> SJMCLResult<()> {
-  let binding = app.state::<Mutex<HashMap<String, Instance>>>();
-  let state = binding
-    .lock()
-    .map_err(|_| InstanceError::InstanceNotFoundByID)?;
-  let instance = state
-    .get(&instance_id)
-    .ok_or(InstanceError::InstanceNotFoundByID)?;
+  let (instance, url) = {
+    let binding = app.state::<Mutex<HashMap<String, Instance>>>();
+    let state = binding
+      .lock()
+      .map_err(|_| InstanceError::InstanceNotFoundByID)?;
+    let instance = state
+      .get(&instance_id)
+      .ok_or(InstanceError::InstanceNotFoundByID)?
+      .clone();
 
-  let name = instance.name.clone();
-  let encoded_id = url::form_urlencoded::Serializer::new(String::new())
-    .append_pair("id", &instance.id)
-    .finish()
-    .replace("+", "%20");
-  let url = format!("sjmcl://launch?{}", encoded_id);
-
-  #[cfg(any(target_os = "windows", target_os = "linux"))]
-  let icon_path = {
-    use crate::instance::helpers::misc::create_instance_shortcut_icon;
-    create_instance_shortcut_icon(&app, instance, &icon_src).ok()
-  };
-  #[cfg(target_os = "macos")]
-  let icon_path = {
-    let _ = icon_src; // explicitly consume to avoid warning
-    None
+    let encoded_id = url::form_urlencoded::Serializer::new(String::new())
+      .append_pair("id", &instance.id)
+      .finish()
+      .replace("+", "%20");
+    (instance, format!("sjmcl://launch?{}", encoded_id))
   };
 
-  create_url_shortcut(&app, name, url, icon_path)
-    .map_err(|_| InstanceError::ShortcutCreationFailed)?;
+  // Decoding and resizing the shortcut icon is file/image work; keep it off the main thread
+  // and release the instance map lock first.
+  tokio::task::spawn_blocking(move || -> SJMCLResult<()> {
+    #[cfg(any(target_os = "windows", target_os = "linux"))]
+    let icon_path = {
+      use crate::instance::helpers::misc::create_instance_shortcut_icon;
+      create_instance_shortcut_icon(&app, &instance, &icon_src).ok()
+    };
+    #[cfg(target_os = "macos")]
+    let icon_path = {
+      let _ = icon_src; // explicitly consume to avoid warning
+      None
+    };
 
-  Ok(())
+    create_url_shortcut(&app, instance.name.clone(), url, icon_path)
+      .map_err(|_| InstanceError::ShortcutCreationFailed)?;
+
+    Ok(())
+  })
+  .await
+  .map_err(|e| SJMCLError(format!("Failed to create shortcut: {e}")))?
 }
 
 #[tauri::command]
@@ -1585,7 +1603,7 @@ pub async fn retrieve_modpack_meta_info(
   ModpackMetaInfo::from_archive(&app, &file).await
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn add_custom_instance_icon(
   app: AppHandle,
   instance_id: String,
