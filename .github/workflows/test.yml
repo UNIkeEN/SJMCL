@@ -79,6 +79,9 @@ jobs:
       
       - name: Lint JavaScript/TypeScript Frontend
         run: pnpm eslint 'src/**/*.{js,jsx,ts,tsx}' --no-fix --max-warnings=0
+
+      - name: Run Frontend Tests
+        run: pnpm test
       
       - uses: dtolnay/rust-toolchain@stable
         with:
