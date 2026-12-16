@@ -7,14 +7,16 @@ import {
   Popover,
   PopoverBody,
   PopoverContent,
+  PopoverProps,
   PopoverTrigger,
   Spacer,
   Tooltip,
 } from "@chakra-ui/react";
-import React from "react";
+import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { FaCircleCheck, FaRegCircle } from "react-icons/fa6";
 import { LuChevronDown, LuX } from "react-icons/lu";
+import { useLauncherConfig } from "@/contexts/config";
 import { ChakraColorEnums, ColorSelectorType } from "@/enums/misc";
 
 interface ChakraColorSelectorProps extends BoxProps {
@@ -77,10 +79,19 @@ export const ChakraColorSelectPopover: React.FC<
   withUnselectButton = false,
   onUnselect,
 }) => {
+  const { config } = useLauncherConfig();
+  const isWebKit =
+    config.basicInfo.osType === "linux" || config.basicInfo.osType === "macos";
+  const popoverModifiers = useMemo<PopoverProps["modifiers"]>(() => {
+    if (!isWebKit) return undefined;
+
+    // WebKit can fail to paint transform-positioned popovers in non-scrolling containers. (#1372, #2215)
+    return [{ name: "computeStyles", options: { gpuAcceleration: false } }];
+  }, [isWebKit]);
   const hasSelectedColor = current !== "";
 
   return (
-    <Popover>
+    <Popover modifiers={popoverModifiers}>
       <PopoverTrigger>
         <IconButton
           size={size}
