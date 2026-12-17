@@ -73,6 +73,7 @@ interface ResourceDownloaderMenuProps {
   displayText: string;
   onChange: (value: string) => void;
   defaultValue: string;
+  onOpen?: () => void;
   options: React.ReactNode;
   value: string;
   width?: ResponsiveValue<number | string>;
@@ -108,6 +109,7 @@ const ResourceDownloaderMenu: React.FC<ResourceDownloaderMenuProps> = ({
   displayText,
   onChange,
   defaultValue,
+  onOpen,
   options,
   value,
   width = { base: 28 },
@@ -115,7 +117,7 @@ const ResourceDownloaderMenu: React.FC<ResourceDownloaderMenuProps> = ({
   return (
     <HStack>
       <Text>{label}</Text>
-      <Menu>
+      <Menu onOpen={onOpen}>
         <MenuButton
           as={Button}
           size="xs"
@@ -292,6 +294,10 @@ const ResourceDownloader: React.FC<ResourceDownloaderProps> = ({
   const { getGameVersionList } = useGlobalData();
 
   const [gameVersionList, setGameVersionList] = useState<string[]>([]);
+  const [isLoadingGameVersionList, setIsLoadingGameVersionList] =
+    useState<boolean>(true);
+  const [isGameVersionListFailed, setIsGameVersionListFailed] =
+    useState<boolean>(false);
 
   const [resourceList, setResourceList] = useState<OtherResourceInfo[]>([]);
   const [isLoadingResourceList, setIsLoadingResourceList] =
@@ -301,6 +307,7 @@ const ResourceDownloader: React.FC<ResourceDownloaderProps> = ({
 
   const [searchQuery, setSearchQuery] = useState<string>(initialSearchQuery);
   const [gameVersion, setGameVersion] = useState<string>("");
+  const userSelectedGameVersionRef = useRef<boolean>(false);
   const [selectedTag, setSelectedTag] = useState<string>("All");
   const [sortBy, setSortBy] = useState<string>(
     initialDownloadSource === OtherResourceSource.CurseForge
@@ -427,20 +434,36 @@ const ResourceDownloader: React.FC<ResourceDownloaderProps> = ({
     pageSize,
   ]);
 
+  const markGameVersionSelected = useCallback(() => {
+    userSelectedGameVersionRef.current = true;
+  }, []);
+
+  const loadGameVersionList = useCallback(
+    (sync = false) => {
+      setIsLoadingGameVersionList(true);
+      getGameVersionList(sync)
+        .then((list) => {
+          if (list && list !== GetStateFlag.Cancelled) {
+            const versionList = list
+              .filter(
+                (version: GameClientResourceInfo) =>
+                  version.gameType === "release"
+              )
+              .map((version: GameClientResourceInfo) => version.id);
+            setGameVersionList(["All", ...versionList]);
+            setIsGameVersionListFailed(false);
+          } else {
+            setIsGameVersionListFailed(true);
+          }
+        })
+        .finally(() => setIsLoadingGameVersionList(false));
+    },
+    [getGameVersionList]
+  );
+
   useEffect(() => {
-    getGameVersionList().then((list) => {
-      if (list && list !== GetStateFlag.Cancelled) {
-        const versionList = list
-          .filter(
-            (version: GameClientResourceInfo) => version.gameType === "release"
-          )
-          .map((version: GameClientResourceInfo) => version.id);
-        setGameVersionList(["All", ...versionList]);
-      } else {
-        setGameVersionList([]);
-      }
-    });
-  }, [getGameVersionList]);
+    loadGameVersionList();
+  }, [loadGameVersionList]);
 
   useEffect(() => {
     searchQueryRef.current = searchQuery;
@@ -451,6 +474,7 @@ const ResourceDownloader: React.FC<ResourceDownloaderProps> = ({
   }, [reFetchResourceList]);
 
   useEffect(() => {
+    if (userSelectedGameVersionRef.current) return;
     const initialVersion = curInstance?.version || "All";
     if (
       gameVersionList.length > 0 &&
@@ -539,24 +563,46 @@ const ResourceDownloader: React.FC<ResourceDownloaderProps> = ({
               ? t("ResourceDownloader.versionList.All")
               : gameVersion
           }
-          onChange={setGameVersion}
+          onChange={(value) => {
+            userSelectedGameVersionRef.current = true;
+            setGameVersion(value);
+          }}
+          onOpen={() => {
+            if (!isLoadingGameVersionList && isGameVersionListFailed) {
+              loadGameVersionList(true);
+            }
+          }}
           value={gameVersion}
           defaultValue={"All"}
-          options={
-            gameVersionList ? (
-              gameVersionList.map((item, index) => (
-                <MenuItemOption key={index} value={item} fontSize="xs">
-                  {item === "All"
-                    ? t("ResourceDownloader.versionList.All")
-                    : item}
+          options={[
+            <MenuItemOption
+              key="all"
+              value="All"
+              fontSize="xs"
+              onClick={markGameVersionSelected}
+            >
+              {t("ResourceDownloader.versionList.All")}
+            </MenuItemOption>,
+            ...gameVersionList
+              .filter((item) => item !== "All")
+              .map((item) => (
+                <MenuItemOption
+                  key={item}
+                  value={item}
+                  fontSize="xs"
+                  onClick={markGameVersionSelected}
+                >
+                  {item}
                 </MenuItemOption>
-              ))
-            ) : (
-              <MenuItemOption isDisabled px={0}>
-                <BeatLoader size={8} />
-              </MenuItemOption>
-            )
-          }
+              )),
+            ...(isLoadingGameVersionList
+              ? [
+                  <MenuItemOption key="loading" isDisabled px={0}>
+                    <BeatLoader size={8} />
+                  </MenuItemOption>,
+                ]
+              : []),
+          ]}
           width={menuWidths.version}
         />
 
