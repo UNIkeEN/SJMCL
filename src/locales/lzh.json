@@ -1560,7 +1560,22 @@
         "info": "覽資訊",
         "update": "驗迭更",
         "search": "尋",
-        "placeholder": "尋改囊……"
+        "placeholder": "尋改囊……",
+        "batch": "批理"
+      },
+      "batch": {
+        "deleteDialog": {
+          "title": "刪改囊",
+          "content": "誠欲刪戲例「{{instanceName}}」中所選之 {{count}} 改囊乎？"
+        },
+        "exit": "辭批理",
+        "selectAll": "悉選",
+        "selectedCount": "已選 {{count}} 項",
+        "toast": {
+          "deleteFailed": "{{count}} 改囊刪之未成",
+          "deleteSuccess": "既刪 {{count}} 改囊",
+          "toggleFailed": "{{count}} 改囊狀態切換未成"
+        }
       }
     }
   },

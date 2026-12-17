@@ -3,6 +3,7 @@ import {
   AvatarBadge,
   Box,
   Center,
+  Checkbox,
   Flex,
   HStack,
   Highlight,
@@ -23,6 +24,8 @@ import {
   LuCircleCheck,
   LuCircleMinus,
   LuClockArrowUp,
+  LuListChecks,
+  LuListX,
   LuSearch,
   LuSquareLibrary,
   LuTriangleAlert,
@@ -61,6 +64,31 @@ import { parseModLoaderVersion } from "@/utils/instance";
 import { base64ImgSrc } from "@/utils/string";
 
 const MOD_FILE_EXTENSIONS = ["jar", "zip", "litemod", "disabled"];
+
+// mirror the renaming done by the backend when a mod is enabled or disabled.
+const getToggledModInfo = (
+  mod: LocalModInfo,
+  enable: boolean
+): LocalModInfo => {
+  let newFilePath = mod.filePath;
+  let newRelativePath = mod.relativePath;
+  if (enable) {
+    // the backend strips every trailing ".disabled", case-insensitively.
+    newFilePath = newFilePath.replace(/(\.disabled)+$/i, "");
+    newRelativePath = newRelativePath.replace(/(\.disabled)+$/i, "");
+  }
+  if (!enable && !newFilePath.endsWith(".disabled")) {
+    newFilePath = newFilePath + ".disabled";
+    newRelativePath = newRelativePath + ".disabled";
+  }
+
+  return {
+    ...mod,
+    filePath: newFilePath,
+    relativePath: newRelativePath,
+    enabled: enable,
+  };
+};
 
 const InstanceModsPage = () => {
   const { t } = useTranslation();
@@ -105,6 +133,19 @@ const InstanceModsPage = () => {
   const [modsToCheckUpdate, setModsToCheckUpdate] = useState<LocalModInfo[]>(
     []
   );
+
+  const [isBatchMode, setIsBatchMode] = useState(false);
+  const [isBatchProcessing, setIsBatchProcessing] = useState(false);
+  const [selectedModPaths, setSelectedModPaths] = useState<Set<string>>(
+    new Set()
+  );
+  // only mods visible in the (filtered) list can be selected and operated on.
+  const selectedMods = filteredMods.filter((mod) =>
+    selectedModPaths.has(mod.filePath)
+  );
+  const isAllModsSelected =
+    filteredMods.length > 0 && selectedMods.length === filteredMods.length;
+  const isBatchBusy = isLoading || isBatchProcessing;
 
   const {
     isOpen: isChangeLoaderModalOpen,
@@ -207,6 +248,17 @@ const InstanceModsPage = () => {
   }, [query, localMods]);
 
   useEffect(() => {
+    // drop the selection of mods that are no longer listed (filtered out by search, deleted, etc.)
+    setSelectedModPaths((prev) => {
+      const visiblePaths = new Set(filteredMods.map((mod) => mod.filePath));
+      const next = new Set(
+        Array.from(prev).filter((path) => visiblePaths.has(path))
+      );
+      return next.size === prev.size ? prev : next;
+    });
+  }, [filteredMods]);
+
+  useEffect(() => {
     if (isSearching) searchInputRef.current?.focus();
   }, [isSearching]);
 
@@ -241,28 +293,11 @@ const InstanceModsPage = () => {
         (response) => {
           if (response.status === "success") {
             setLocalMods((prevMods) =>
-              prevMods.map((prev) => {
-                if (prev.filePath === filePath) {
-                  let newFilePath = prev.filePath;
-                  let newRelativePath = prev.relativePath;
-                  if (enable && newFilePath.endsWith(".disabled")) {
-                    newFilePath = newFilePath.slice(0, -9);
-                    newRelativePath = newRelativePath.slice(0, -9);
-                  }
-                  if (!enable && !newFilePath.endsWith(".disabled")) {
-                    newFilePath = newFilePath + ".disabled";
-                    newRelativePath = newRelativePath + ".disabled";
-                  }
-
-                  return {
-                    ...prev,
-                    filePath: newFilePath,
-                    relativePath: newRelativePath,
-                    enabled: enable,
-                  };
-                }
-                return prev;
-              })
+              prevMods.map((prev) =>
+                prev.filePath === filePath
+                  ? getToggledModInfo(prev, enable)
+                  : prev
+              )
             );
           } else {
             toast({
@@ -320,6 +355,120 @@ const InstanceModsPage = () => {
     [openGenericConfirmDialog, t, toast, getLocalModListWrapper, summary?.name]
   );
 
+  const handleToggleModSelection = (mod: LocalModInfo) => {
+    setSelectedModPaths((prev) => {
+      const next = new Set(prev);
+      if (next.has(mod.filePath)) {
+        next.delete(mod.filePath);
+      } else {
+        next.add(mod.filePath);
+      }
+      return next;
+    });
+  };
+
+  const handleSelectAllMods = () => {
+    setSelectedModPaths(
+      isAllModsSelected
+        ? new Set()
+        : new Set(filteredMods.map((mod) => mod.filePath))
+    );
+  };
+
+  const handleExitBatchMode = () => {
+    setIsBatchMode(false);
+    setSelectedModPaths(new Set());
+  };
+
+  const handleBatchToggleMods = async (enable: boolean) => {
+    const targetMods = selectedMods.filter((mod) => mod.enabled !== enable);
+
+    setIsBatchProcessing(true);
+    const responses = await Promise.all(
+      targetMods.map((mod) =>
+        InstanceService.toggleModByExtension(mod.filePath, enable)
+      )
+    );
+    setIsBatchProcessing(false);
+
+    // map old file paths to the renamed ones, to keep these mods selected.
+    const renamedPaths = new Map<string, string>();
+    targetMods.forEach((mod, index) => {
+      if (responses[index].status === "success") {
+        renamedPaths.set(mod.filePath, getToggledModInfo(mod, enable).filePath);
+      }
+    });
+    setLocalMods((prevMods) =>
+      prevMods.map((prev) =>
+        renamedPaths.has(prev.filePath) ? getToggledModInfo(prev, enable) : prev
+      )
+    );
+    setSelectedModPaths(
+      (prev) =>
+        new Set(Array.from(prev, (path) => renamedPaths.get(path) ?? path))
+    );
+
+    const failedResponses = responses.filter(
+      (response) => response.status !== "success"
+    );
+    if (failedResponses.length > 0) {
+      toast({
+        title: t("InstanceModsPage.modList.batch.toast.toggleFailed", {
+          count: failedResponses.length,
+        }),
+        description: failedResponses[0].details,
+        status: "error",
+      });
+      if (
+        failedResponses.some(
+          (response) => response.raw_error === InstanceError.FileNotFoundError
+        )
+      ) {
+        getLocalModListWrapper(true);
+      }
+    }
+  };
+
+  const handleBatchDeleteMods = () => {
+    openGenericConfirmDialog({
+      title: t("InstanceModsPage.modList.batch.deleteDialog.title"),
+      body: t("InstanceModsPage.modList.batch.deleteDialog.content", {
+        instanceName: summary?.name ?? "",
+        count: selectedMods.length,
+      }),
+      btnOK: t("General.delete"),
+      isAlert: true,
+      onOKCallback: async () => {
+        setIsBatchProcessing(true);
+        const responses = await Promise.all(
+          selectedMods.map((mod) => UtilsService.deleteFile(mod.filePath))
+        );
+        setIsBatchProcessing(false);
+
+        const failedResponses = responses.filter(
+          (response) => response.status !== "success"
+        );
+        if (failedResponses.length === 0) {
+          toast({
+            title: t("InstanceModsPage.modList.batch.toast.deleteSuccess", {
+              count: responses.length,
+            }),
+            status: "success",
+          });
+        } else {
+          toast({
+            title: t("InstanceModsPage.modList.batch.toast.deleteFailed", {
+              count: failedResponses.length,
+            }),
+            description: failedResponses[0].details,
+            status: "error",
+          });
+        }
+        getLocalModListWrapper(true);
+      },
+    });
+  };
+
   const modSecMenuOperations = [
     {
       icon: "openFolder",
@@ -360,6 +509,43 @@ const InstanceModsPage = () => {
       onClick: () => {
         getLocalModListWrapper(true);
       },
+    },
+    {
+      icon: LuListChecks,
+      label: t("InstanceModsPage.modList.menu.batch"),
+      onClick: () => setIsBatchMode(true),
+      disable: isLoading || localMods.length === 0,
+    },
+  ];
+
+  const modBatchOperations = [
+    {
+      icon: LuCircleCheck,
+      label: t("General.enable"),
+      danger: false,
+      onClick: () => handleBatchToggleMods(true),
+      disable: isBatchBusy || !selectedMods.some((mod) => !mod.enabled),
+    },
+    {
+      icon: LuCircleMinus,
+      label: t("General.disable"),
+      danger: false,
+      onClick: () => handleBatchToggleMods(false),
+      disable: isBatchBusy || !selectedMods.some((mod) => mod.enabled),
+    },
+    {
+      icon: "delete",
+      label: t("General.delete"),
+      danger: true,
+      onClick: handleBatchDeleteMods,
+      disable: isBatchBusy || selectedMods.length === 0,
+    },
+    {
+      icon: LuListX,
+      label: t("InstanceModsPage.modList.batch.exit"),
+      danger: false,
+      onClick: handleExitBatchMode,
+      disable: isBatchProcessing,
     },
   ];
 
@@ -421,6 +607,31 @@ const InstanceModsPage = () => {
       },
     },
   ];
+
+  const renderModAvatar = (mod: LocalModInfo) => (
+    <Avatar
+      src={base64ImgSrc(mod.iconSrc)}
+      name={mod.name || mod.fileName}
+      boxSize="28px"
+      borderRadius="4px"
+      style={{
+        filter: mod.enabled ? "none" : "grayscale(90%)",
+        opacity: mod.enabled ? 1 : 0.5,
+      }}
+    >
+      <AvatarBadge
+        bg={
+          mod.enabled
+            ? mod.potentialIncompatibility
+              ? "orange"
+              : "green"
+            : "black" // black with 0.5 opacity looks like gray.
+        }
+        boxSize="0.75em"
+        borderWidth={2}
+      />
+    </Avatar>
+  );
 
   return (
     <>
@@ -528,18 +739,55 @@ const InstanceModsPage = () => {
         }}
         headExtra={
           <HStack spacing={2}>
-            {modSecMenuOperations.map((btn, index) => (
-              <CommonIconButton
-                key={index}
-                icon={btn.icon}
-                label={btn.label}
-                onClick={btn.onClick}
-                size="xs"
-                fontSize="sm"
-                h={21}
-                isDisabled={btn.disable}
-              />
-            ))}
+            {isBatchMode ? (
+              <>
+                <Checkbox
+                  isChecked={isAllModsSelected}
+                  isIndeterminate={
+                    selectedMods.length > 0 && !isAllModsSelected
+                  }
+                  isDisabled={isBatchBusy || filteredMods.length === 0}
+                  onChange={handleSelectAllMods}
+                  colorScheme={primaryColor}
+                  borderColor="gray.400"
+                  mr={1}
+                >
+                  <Text fontSize="xs-sm">
+                    {selectedMods.length > 0
+                      ? t("InstanceModsPage.modList.batch.selectedCount", {
+                          count: selectedMods.length,
+                        })
+                      : t("InstanceModsPage.modList.batch.selectAll")}
+                  </Text>
+                </Checkbox>
+                {modBatchOperations.map((btn, index) => (
+                  <CommonIconButton
+                    key={index}
+                    icon={btn.icon}
+                    label={btn.label}
+                    colorScheme={btn.danger ? "red" : "gray"}
+                    onClick={btn.onClick}
+                    size="xs"
+                    fontSize="sm"
+                    h={21}
+                    isDisabled={btn.disable}
+                  />
+                ))}
+              </>
+            ) : (
+              modSecMenuOperations.map((btn, index) => (
+                <CommonIconButton
+                  key={index}
+                  icon={btn.icon}
+                  label={btn.label}
+                  onClick={btn.onClick}
+                  size="xs"
+                  fontSize="sm"
+                  h={21}
+                  isDisabled={btn.disable}
+                />
+              ))
+            )}
 
             {isSearching ? (
               <HStack>
@@ -592,6 +840,12 @@ const InstanceModsPage = () => {
               <OptionItem
                 key={mod.filePath}
                 childrenOnHover
+                isFullClickZone={isBatchMode}
+                onClick={
+                  isBatchMode && !isBatchBusy
+                    ? () => handleToggleModSelection(mod)
+                    : undefined
+                }
                 title={
                   <Text
                     fontSize="xs-sm"
@@ -642,42 +896,39 @@ const InstanceModsPage = () => {
                   </Text>
                 }
                 prefixElement={
-                  <Avatar
-                    src={base64ImgSrc(mod.iconSrc)}
-                    name={mod.name || mod.fileName}
-                    boxSize="28px"
-                    borderRadius="4px"
-                    style={{
-                      filter: mod.enabled ? "none" : "grayscale(90%)",
-                      opacity: mod.enabled ? 1 : 0.5,
-                    }}
-                  >
-                    <AvatarBadge
-                      bg={
-                        mod.enabled
-                          ? mod.potentialIncompatibility
-                            ? "orange"
-                            : "green"
-                          : "black" // black with 0.5 opacity looks like gray.
-                      }
-                      boxSize="0.75em"
-                      borderWidth={2}
-                    />
-                  </Avatar>
+                  isBatchMode ? (
+                    <HStack spacing={2.5}>
+                      {/* stop propagation so that the row click handler won't toggle it again */}
+                      <Box onClick={(e) => e.stopPropagation()}>
+                        <Checkbox
+                          isChecked={selectedModPaths.has(mod.filePath)}
+                          isDisabled={isBatchBusy}
+                          onChange={() => handleToggleModSelection(mod)}
+                          colorScheme={primaryColor}
+                          borderColor="gray.400"
+                        />
+                      </Box>
+                      {renderModAvatar(mod)}
+                    </HStack>
+                  ) : (
+                    renderModAvatar(mod)
+                  )
                 }
                 titleLineWrap={false}
               >
-                <HStack spacing={0}>
-                  {modItemMenuOperations(mod).map((item, index) => (
-                    <CommonIconButton
-                      key={index}
-                      icon={item.icon}
-                      label={item.label}
-                      colorScheme={item.danger ? "red" : "gray"}
-                      onClick={item.onClick}
-                    />
-                  ))}
-                </HStack>
+                {!isBatchMode && (
+                  <HStack spacing={0}>
+                    {modItemMenuOperations(mod).map((item, index) => (
+                      <CommonIconButton
+                        key={index}
+                        icon={item.icon}
+                        label={item.label}
+                        colorScheme={item.danger ? "red" : "gray"}
+                        onClick={item.onClick}
+                      />
+                    ))}
+                  </HStack>
+                )}
               </OptionItem>
             ))}
           />

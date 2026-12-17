@@ -1560,7 +1560,22 @@
         "info": "Mod Info",
         "update": "Update",
         "search": "Search",
-        "placeholder": " Search mods..."
+        "placeholder": " Search mods...",
+        "batch": "Batch Operations"
+      },
+      "batch": {
+        "deleteDialog": {
+          "title": "Delete Mods",
+          "content": "Confirm delete the {{count}} selected mod(s) in the game instance \"{{instanceName}}\"?"
+        },
+        "exit": "Exit Batch Operations",
+        "selectAll": "Select All",
+        "selectedCount": "{{count}} selected",
+        "toast": {
+          "deleteFailed": "Failed to delete {{count}} mod(s)",
+          "deleteSuccess": "Deleted {{count}} mod(s)",
+          "toggleFailed": "Failed to toggle the state of {{count}} mod(s)"
+        }
       }
     }
   },
