@@ -35,8 +35,12 @@ also be triggered manually with `workflow_dispatch`.
 - In-app self-updating is not supported on Linux; updates are meant to be
   delivered by Flatpak once the app is published.
 - Java runtimes downloaded by the launcher live inside the sandbox and can be
-  executed there. Java installed on the host is not visible to the sandbox;
-  users can still point the launcher at a JRE through the file chooser.
+  executed there. Host Java installations under `/usr/lib/jvm` are exposed
+  read-only through `--filesystem=host-os:ro` (Flatpak mounts the host OS at
+  `/run/host`) and are discovered automatically by the launcher. Note that
+  `/usr` is reserved by Flatpak, so `/usr/lib/jvm` cannot be exposed with a
+  direct `--filesystem` entry. Other host paths can still be picked through the
+  file chooser.
 - `--filesystem=home` is granted because game directories can be anywhere in
   the user's home. This can be narrowed later through the document portal.
 

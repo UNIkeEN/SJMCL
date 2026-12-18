@@ -28,6 +28,9 @@ finish-args:
   # Common removable media locations used for game directories.
   - --filesystem=/media
   - --filesystem=/run/media
+  # Read-only host OS access (mounted at /run/host) so Java runtimes under
+  # /usr/lib/jvm on the host can be discovered and used by the launcher.
+  - --filesystem=host-os:ro
   # Desktop integration
   - --talk-name=org.freedesktop.Notifications
   - --talk-name=org.kde.StatusNotifierWatcher
