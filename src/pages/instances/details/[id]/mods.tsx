@@ -54,7 +54,10 @@ import { OtherResourceType } from "@/enums/resource";
 import { InstanceError } from "@/enums/service-error";
 import { GetStateFlag } from "@/hooks/get-state";
 import { LocalModInfo } from "@/models/instance/misc";
-import { InstanceService } from "@/services/instance";
+import {
+  InstanceService,
+  LocalModTranslationUpdate,
+} from "@/services/instance";
 import { ResourceService } from "@/services/resource";
 import { UtilsService } from "@/services/utils";
 import { parseModLoaderVersion } from "@/utils/instance";
@@ -183,15 +186,43 @@ const InstanceModsPage = () => {
     return unlisten;
   }, [getLocalModListWrapper]);
 
-  // Background translation warmup finished: refresh once so translated names
-  // appear without re-parsing the jars (the backend cache makes this cheap).
+  // Background translation warmup: patch translated fields in place so the
+  // list stays visible with English names and only the ready rows change.
   useEffect(() => {
+    const mergeTranslations = (incoming: LocalModTranslationUpdate[]) => {
+      const byPath = new Map(incoming.map((item) => [item.filePath, item]));
+      setLocalMods((prev) =>
+        prev.map((mod) => {
+          const next = byPath.get(mod.filePath);
+          if (!next) return mod;
+          const translatedName = next.translatedName ?? undefined;
+          const translatedDescription = next.translatedDescription ?? undefined;
+          if (
+            translatedName === mod.translatedName &&
+            translatedDescription === mod.translatedDescription
+          ) {
+            return mod;
+          }
+          return { ...mod, translatedName, translatedDescription };
+        })
+      );
+    };
+
     const unlisten = InstanceService.onLocalModsTranslated((payload) => {
       if (payload.instanceId !== instanceId) return;
-      getLocalModListWrapper(true);
+      if (payload.translations?.length) {
+        mergeTranslations(payload.translations);
+        return;
+      }
+      // Final notification: reconcile once with all cached translations.
+      InstanceService.retrieveLocalModList(instanceId).then((response) => {
+        if (response.status === "success") {
+          mergeTranslations(response.data);
+        }
+      });
     });
     return unlisten;
-  }, [instanceId, getLocalModListWrapper]);
+  }, [instanceId]);
 
   useEffect(() => {
     const keywords = query.trim().toLowerCase().split(/\s+/);

@@ -302,46 +302,59 @@ pub fn spawn_local_mod_translation_warmup(
       .map(|count| count.get().clamp(1, 2))
       .unwrap_or(1);
 
-    let results: Vec<(PathBuf, Option<String>, Option<String>)> =
-      futures::stream::iter(pending.into_iter().map(|(file_path, file_name)| {
-        let app = app.clone();
-        async move {
-          let cache_key = file_path.clone();
-          let mut info = LocalModInfo {
-            file_path,
-            file_name,
-            ..Default::default()
-          };
-          add_local_mod_translations(&app, &mut info).await.ok()?;
-          Some((cache_key, info.translated_name, info.translated_description))
-        }
-      }))
-      .buffer_unordered(concurrency)
-      .filter_map(|result| async move { result })
-      .collect()
-      .await;
+    let mut stream = futures::stream::iter(pending.into_iter().map(|(file_path, file_name)| {
+      let app = app.clone();
+      async move {
+        let mut info = LocalModInfo {
+          file_path,
+          file_name,
+          ..Default::default()
+        };
+        add_local_mod_translations(&app, &mut info).await.ok()?;
+        Some(info)
+      }
+    }))
+    .buffer_unordered(concurrency);
 
-    if results.is_empty() {
-      app
-        .state::<LocalModTranslationWarmup>()
-        .release(&instance_id);
-      return;
-    }
-
-    if let Ok(mut cache) = app.state::<Mutex<LocalModTranslationsCache>>().lock() {
-      for (file_path, translated_name, translated_description) in results {
+    // Store and publish each finished translation right away so an open page
+    // can patch the affected rows instead of waiting for the whole warmup.
+    let mut completed = 0usize;
+    while let Some(Some(info)) = stream.next().await {
+      completed += 1;
+      let file_path = info.file_path.to_string_lossy().to_string();
+      if let Ok(mut cache) = app.state::<Mutex<LocalModTranslationsCache>>().lock() {
         cache.translations.insert(
-          file_path.to_string_lossy().to_string(),
-          LocalModTranslationEntry::new(translated_name, translated_description),
+          file_path.clone(),
+          LocalModTranslationEntry::new(
+            info.translated_name.clone(),
+            info.translated_description.clone(),
+          ),
         );
       }
+      let _ = app.emit(
+        "instance:local-mods-translated",
+        serde_json::json!({
+          "instanceId": instance_id,
+          "translations": [{
+            "filePath": file_path,
+            "translatedName": info.translated_name,
+            "translatedDescription": info.translated_description,
+          }],
+        }),
+      );
+    }
+
+    if completed > 0
+      && let Ok(mut cache) = app.state::<Mutex<LocalModTranslationsCache>>().lock()
+    {
       let _ = cache.save();
     }
 
     app
       .state::<LocalModTranslationWarmup>()
       .release(&instance_id);
-    // Give the page a moment to register its listener after the list response.
+    // Give the page a moment to register its listener after the list response,
+    // then let it reconcile once so nothing emitted earlier is missed.
     tokio::time::sleep(std::time::Duration::from_millis(300)).await;
     let _ = app.emit(
       "instance:local-mods-translated",

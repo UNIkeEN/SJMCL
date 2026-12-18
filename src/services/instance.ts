@@ -25,6 +25,18 @@ import { responseHandler } from "@/utils/response";
 
 export const LOCAL_MODS_TRANSLATED_EVENT = "instance:local-mods-translated";
 
+export interface LocalModTranslationUpdate {
+  filePath: string;
+  translatedName?: string | null;
+  translatedDescription?: string | null;
+}
+
+export interface LocalModsTranslatedPayload {
+  instanceId: string;
+  // Empty/omitted on the final notification of a finished warmup.
+  translations?: LocalModTranslationUpdate[];
+}
+
 /**
  * Service class for managing instances and its local resources.
  */
@@ -610,9 +622,9 @@ export class InstanceService {
    * @returns {() => void}
    */
   static onLocalModsTranslated(
-    callback: (payload: { instanceId: string }) => void
+    callback: (payload: LocalModsTranslatedPayload) => void
   ): () => void {
-    const unlisten = getCurrentWebview().listen<{ instanceId: string }>(
+    const unlisten = getCurrentWebview().listen<LocalModsTranslatedPayload>(
       LOCAL_MODS_TRANSLATED_EVENT,
       (event) => {
         callback(event.payload);
