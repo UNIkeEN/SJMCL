@@ -97,13 +97,46 @@ const countLogEntries = (entries: LogEntry[]): Record<LogLevel, number> => {
   return counts;
 };
 
+// Longest prefix of `pending` that is also a suffix of `snapshot`. Lines that
+// arrived while the log snapshot was being read may already be included in it;
+// only the trailing new lines should be appended.
+const findSequenceOverlap = (snapshot: string[], pending: string[]): number => {
+  if (snapshot.length === 0 || pending.length === 0) return 0;
+
+  const prefix = new Array<number>(pending.length).fill(0);
+  for (let i = 1, matched = 0; i < pending.length; ) {
+    if (pending[i] === pending[matched]) {
+      prefix[i++] = ++matched;
+    } else if (matched > 0) {
+      matched = prefix[matched - 1];
+    } else {
+      prefix[i++] = 0;
+    }
+  }
+
+  let matched = 0;
+  for (const line of snapshot) {
+    while (
+      matched > 0 &&
+      (matched === pending.length || line !== pending[matched])
+    ) {
+      matched = prefix[matched - 1];
+    }
+    if (matched < pending.length && line === pending[matched]) {
+      matched++;
+    }
+  }
+  return matched;
+};
+
 const GameLogPage: React.FC = () => {
   const { t } = useTranslation();
   const { config } = useLauncherConfig();
   const primaryColor = config.appearance.theme.primaryColor;
   const logFontFamily = config.appearance.font.logFontFamily;
 
-  const [logs, setLogs] = useState<LogEntry[]>([]);
+  const logsRef = useRef<LogEntry[]>([]);
+  const [logVersion, setLogVersion] = useState(0);
   const [logCounts, setLogCounts] =
     useState<Record<LogLevel, number>>(emptyLogCounts);
   const [searchInput, setSearchInput] = useState<string>("");
@@ -123,6 +156,7 @@ const GameLogPage: React.FC = () => {
   const userScrolledRef = useRef(false);
   const lastLevelRef = useRef<LogLevel>("INFO");
   const pendingLogsRef = useRef<string[]>([]);
+  const snapshotReadyRef = useRef(false);
   const flushTimerRef = useRef<number | null>(null);
   const cacheRef = useRef(
     new CellMeasurerCache({
@@ -153,7 +187,10 @@ const GameLogPage: React.FC = () => {
       lastLevelRef.current
     );
 
-    setLogs((prevLogs) => prevLogs.concat(entries));
+    // Mutate the retained history in place and bump a version counter so each
+    // batch is O(new entries) instead of copying the entire accumulated log.
+    logsRef.current.push(...entries);
+    setLogVersion((version) => version + 1);
     setLogCounts((prevCounts) => {
       const counts = { ...prevCounts };
       for (const entry of entries) {
@@ -171,25 +208,48 @@ const GameLogPage: React.FC = () => {
   }, [flushPendingLogs]);
 
   useEffect(() => {
+    let cancelled = false;
     (async () => {
       launchingIdRef.current = parseIdFromWindowLabel(
         getCurrentWebviewWindow().label
       );
       const launchingId = launchingIdRef.current;
-      if (!launchingId) return;
+      if (!launchingId) {
+        snapshotReadyRef.current = true;
+        return;
+      }
 
       const res = await LaunchService.retrieveGameLog(launchingId);
+      if (cancelled) return;
+
       if (res.status === "success" && Array.isArray(res.data)) {
-        const entries: LogEntry[] = [];
-        lastLevelRef.current = appendLogEntries(entries, res.data, "INFO");
-        // Lines that arrived while the file was being read are already part of the
-        // file snapshot; drop them to avoid duplicates.
+        // Live lines may have arrived while the file snapshot was in flight.
+        // Lines already included in the snapshot are its suffix; append only
+        // the remaining trailing lines to avoid both dropping and duplicating.
+        const pending = pendingLogsRef.current;
+        const overlap = findSequenceOverlap(res.data, pending);
+        const mergedLines = res.data.concat(pending.slice(overlap));
         pendingLogsRef.current = [];
-        setLogs(entries);
+
+        const entries: LogEntry[] = [];
+        lastLevelRef.current = appendLogEntries(entries, mergedLines, "INFO");
+        logsRef.current = entries;
+        setLogVersion((version) => version + 1);
         setLogCounts(countLogEntries(entries));
+        snapshotReadyRef.current = true;
+      } else {
+        // Snapshot failed but live lines are still valid; flush them below.
+        snapshotReadyRef.current = true;
+      }
+      if (pendingLogsRef.current.length > 0) {
+        scheduleFlush();
       }
     })();
-  }, []);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [scheduleFlush]);
 
   // ------- Live log stream and auto scroll -------
 
@@ -198,7 +258,9 @@ const GameLogPage: React.FC = () => {
       const lines = typeof payload === "string" ? [payload] : payload;
       if (lines.length === 0) return;
       pendingLogsRef.current.push(...lines);
-      scheduleFlush();
+      // Hold output until the initial file snapshot is reconciled so the
+      // snapshot cannot overwrite lines that arrived while it was in flight.
+      if (snapshotReadyRef.current) scheduleFlush();
     });
     return () => {
       unlisten();
@@ -219,9 +281,9 @@ const GameLogPage: React.FC = () => {
     if (userScrolledRef.current) return;
 
     requestAnimationFrame(() => {
-      listRef.current?.scrollToRow(logs.length - 1);
+      listRef.current?.scrollToRow(logsRef.current.length - 1);
     });
-  }, [logs.length]);
+  }, [logVersion]);
 
   // ------- Log level styling, parsing and filtering -------
 
@@ -243,6 +305,8 @@ const GameLogPage: React.FC = () => {
   };
 
   const filteredLogs = useMemo(() => {
+    void logVersion;
+    const logs = logsRef.current;
     const term = searchTerm.trim().toLowerCase();
     const hasHiddenLevel = Object.values(filterStates).some(
       (enabled) => !enabled
@@ -257,7 +321,7 @@ const GameLogPage: React.FC = () => {
         filterStates[entry.level] &&
         (term === "" || entry.text.toLowerCase().includes(term))
     );
-  }, [logs, filterStates, searchTerm]);
+  }, [logVersion, filterStates, searchTerm]);
 
   // ------- Custom multi-row selection and copy handler (to fix issue#1462) -------
 
@@ -383,7 +447,8 @@ const GameLogPage: React.FC = () => {
       flushTimerRef.current = null;
     }
     lastLevelRef.current = "INFO";
-    setLogs([]);
+    logsRef.current = [];
+    setLogVersion((version) => version + 1);
     setLogCounts(emptyLogCounts());
     cacheRef.current.clearAll();
   };

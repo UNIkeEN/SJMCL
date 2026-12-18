@@ -331,10 +331,19 @@ impl ConfigPersist {
           *dirty = false;
           drop(dirty);
 
-          let binding = app.state::<Mutex<LauncherConfig>>();
-          if let Ok(config) = binding.lock() {
-            if let Err(error) = config.save() {
-              log::warn!("Failed to persist launcher config: {error}");
+          let save_error = {
+            let binding = app.state::<Mutex<LauncherConfig>>();
+            match binding.lock() {
+              Ok(config) => config.save().err(),
+              Err(_) => None,
+            }
+          };
+          if let Some(error) = save_error {
+            log::warn!("Failed to persist launcher config: {error}");
+            // Keep the pending write so the next iteration retries instead of
+            // silently dropping the changed settings.
+            if let Ok(mut dirty) = lock.lock() {
+              *dirty = true;
             }
           }
         }

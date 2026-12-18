@@ -188,15 +188,16 @@ const InstanceModsPage = () => {
 
   // Background translation warmup: patch translated fields in place so the
   // list stays visible with English names and only the ready rows change.
-  useEffect(() => {
-    const mergeTranslations = (incoming: LocalModTranslationUpdate[]) => {
+  const handleMergeTranslations = useCallback(
+    (incoming: LocalModTranslationUpdate[]) => {
       const byPath = new Map(incoming.map((item) => [item.filePath, item]));
       setLocalMods((prev) =>
         prev.map((mod) => {
           const next = byPath.get(mod.filePath);
           if (!next) return mod;
           const translatedName = next.translatedName ?? undefined;
-          const translatedDescription = next.translatedDescription ?? undefined;
+          const translatedDescription =
+            next.translatedDescription ?? undefined;
           if (
             translatedName === mod.translatedName &&
             translatedDescription === mod.translatedDescription
@@ -206,23 +207,30 @@ const InstanceModsPage = () => {
           return { ...mod, translatedName, translatedDescription };
         })
       );
-    };
+    },
+    []
+  );
 
-    const unlisten = InstanceService.onLocalModsTranslated((payload) => {
+  const handleSubscribeLocalModsTranslated = useCallback(() => {
+    return InstanceService.onLocalModsTranslated((payload) => {
       if (payload.instanceId !== instanceId) return;
       if (payload.translations?.length) {
-        mergeTranslations(payload.translations);
+        handleMergeTranslations(payload.translations);
         return;
       }
       // Final notification: reconcile once with all cached translations.
       InstanceService.retrieveLocalModList(instanceId).then((response) => {
         if (response.status === "success") {
-          mergeTranslations(response.data);
+          handleMergeTranslations(response.data);
         }
       });
     });
-    return unlisten;
-  }, [instanceId]);
+  }, [instanceId, handleMergeTranslations]);
+
+  useEffect(
+    () => handleSubscribeLocalModsTranslated(),
+    [handleSubscribeLocalModsTranslated]
+  );
 
   useEffect(() => {
     const keywords = query.trim().toLowerCase().split(/\s+/);

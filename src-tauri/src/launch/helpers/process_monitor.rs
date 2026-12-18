@@ -6,7 +6,7 @@ use std::io::{BufRead, BufReader, BufWriter, Write};
 use std::path::PathBuf;
 use std::process::{Child, Command};
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
+use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender, SyncSender};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 use std::{fs, thread};
@@ -22,6 +22,9 @@ use crate::utils::shell::execute_command_line;
 use crate::utils::window::create_webview_window;
 
 const POLLING_OPERATION_INTERVAL_MS: u64 = 2000;
+/// Bound queued log lines so a slow disk or webview applies backpressure to the
+/// output readers instead of letting launcher memory grow without limit.
+const LOG_CHANNEL_CAPACITY: usize = 4096;
 
 /// Shared, buffered game log file. Both output pipes append through the same writer
 /// so the file keeps a single write order.
@@ -117,7 +120,7 @@ impl LogSink {
 
 struct OutputPipe<T: Read + Send + 'static> {
   out: T,
-  tx: Sender<String>,
+  tx: SyncSender<String>,
   start_time: Arc<Mutex<Option<Instant>>>,
   ready_tx: Sender<()>,
   game_ready_flag: Arc<AtomicBool>,
@@ -207,7 +210,7 @@ pub async fn monitor_process(
   let game_ready_flag = Arc::new(AtomicBool::new(false));
   let start_time: Arc<Mutex<Option<Instant>>> = Arc::new(Mutex::new(None)); // used to calculate play time
 
-  let (log_tx, log_rx) = mpsc::channel::<String>();
+  let (log_tx, log_rx) = mpsc::sync_channel::<String>(LOG_CHANNEL_CAPACITY);
   let log_sink = LogSink::spawn(
     app.clone(),
     label.clone(),

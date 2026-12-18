@@ -92,13 +92,38 @@ impl Storage for LocalModTranslationsCache {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(from = "LocalModTranslationEntryRaw")]
 pub struct LocalModTranslationEntry {
   pub translated_name: Option<String>,
   pub translated_description: Option<String>,
   /// True when both lookups failed; retried much sooner than a successful entry.
-  #[serde(default)]
   pub failed: bool,
   pub timestamp: u64,
+}
+
+#[derive(Deserialize)]
+struct LocalModTranslationEntryRaw {
+  #[serde(default)]
+  translated_name: Option<String>,
+  #[serde(default)]
+  translated_description: Option<String>,
+  #[serde(default)]
+  failed: Option<bool>,
+  timestamp: u64,
+}
+
+impl From<LocalModTranslationEntryRaw> for LocalModTranslationEntry {
+  fn from(raw: LocalModTranslationEntryRaw) -> Self {
+    let failed = raw
+      .failed
+      .unwrap_or_else(|| raw.translated_name.is_none() && raw.translated_description.is_none());
+    Self {
+      translated_name: raw.translated_name,
+      translated_description: raw.translated_description,
+      failed,
+      timestamp: raw.timestamp,
+    }
+  }
 }
 
 impl LocalModTranslationEntry {

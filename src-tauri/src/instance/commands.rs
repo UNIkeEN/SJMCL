@@ -262,39 +262,50 @@ pub fn read_instance_file(
 
 #[tauri::command]
 pub async fn delete_instance(app: AppHandle, instance_id: String) -> SJMCLResult<()> {
-  // Resolve everything needed before awaiting; mutex guards are not Send.
-  let (version_path, next_instance_id, is_selected) = {
+  let version_path = {
     let instance_binding = app.state::<Mutex<HashMap<String, Instance>>>();
     let instance_state = instance_binding.lock().unwrap();
     let instance = instance_state
       .get(&instance_id)
       .ok_or(InstanceError::InstanceNotFoundByID)?;
-    let version_path = instance.version_path.clone();
-    let next_instance_id = instance_state.keys().next().cloned().unwrap_or_default();
-
-    let config_binding = app.state::<Mutex<LauncherConfig>>();
-    let is_selected = config_binding.lock()?.states.shared.selected_instance_id == instance_id;
-
-    (version_path, next_instance_id, is_selected)
+    instance.version_path.clone()
   };
 
   // Deleting a modpack can remove tens of gigabytes; never do that on the main thread.
   tokio::task::spawn_blocking(move || -> std::io::Result<()> {
-    if version_path.exists() {
-      fs::remove_dir_all(version_path)?;
+    match fs::remove_dir_all(&version_path) {
+      Ok(()) => Ok(()),
+      // A concurrent delete of the same instance already removed it.
+      Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(()),
+      Err(error) => Err(error),
     }
-    Ok(())
   })
   .await
   .map_err(|e| SJMCLError(format!("Failed to delete instance directory: {e}")))??;
 
+  // Drop the deleted instance from the in-memory map before choosing the next
+  // selection, so a stale or concurrently deleted instance cannot be picked.
+  let next_instance_id = {
+    let instance_binding = app.state::<Mutex<HashMap<String, Instance>>>();
+    let mut instance_state = instance_binding.lock().unwrap();
+    instance_state.remove(&instance_id);
+    instance_state
+      .iter()
+      .find(|(id, instance)| id.as_str() != instance_id.as_str() && instance.version_path.exists())
+      .map(|(id, _)| id.clone())
+      .unwrap_or_default()
+  };
+
   // not update state here. if send success to frontend, it will call retrieve_instance_list and update state there.
   app.state::<ModListCache>().remove(&instance_id);
+  app.state::<ModListScanLock>().remove(&instance_id);
   remove_mod_list_cache(&instance_id);
 
-  if is_selected {
-    let config_binding = app.state::<Mutex<LauncherConfig>>();
-    let mut config_state = config_binding.lock()?;
+  // Re-read the current selection instead of using a value captured before the
+  // deletion await; the user may have selected another instance meanwhile.
+  let config_binding = app.state::<Mutex<LauncherConfig>>();
+  let mut config_state = config_binding.lock()?;
+  if config_state.states.shared.selected_instance_id == instance_id {
     config_state.partial_update(
       &app,
       "states.shared.selected_instance_id",
@@ -619,9 +630,10 @@ pub async fn retrieve_local_mod_list(
     None => return Ok(Vec::new()),
   };
 
-  // Serialize scans of the same instance (page + widget can open together).
+  // Serialize scans of the same instance (page + widget can open together),
+  // without blocking scans of other instances.
   let scan_lock = app.state::<ModListScanLock>();
-  let scan_guard = scan_lock.0.lock().await;
+  let scan_guard = scan_lock.lock(&instance_id).await;
 
   // Walking the directory and stat-ing every jar is blocking I/O.
   let (mod_paths, fingerprint) = {
