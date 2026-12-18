@@ -122,11 +122,12 @@ export class LaunchService {
   }
 
   /**
-   * LISTEN to the game log output line by line.
+   * LISTEN to the game log output. Lines are delivered in batches; a single
+   * line is still emitted as soon as it is produced.
    * @param callback The callback function to be called when the game log is output.
    */
-  static onGameProcessOutput(callback: (payload: string) => void) {
-    const unlisten = getCurrentWebview().listen<string>(
+  static onGameProcessOutput(callback: (payload: string | string[]) => void) {
+    const unlisten = getCurrentWebview().listen<string | string[]>(
       GAME_PROCESS_OUTPUT_EVENT,
       (event) => {
         callback(event.payload);

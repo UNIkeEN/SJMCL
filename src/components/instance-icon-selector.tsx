@@ -23,7 +23,7 @@ import SelectableButton from "@/components/common/selectable-button";
 import { useLauncherConfig } from "@/contexts/config";
 import { useToast } from "@/contexts/toast";
 import { InstanceService } from "@/services/instance";
-import { getInstanceIconSrc } from "@/utils/instance";
+import { bumpInstanceIconVersion, getInstanceIconSrc } from "@/utils/instance";
 
 interface InstanceIconSelectorProps extends StackProps {
   value?: string;
@@ -61,7 +61,7 @@ const IconSelectableButton: React.FC<{
     >
       <Center w="100%">
         <Image
-          src={getInstanceIconSrc(src, versionPath)}
+          src={getInstanceIconSrc(src, versionPath, refreshKey)}
           alt={src}
           boxSize="24px"
           onError={() => setOk(false)}
@@ -105,6 +105,7 @@ export const InstanceIconSelector: React.FC<InstanceIconSelectorProps> = ({
           (response) => {
             if (response.status === "success") {
               // select custom icon immediately
+              bumpInstanceIconVersion(instanceId);
               onIconSelect("custom");
               // refresh the "custom" icon button in case it was hidden by onError previously
               setCustomIconRefreshKey((v) => v + 1);

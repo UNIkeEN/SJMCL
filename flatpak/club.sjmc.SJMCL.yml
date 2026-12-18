@@ -1,0 +1,96 @@
+# Flatpak manifest for SJMCL.
+#
+# This manifest builds the application from source inside the Flatpak sandbox.
+# It is intended for CI experiments / self-built bundles and is NOT yet ready
+# for Flathub: the build currently needs network access and reads a few host
+# environment variables at build time.
+app-id: club.sjmc.SJMCL
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.node24
+command: SJMCL
+
+finish-args:
+  # Display / GPU
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # Networking (accounts, downloads, news, ...)
+  - --share=network
+  # Audio
+  - --socket=pulseaudio
+  # The launcher needs to read/write game directories, which may live anywhere
+  # in the user's home. Users can pick any directory through the file chooser.
+  - --filesystem=home
+  # Common removable media locations used for game directories.
+  - --filesystem=/media
+  - --filesystem=/run/media
+  # Desktop integration
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.freedesktop.portal.Desktop
+  # Work around WebKitGTK DMABUF issues inside the sandbox on some drivers.
+  - --env=WEBKIT_DISABLE_DMABUF_RENDERER=1
+
+build-options:
+  append-path: /usr/lib/sdk/node24/bin
+  env:
+    CARGO_HOME: /run/build/sjmcl/cargo
+    RUSTUP_HOME: /run/build/sjmcl/rustup
+    HUSKY: "0"
+    NEXT_TELEMETRY_DISABLED: "1"
+    SJMCL_BUILD_TYPE: Release
+  secret-env:
+    - SJMCL_CURSEFORGE_API_KEY
+    - SJMCL_COMMIT_SHA
+  build-args:
+    # Needed for `pnpm install` and `cargo` to fetch dependencies. Not allowed
+    # by Flathub; a future submission must vendor all sources instead.
+    - --share=network
+
+modules:
+  - name: sjmcl
+    buildsystem: simple
+    build-commands:
+      - |
+        set -eux
+        export PATH="/usr/lib/sdk/node24/bin:${PATH}"
+
+        # The Rust SDK extension in the 26.08 SDK ships 1.98.0, but the
+        # workspace requires 1.98.1, so install the exact toolchain with
+        # rustup (build network access is enabled below).
+        curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+          | sh -s -- -y --no-modify-path --profile minimal --default-toolchain 1.98.1
+        export PATH="${CARGO_HOME}/bin:${PATH}"
+
+        # pnpm is not shipped by the Node SDK extension, install a pinned
+        # version into a throw-away prefix.
+        npm install -g --prefix /tmp/pnpm pnpm@10.26.1
+        export PATH="/tmp/pnpm/bin:${PATH}"
+
+        pnpm install --frozen-lockfile
+        pnpm tauri build --no-bundle
+
+        # Tauri resolves resources relative to the executable:
+        # /app/bin/SJMCL -> /app/lib/SJMCL
+        install -Dm755 src-tauri/target/release/SJMCL /app/bin/SJMCL
+        install -d /app/lib/SJMCL/assets/game \
+          /app/lib/SJMCL/assets/db \
+          /app/lib/SJMCL/assets/skins \
+          /app/lib/SJMCL/assets/icons/variants
+        cp -a src-tauri/assets/game/. /app/lib/SJMCL/assets/game/
+        cp -a src-tauri/assets/db/. /app/lib/SJMCL/assets/db/
+        cp -a src-tauri/assets/skins/. /app/lib/SJMCL/assets/skins/
+        install -Dm644 src-tauri/assets/icons/icon.ico /app/lib/SJMCL/assets/icons/icon.ico
+        install -Dm644 src-tauri/assets/icons/icon.png /app/lib/SJMCL/assets/icons/icon.png
+        install -Dm644 src-tauri/assets/icons/variants/square.png /app/lib/SJMCL/assets/icons/variants/square.png
+
+        install -Dm644 flatpak/club.sjmc.SJMCL.desktop /app/share/applications/club.sjmc.SJMCL.desktop
+        install -Dm644 flatpak/club.sjmc.SJMCL.metainfo.xml /app/share/metainfo/club.sjmc.SJMCL.metainfo.xml
+        install -Dm644 src-tauri/assets/icons/128x128@2x.png /app/share/icons/hicolor/256x256/apps/club.sjmc.SJMCL.png
+    sources:
+      - type: dir
+        path: ..
