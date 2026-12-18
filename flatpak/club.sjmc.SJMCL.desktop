@@ -8,4 +8,4 @@ Type=Application
 Categories=Game;
 Keywords=minecraft;launcher;
 StartupWMClass=SJMCL
-MimeType=x-scheme-handler/sjmcl;
+MimeType=application/zip;x-scheme-handler/sjmcl;

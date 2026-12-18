@@ -20,11 +20,18 @@ flatpak-builder --force-clean --repo=repo build-dir flatpak/club.sjmc.SJMCL.yml
 flatpak build-bundle repo SJMCL.flatpak club.sjmc.SJMCL
 ```
 
+Local builds do not require a CurseForge API key; the manifest defaults
+`SJMCL_CURSEFORGE_API_KEY` to an empty string. Export a real key before running
+`flatpak-builder` if you want CurseForge integration in the built bundle.
+
 ## GitHub Actions
 
-`.github/workflows/flatpak.yml` builds `x86_64` and `aarch64` bundles on every
-push/PR that touches `flatpak/`, and uploads them as workflow artifacts. It can
-also be triggered manually with `workflow_dispatch`.
+`.github/workflows/flatpak.yml` builds `x86_64` and `aarch64` bundles when
+Flatpak files, application source, or frontend dependencies change, and uploads
+them as workflow artifacts. It can also be triggered manually with
+`workflow_dispatch`. The `aarch64` artifact is an experimental cross-build while
+official Linux support remains `x86_64`. Pull request builds never receive
+repository secrets.
 
 ## Known limitations
 
@@ -43,6 +50,11 @@ also be triggered manually with `workflow_dispatch`.
   file chooser.
 - `--filesystem=home` is granted because game directories can be anywhere in
   the user's home. This can be narrowed later through the document portal.
+  The `.mrpack` file association is provided through the shared
+  `application/zip` MIME type, matching Tauri's desktop association.
+- Because the launcher grants home and removable-media access, Java processes
+  launched from the app (including third-party mods) inherit that access. Only
+  run mods you trust until narrower per-directory portal grants are available.
 
 ## Rendering / performance notes
 

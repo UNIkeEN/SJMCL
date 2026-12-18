@@ -68,6 +68,9 @@ modules:
         # rustup (build network access is enabled below).
         curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
           | sh -s -- -y --no-modify-path --profile minimal --default-toolchain 1.98.1
+        # Local builds do not need a CurseForge key; `env!` in the Rust build
+        # requires the variable to exist even if it is empty.
+        export SJMCL_CURSEFORGE_API_KEY="${SJMCL_CURSEFORGE_API_KEY:-}"
         export PATH="${CARGO_HOME}/bin:${PATH}"
 
         # pnpm is not shipped by the Node SDK extension, install a pinned

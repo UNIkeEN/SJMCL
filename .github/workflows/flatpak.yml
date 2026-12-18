@@ -8,10 +8,24 @@ on:
     paths:
       - "flatpak/**"
       - ".github/workflows/flatpak.yml"
+      - "src/**"
+      - "src-tauri/**"
+      - "public/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "next.config.*"
+      - "tsconfig.json"
   pull_request:
     paths:
       - "flatpak/**"
       - ".github/workflows/flatpak.yml"
+      - "src/**"
+      - "src-tauri/**"
+      - "public/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "next.config.*"
+      - "tsconfig.json"
 
 permissions:
   contents: read
@@ -36,7 +50,9 @@ jobs:
           - arch: aarch64
             runner: ubuntu-24.04-arm
     env:
-      SJMCL_CURSEFORGE_API_KEY: ${{ secrets.SJMCL_CURSEFORGE_API_KEY }}
+      # Pull request builds execute branch-controlled build scripts, so never
+      # expose repository secrets to them. They build with an empty key.
+      SJMCL_CURSEFORGE_API_KEY: ${{ github.event_name != 'pull_request' && secrets.SJMCL_CURSEFORGE_API_KEY || '' }}
       SJMCL_COMMIT_SHA: ${{ github.sha }}
     steps:
       - name: Checkout
