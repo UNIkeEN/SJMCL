@@ -28,7 +28,8 @@ pub trait ModpackManifest {
     app: &AppHandle,
     instance_path: &Path,
   ) -> SJMCLResult<Vec<DownloadTask>>;
-  fn get_overrides_path(&self) -> String;
+  /// Overrides directories in the archive. Files in later ones replace those in earlier ones.
+  fn get_overrides_paths(&self) -> Vec<String>;
 }
 
 type ManifestBox = Box<dyn ModpackManifest + Send + Sync>;
@@ -110,38 +111,41 @@ pub async fn get_download_params(
 }
 
 pub fn extract_overrides(file: &File, instance_path: &Path) -> SJMCLResult<()> {
-  let get_overrides_path = |file| {
+  let get_overrides_paths = |file| {
     for parser in get_parsers() {
       if let Ok(manifest) = parser(file) {
-        return Some(manifest.get_overrides_path());
+        return Some(manifest.get_overrides_paths());
       }
     }
     None
   };
-  let overrides_path = get_overrides_path(file).ok_or(InstanceError::ModpackManifestParseError)?;
+  let overrides_paths =
+    get_overrides_paths(file).ok_or(InstanceError::ModpackManifestParseError)?;
   let mut archive = ZipArchive::new(file)?;
-  for i in 0..archive.len() {
-    let mut file = archive.by_index(i)?;
-    let path = file.mangled_name()?;
-    let outpath = if path.starts_with(format!("{}/", overrides_path)) {
-      // Remove "{overrides}/" prefix and join with instance path
-      let relative_path = path.strip_prefix(format!("{}/", overrides_path)).unwrap();
-      instance_path.join(relative_path)
-    } else {
-      continue;
-    };
+  for overrides_path in overrides_paths {
+    for i in 0..archive.len() {
+      let mut file = archive.by_index(i)?;
+      let path = file.mangled_name()?;
+      let outpath = if path.starts_with(format!("{}/", overrides_path)) {
+        // Remove "{overrides}/" prefix and join with instance path
+        let relative_path = path.strip_prefix(format!("{}/", overrides_path)).unwrap();
+        instance_path.join(relative_path)
+      } else {
+        continue;
+      };
 
-    if file.is_file() {
-      // Create parent directories if they don't exist
-      if let Some(p) = outpath.parent()
-        && !p.exists()
-      {
-        fs::create_dir_all(p)?;
+      if file.is_file() {
+        // Create parent directories if they don't exist
+        if let Some(p) = outpath.parent()
+          && !p.exists()
+        {
+          fs::create_dir_all(p)?;
+        }
+
+        // Extract file
+        let mut outfile = File::create(&outpath)?;
+        std::io::copy(&mut file, &mut outfile)?;
       }
-
-      // Extract file
-      let mut outfile = File::create(&outpath)?;
-      std::io::copy(&mut file, &mut outfile)?;
     }
   }
   Ok(())

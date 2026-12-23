@@ -222,7 +222,7 @@ impl ModpackManifest for CurseForgeManifest {
     Ok(task_params)
   }
 
-  fn get_overrides_path(&self) -> String {
-    self.overrides.clone()
+  fn get_overrides_paths(&self) -> Vec<String> {
+    vec![self.overrides.clone()]
   }
 }
