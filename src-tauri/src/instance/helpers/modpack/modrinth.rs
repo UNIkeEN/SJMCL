@@ -161,8 +161,8 @@ impl ModpackManifest for ModrinthManifest {
       .collect::<SJMCLResult<Vec<_>>>()
   }
 
-  fn get_overrides_path(&self) -> String {
-    "overrides/".to_string()
+  fn get_overrides_paths(&self) -> Vec<String> {
+    vec!["overrides/".to_string(), "client-overrides/".to_string()]
   }
 }
 

@@ -174,8 +174,8 @@ impl ModpackManifest for MultiMcManifest {
     Ok(Vec::new())
   }
 
-  fn get_overrides_path(&self) -> String {
-    self.overrides_path.clone()
+  fn get_overrides_paths(&self) -> Vec<String> {
+    vec![self.overrides_path.clone()]
   }
 }
 
