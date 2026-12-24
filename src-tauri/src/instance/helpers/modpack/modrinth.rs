@@ -24,6 +24,7 @@ use crate::resource::helpers::{
   modrinth::fetch_remote_resource_by_local_modrinth,
 };
 use crate::resource::models::OtherResourceSource;
+use crate::utils::fs::normalize_relative_path;
 
 structstruck::strike! {
 #[strikethrough[serialize_skip_none]]
@@ -143,7 +144,11 @@ impl ModpackManifest for ModrinthManifest {
       .iter()
       .filter(|file| file.is_client_supported())
       .map(|file| {
-        if file.downloads.is_empty() {
+        let relative_path = normalize_relative_path(Path::new(&file.path))
+          .map_err(|_| InstanceError::InvalidSourcePath)?;
+        let dest = instance_path.join(relative_path);
+        // A Windows drive prefix can replace the base when joining path components.
+        if file.downloads.is_empty() || !dest.starts_with(instance_path) {
           return Err(InstanceError::InvalidSourcePath.into());
         }
         Ok(DownloadTask {
@@ -153,7 +158,7 @@ impl ModpackManifest for ModrinthManifest {
             .map(|url| url::Url::parse(url).map_err(|_| InstanceError::InvalidSourcePath.into()))
             .collect::<SJMCLResult<Vec<_>>>()?,
           sha1: Some(file.hashes.sha1.clone()),
-          dest: instance_path.join(&file.path),
+          dest,
           filename: None,
           size: Some(file.file_size),
         })
