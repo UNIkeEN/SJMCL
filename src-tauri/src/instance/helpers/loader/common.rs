@@ -1,7 +1,7 @@
 use sjmcl_types::error::{SJMCLError, SJMCLResult};
 use std::fs::File;
 use std::io::Read;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 use tauri::AppHandle;
 use zip::ZipArchive;
@@ -19,6 +19,7 @@ use crate::launch::helpers::file_validator::merge_library_lists;
 use crate::launch::helpers::jre_selector::select_java_runtime;
 use crate::launch::helpers::misc::get_separator;
 use crate::resource::models::SourceType;
+use crate::utils::fs::{extract_zip_dir, extract_zip_file};
 
 pub struct InstallPlan {
   pub tasks: Vec<DownloadTask>,
@@ -175,5 +176,22 @@ pub async fn execute_processors(
     }
   }
 
+  Ok(())
+}
+
+/// Extracts Maven libraries and the optional client patch from a Forge or NeoForge installer.
+pub(super) fn extract_forge_installer_files(
+  archive: &mut ZipArchive<File>,
+  lib_dir: &Path,
+  bin_patch: &Path,
+) -> SJMCLResult<()> {
+  // Remove "maven/" prefix and join with lib_dir
+  extract_zip_dir(archive, Some("maven/"), lib_dir)?;
+
+  if let Some(index) = archive.index_for_name("data/client.lzma")
+    && archive.by_index_data(index)?.is_file()
+  {
+    extract_zip_file(archive.by_index(index)?, bin_patch)?;
+  }
   Ok(())
 }

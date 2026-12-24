@@ -55,13 +55,12 @@ impl ModpackManifest for MultiMcManifest {
   fn from_archive(file: &File) -> SJMCLResult<Self> {
     let mut archive = ZipArchive::new(file)?;
 
-    let base_path = if archive.by_name("mmc-pack.json").is_ok() {
+    let base_path = if archive.index_for_name("mmc-pack.json").is_some() {
       String::new()
     } else {
       let mut found_path = None;
-      for i in 0..archive.len() {
-        let file = archive.by_index(i)?;
-        let name = file.name()?;
+      for name in archive.file_names() {
+        let name = name?;
 
         if name.ends_with("mmc-pack.json")
           && let Some(last_slash) = name.rfind('/')

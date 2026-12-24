@@ -6,9 +6,10 @@ use std::path::{Path, PathBuf};
 use tauri::path::BaseDirectory;
 use tauri::{AppHandle, Manager};
 use zip::read::ZipArchive;
+use zip::result::ZipError;
 
 use crate::extension::models::{ExtensionError, ExtensionInfo, ExtensionMetadata};
-use crate::utils::fs::get_subdirectories;
+use crate::utils::fs::{extract_zip_dir, get_subdirectories};
 use crate::utils::image::{ImageWrapper, load_image_from_dir};
 
 const EXTENSIONS_DIR_RELATIVE_PATH: &str = "UserContent/Extensions";
@@ -70,29 +71,12 @@ pub fn resolve_extension_root(extracted_dir: &Path) -> SJMCLResult<PathBuf> {
 
 pub fn extract_extension_package(package_path: &Path, target_dir: &Path) -> SJMCLResult<()> {
   let package_file = File::open(package_path)?;
-  let mut zip = ZipArchive::new(package_file)
-    .map_err(|_| io::Error::other(ExtensionError::InvalidPackageFormat))?;
+  let mut zip = ZipArchive::new(package_file).map_err(|_| ExtensionError::InvalidPackageFormat)?;
 
-  for i in 0..zip.len() {
-    let mut zip_file = zip
-      .by_index(i)
-      .map_err(|_| io::Error::other(ExtensionError::InvalidPackageFormat))?;
-    let relative_path = zip_file.mangled_name()?;
-    let output_path = target_dir.join(relative_path);
-
-    if zip_file.is_dir() {
-      fs::create_dir_all(&output_path)?;
-      continue;
-    }
-
-    if let Some(parent) = output_path.parent() {
-      fs::create_dir_all(parent)?;
-    }
-    let mut output_file = File::create(output_path)?;
-    io::copy(&mut zip_file, &mut output_file)?;
-  }
-
-  Ok(())
+  extract_zip_dir(&mut zip, None, target_dir).map_err(|err| match err {
+    ZipError::Io(err) => err.into(),
+    _ => ExtensionError::InvalidPackageFormat.into(),
+  })
 }
 
 fn read_extension_icon(extension_dir: &Path) -> ImageWrapper {

@@ -1,9 +1,10 @@
 use std::fs::File;
 use std::io;
 use std::io::{Read, Seek, SeekFrom};
-use tauri::path::BaseDirectory;
 use tauri::{AppHandle, Manager};
 use zip::read::ZipArchive;
+
+use crate::utils::fs::extract_zip_dir;
 
 pub fn is_portable() -> Result<bool, io::Error> {
   let exe_path = std::env::current_exe()?;
@@ -34,22 +35,7 @@ pub fn extract_assets(app: &AppHandle) -> Result<(), io::Error> {
 
   let cursor = std::io::Cursor::new(zip_data);
   let mut zip = ZipArchive::new(cursor)?;
-  for i in 0..zip.len() {
-    let mut file_in_zip = zip.by_index(i)?;
-    let out_path = app
-      .path()
-      .resolve(file_in_zip.mangled_name()?, BaseDirectory::AppData)
-      .map_err(io::Error::other)?;
-
-    if file_in_zip.is_dir() {
-      std::fs::create_dir_all(&out_path)?;
-    } else {
-      if let Some(parent) = out_path.parent() {
-        std::fs::create_dir_all(parent)?;
-      }
-      let mut outfile = File::create(&out_path)?;
-      std::io::copy(&mut file_in_zip, &mut outfile)?;
-    }
-  }
+  let dest = app.path().app_data_dir().map_err(io::Error::other)?;
+  extract_zip_dir(&mut zip, None, &dest)?;
   Ok(())
 }
