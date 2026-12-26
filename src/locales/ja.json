@@ -1560,7 +1560,22 @@
         "info": "詳細を見る",
         "update": "アップデートチェック",
         "search": "サーチ",
-        "placeholder": "モッドを検索"
+        "placeholder": "モッドを検索",
+        "batch": "一括操作"
+      },
+      "batch": {
+        "deleteDialog": {
+          "title": "モッドを削除",
+          "content": "ゲームインスタンス「{{instanceName}}」で選択した {{count}} 個のモッドを削除しますか。"
+        },
+        "exit": "一括操作を終了",
+        "selectAll": "すべて選択",
+        "selectedCount": "{{count}} 個選択済み",
+        "toast": {
+          "deleteFailed": "{{count}} 個のモッドの削除に失敗",
+          "deleteSuccess": "{{count}} 個のモッドの削除に成功",
+          "toggleFailed": "{{count}} 個のモッドの状態の切り替えに失敗"
+        }
       }
     }
   },
