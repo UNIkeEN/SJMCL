@@ -476,7 +476,7 @@ const DownloadSpecificResourceModal: React.FC<
         ];
         setVersionLabels(["All", ...majorVersions]);
       } else {
-        setVersionLabels([]);
+        setVersionLabels(["All"]);
       }
     });
   }, [getGameVersionList]);
