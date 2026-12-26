@@ -1,6 +1,6 @@
 use sjmcl_types::error::SJMCLResult;
 use std::collections::HashMap;
-use std::fs::{self, File};
+use std::fs::File;
 use std::io::Read;
 use std::path::PathBuf;
 use tauri::AppHandle;
@@ -9,7 +9,9 @@ use zip::ZipArchive;
 
 use crate::download::DownloadTask;
 use crate::instance::helpers::client_json::{McClientInfo, reset_fields_from_patches};
-use crate::instance::helpers::loader::common::{InstallPlan, add_library_entry};
+use crate::instance::helpers::loader::common::{
+  InstallPlan, add_library_entry, extract_forge_installer_files,
+};
 use crate::instance::helpers::loader::forge::InstallProfile;
 use crate::instance::helpers::misc::get_instance_subdir_paths;
 use crate::instance::models::misc::{Instance, InstanceError, InstanceSubdirType, ModLoader};
@@ -120,36 +122,7 @@ pub async fn download_neoforge_libraries(
     let file = File::open(&installer_path)?;
     let mut archive = ZipArchive::new(file)?;
 
-    // Extract maven folder contents to lib_dir
-    for i in 0..archive.len() {
-      let mut file = archive.by_index(i)?;
-      let path = file.mangled_name()?;
-      let outpath = if path.starts_with("maven/") {
-        // Remove "maven/" prefix and join with lib_dir
-        let relative_path = path.strip_prefix("maven/").unwrap();
-        lib_dir.join(relative_path)
-      } else if path == *"data/client.lzma" {
-        bin_patch.clone()
-      } else {
-        continue;
-      };
-
-      if file.name()?.ends_with('/') {
-        // Create directory
-        fs::create_dir_all(&outpath)?;
-      } else {
-        // Create parent directories if they don't exist
-        if let Some(p) = outpath.parent()
-          && !p.exists()
-        {
-          fs::create_dir_all(p)?;
-        }
-
-        // Extract file
-        let mut outfile = File::create(&outpath)?;
-        std::io::copy(&mut file, &mut outfile)?;
-      }
-    }
+    extract_forge_installer_files(&mut archive, lib_dir, &bin_patch)?;
 
     let mut s = String::new();
     {

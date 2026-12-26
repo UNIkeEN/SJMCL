@@ -16,6 +16,7 @@ use crate::launch::helpers::file_validator::convert_library_name_to_path;
 use crate::launch::helpers::jre_selector::select_java_runtime;
 use crate::resource::helpers::misc::{get_download_api, get_download_urls};
 use crate::resource::models::{OptiFineResourceInfo, ResourceType, SourceType};
+use crate::utils::fs::extract_zip_file;
 
 pub async fn download_optifine_installer(
   game_version: &str,
@@ -98,36 +99,22 @@ pub async fn download_optifine_libraries(
     if let Some(ver) = ver_opt {
       let jar_name = format!("launchwrapper-of-{}.jar", ver);
 
-      if let Ok(mut lwo) = archive.by_name(&jar_name) {
+      if let Ok(lwo) = archive.by_name(&jar_name) {
         let lwo_coord = format!("optifine:launchwrapper-of:{}", ver);
         lw_coord = lwo_coord.clone();
         let lwo_rel = convert_library_name_to_path(&lwo_coord, None)?;
-        let lwo_path = lib_dir.join(lwo_rel);
-        if let Some(p) = lwo_path.parent()
-          && !p.exists()
-        {
-          fs::create_dir_all(p)?;
-        }
-        let mut out = std::fs::File::create(&lwo_path)?;
-        std::io::copy(&mut lwo, &mut out)?;
+        extract_zip_file(lwo, &lib_dir.join(lwo_rel))?;
         has_launchwrapper = true;
 
         add_library_entry(&mut client_info.libraries, &lwo_coord, None)?;
       }
     }
 
-    if !has_launchwrapper && let Ok(mut lw2) = archive.by_name("launchwrapper-2.0.jar") {
+    if !has_launchwrapper && let Ok(lw2) = archive.by_name("launchwrapper-2.0.jar") {
       let lw2_coord = "optifine:launchwrapper:2.0".to_string();
       lw_coord = lw2_coord.clone();
       let lw2_rel = convert_library_name_to_path(&lw2_coord, None)?;
-      let lw2_path = lib_dir.join(lw2_rel);
-      if let Some(p) = lw2_path.parent()
-        && !p.exists()
-      {
-        fs::create_dir_all(p)?;
-      }
-      let mut out = std::fs::File::create(&lw2_path)?;
-      std::io::copy(&mut lw2, &mut out)?;
+      extract_zip_file(lw2, &lib_dir.join(lw2_rel))?;
       has_launchwrapper = true;
 
       add_library_entry(&mut client_info.libraries, &lw2_coord, None)?;

@@ -14,13 +14,16 @@ use crate::download::DownloadTask;
 use crate::instance::helpers::client_json::{
   DownloadsArtifact, LibrariesDownloads, LibrariesValue, McClientInfo, reset_fields_from_patches,
 };
-use crate::instance::helpers::loader::common::{InstallPlan, add_library_entry};
+use crate::instance::helpers::loader::common::{
+  InstallPlan, add_library_entry, extract_forge_installer_files,
+};
 use crate::instance::helpers::misc::get_instance_subdir_paths;
 use crate::instance::models::misc::{Instance, InstanceError, InstanceSubdirType, ModLoader};
 use crate::launch::helpers::file_validator::convert_library_name_to_path;
 use crate::resource::helpers::loader_meta::forge::get_legacy_forge_file;
 use crate::resource::helpers::misc::{get_download_api, get_download_urls};
 use crate::resource::models::{ResourceType, SourceType};
+use crate::utils::fs::extract_zip_file;
 
 // Additional client dependencies listed by the first Forge 1.6.1 installer (8.9.0.753).
 const EARLY_FORGE_LAUNCHWRAPPER_LIBRARIES: &[(&str, ResourceType, i64, &str)] = &[
@@ -205,33 +208,7 @@ pub fn download_forge_libraries(
   let file = File::open(&installer_path)?;
   let mut archive = ZipArchive::new(file)?;
 
-  // Extract maven folder contents to lib_dir
-  for i in 0..archive.len() {
-    let mut file = archive.by_index(i)?;
-    let path = file.mangled_name()?;
-    let outpath = if path.starts_with("maven/") {
-      // Remove "maven/" prefix and join with lib_dir
-      let relative_path = path.strip_prefix("maven/").unwrap();
-      lib_dir.join(relative_path)
-    } else if path == *"data/client.lzma" {
-      bin_patch.clone()
-    } else {
-      continue;
-    };
-
-    if file.is_file() {
-      // Create parent directories if they don't exist
-      if let Some(p) = outpath.parent()
-        && !p.exists()
-      {
-        fs::create_dir_all(p)?;
-      }
-
-      // Extract file
-      let mut outfile = File::create(&outpath)?;
-      std::io::copy(&mut file, &mut outfile)?;
-    }
-  }
+  extract_forge_installer_files(&mut archive, lib_dir, &bin_patch)?;
 
   let (install_profile, version) = {
     let mut s = String::new();
@@ -448,15 +425,9 @@ pub fn download_forge_libraries(
 
     client_info.minecraft_arguments = Some(profile.version_info.minecraft_arguments.clone());
 
-    let mut file = archive.by_name(&profile.install.file_path)?;
+    let file = archive.by_name(&profile.install.file_path)?;
     let dest_path = lib_dir.join(convert_library_name_to_path(&profile.install.path, None)?);
-    if let Some(parent) = dest_path.parent()
-      && !parent.exists()
-    {
-      fs::create_dir_all(parent)?;
-    }
-    let mut output = File::create(&dest_path)?;
-    std::io::copy(&mut file, &mut output)?;
+    extract_zip_file(file, &dest_path)?;
 
     for lib in libraries.iter() {
       let name = lib.name.clone();

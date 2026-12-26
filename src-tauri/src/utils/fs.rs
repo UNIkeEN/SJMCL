@@ -3,14 +3,16 @@ use sha1::{Digest, Sha1};
 use sha2::Sha256;
 use sjmcl_types::error::{SJMCLError, SJMCLResult};
 use std::ffi::OsStr;
-use std::io::Read;
+use std::io::{Read, Seek};
 use std::path::{Component, Path, PathBuf};
 use std::{fs, io};
 use tauri::path::BaseDirectory;
 use tauri::{AppHandle, Manager};
 use walkdir::WalkDir;
+use zip::read::ZipFile;
+use zip::result::ZipResult;
 use zip::write::{ExtendedFileOptions, FileOptions};
-use zip::{CompressionMethod, ZipWriter};
+use zip::{CompressionMethod, ZipArchive, ZipWriter};
 
 use crate::IS_PORTABLE;
 
@@ -506,6 +508,94 @@ pub fn calculate_sha256(path: &Path) -> SJMCLResult<String> {
   }
 }
 
+/// Extracts a single file from a ZIP archive.
+///
+/// # Parameters
+///
+/// - `file`: An open file entry obtained with `by_name` or `by_index`.
+/// - `dest`: The full output path, including the file name. Missing parent directories
+///   are created and any existing file is overwritten.
+///
+/// # Examples
+///
+/// ```rust,ignore
+/// let file = archive.by_name("overrides/options.txt")?;
+/// extract_zip_file(file, &instance_path.join("options.txt"))?;
+/// ```
+pub fn extract_zip_file<R: Read>(mut file: ZipFile<'_, R>, dest: &Path) -> io::Result<()> {
+  // Create parent directories if they don't exist
+  if let Some(parent) = dest.parent()
+    && !parent.exists()
+  {
+    fs::create_dir_all(parent)?;
+  }
+
+  // Extract file
+  let mut output = fs::File::create(dest)?;
+  io::copy(&mut file, &mut output)?;
+  Ok(())
+}
+
+/// Extracts a ZIP archive or a directory within it.
+///
+/// # Parameters
+///
+/// - `archive`: The open ZIP archive to read from.
+/// - `prefix`: `None` extracts the entire archive, including empty directories.
+///   `Some(dir)` extracts only regular files under `dir` and strips that prefix
+///   from their paths. `Some("")` extracts nothing.
+/// - `dest`: The output directory. Files retain their relative paths and overwrite
+///   existing files at the same paths.
+///
+/// # Examples
+///
+/// ```rust,ignore
+/// extract_zip_dir(&mut archive, None, target_dir)?;
+/// extract_zip_dir(&mut archive, Some("maven/"), lib_dir)?;
+/// ```
+pub fn extract_zip_dir<R: Read + Seek>(
+  archive: &mut ZipArchive<R>,
+  prefix: Option<&str>,
+  dest: &Path,
+) -> ZipResult<()> {
+  if prefix == Some("") {
+    return Ok(());
+  }
+
+  for i in 0..archive.len() {
+    // Check the path before opening the entry's content stream.
+    let entry = archive.by_index_data(i)?;
+    if prefix.is_some() && !entry.is_file() {
+      continue;
+    }
+    let path = entry.mangled_name()?;
+    let relative_path = match prefix {
+      Some(prefix) => match path.strip_prefix(prefix) {
+        Ok(relative_path) if !relative_path.as_os_str().is_empty() => relative_path,
+        _ => continue,
+      },
+      None if entry.is_dir() => {
+        fs::create_dir_all(dest.join(path))?;
+        continue;
+      }
+      None => &path,
+    };
+    extract_zip_file(archive.by_index(i)?, &dest.join(relative_path))?;
+  }
+  Ok(())
+}
+
+/// Creates a ZIP archive at `zip_file_path` and returns its path as a string.
+///
+/// Stores each file at the archive root using only its file name. Skips directories
+/// and missing paths without traversing subdirectories.
+///
+/// # Examples
+///
+/// ```rust,ignore
+/// let paths = vec![game_log_path, launcher_log_path];
+/// let archive_path = create_zip_from_dirs(paths, PathBuf::from("logs.zip"))?;
+/// ```
 pub fn create_zip_from_dirs(paths: Vec<PathBuf>, zip_file_path: PathBuf) -> SJMCLResult<String> {
   let zip_file = std::fs::File::create(&zip_file_path)
     .map_err(|e| SJMCLError(format!("Failed to create zip file: {}", e)))?;

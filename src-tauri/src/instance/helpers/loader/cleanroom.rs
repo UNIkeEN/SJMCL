@@ -9,8 +9,8 @@ use crate::launch::helpers::file_validator::{
 };
 use crate::resource::helpers::misc::{get_download_api, get_download_urls};
 use crate::resource::models::{ResourceType, SourceType};
+use crate::utils::fs::extract_zip_dir;
 use sjmcl_types::error::{SJMCLError, SJMCLResult};
-use std::fs;
 use std::fs::File;
 use std::io::Read;
 use std::path::PathBuf;
@@ -82,27 +82,7 @@ pub async fn download_cleanroom_libraries(
   let mut archive = ZipArchive::new(file)?;
 
   // Extract maven folder contents to lib_dir
-  for i in 0..archive.len() {
-    let mut file = archive.by_index(i)?;
-    let path = file.mangled_name()?;
-    let Ok(relative_path) = path.strip_prefix("maven/") else {
-      continue;
-    };
-    let outpath = lib_dir.join(relative_path);
-
-    if file.is_file() {
-      // Create parent directories if they don't exist
-      if let Some(p) = outpath.parent()
-        && !p.exists()
-      {
-        fs::create_dir_all(p)?;
-      }
-
-      // Extract file
-      let mut outfile = File::create(&outpath)?;
-      std::io::copy(&mut file, &mut outfile)?;
-    }
-  }
+  extract_zip_dir(&mut archive, Some("maven/"), lib_dir)?;
 
   let (install_profile, version) = {
     let mut s = String::new();
