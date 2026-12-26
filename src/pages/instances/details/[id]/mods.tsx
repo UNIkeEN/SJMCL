@@ -54,7 +54,10 @@ import { OtherResourceType } from "@/enums/resource";
 import { InstanceError } from "@/enums/service-error";
 import { GetStateFlag } from "@/hooks/get-state";
 import { LocalModInfo } from "@/models/instance/misc";
-import { InstanceService } from "@/services/instance";
+import {
+  InstanceService,
+  LocalModTranslationUpdate,
+} from "@/services/instance";
 import { ResourceService } from "@/services/resource";
 import { UtilsService } from "@/services/utils";
 import { parseModLoaderVersion } from "@/utils/instance";
@@ -182,6 +185,52 @@ const InstanceModsPage = () => {
     );
     return unlisten;
   }, [getLocalModListWrapper]);
+
+  // Background translation warmup: patch translated fields in place so the
+  // list stays visible with English names and only the ready rows change.
+  const handleMergeTranslations = useCallback(
+    (incoming: LocalModTranslationUpdate[]) => {
+      const byPath = new Map(incoming.map((item) => [item.filePath, item]));
+      setLocalMods((prev) =>
+        prev.map((mod) => {
+          const next = byPath.get(mod.filePath);
+          if (!next) return mod;
+          const translatedName = next.translatedName ?? undefined;
+          const translatedDescription =
+            next.translatedDescription ?? undefined;
+          if (
+            translatedName === mod.translatedName &&
+            translatedDescription === mod.translatedDescription
+          ) {
+            return mod;
+          }
+          return { ...mod, translatedName, translatedDescription };
+        })
+      );
+    },
+    []
+  );
+
+  const handleSubscribeLocalModsTranslated = useCallback(() => {
+    return InstanceService.onLocalModsTranslated((payload) => {
+      if (payload.instanceId !== instanceId) return;
+      if (payload.translations?.length) {
+        handleMergeTranslations(payload.translations);
+        return;
+      }
+      // Final notification: reconcile once with all cached translations.
+      InstanceService.retrieveLocalModList(instanceId).then((response) => {
+        if (response.status === "success") {
+          handleMergeTranslations(response.data);
+        }
+      });
+    });
+  }, [instanceId, handleMergeTranslations]);
+
+  useEffect(
+    () => handleSubscribeLocalModsTranslated(),
+    [handleSubscribeLocalModsTranslated]
+  );
 
   useEffect(() => {
     const keywords = query.trim().toLowerCase().split(/\s+/);

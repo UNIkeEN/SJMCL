@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=SJMC Launcher
+Comment=A Minecraft launcher from SJMC
+Exec=SJMCL %U
+Icon=club.sjmc.SJMCL
+Terminal=false
+Type=Application
+Categories=Game;
+Keywords=minecraft;launcher;
+StartupWMClass=SJMCL
+MimeType=x-scheme-handler/sjmcl;

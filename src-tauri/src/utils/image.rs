@@ -58,22 +58,7 @@ impl Serialize for ImageWrapper {
   where
     S: Serializer,
   {
-    if self.image.width() == 0 || self.image.height() == 0 {
-      return serializer.serialize_str("");
-    }
-    let mut buffer = Cursor::new(Vec::new());
-    let encoder = PngEncoder::new(&mut buffer);
-    encoder
-      .write_image(
-        self.image.as_raw(),
-        self.image.width(),
-        self.image.height(),
-        image::ColorType::Rgba8.into(),
-      )
-      .map_err(serde::ser::Error::custom)?;
-
-    let base64_str = base64::engine::general_purpose::STANDARD.encode(buffer.into_inner());
-    serializer.serialize_str(&base64_str)
+    serializer.serialize_str(&self.to_base64_png())
   }
 }
 
@@ -94,6 +79,30 @@ impl<'de> Deserialize<'de> for ImageWrapper {
 }
 
 impl ImageWrapper {
+  /// Encode the image as a base64 PNG string (the wire format used by the frontend).
+  /// Empty images map to an empty string.
+  pub fn to_base64_png(&self) -> String {
+    if self.image.width() == 0 || self.image.height() == 0 {
+      return String::new();
+    }
+
+    let mut buffer = Cursor::new(Vec::new());
+    let encoder = PngEncoder::new(&mut buffer);
+    if encoder
+      .write_image(
+        self.image.as_raw(),
+        self.image.width(),
+        self.image.height(),
+        image::ColorType::Rgba8.into(),
+      )
+      .is_err()
+    {
+      return String::new();
+    }
+
+    base64::engine::general_purpose::STANDARD.encode(buffer.into_inner())
+  }
+
   /// Return a new ImageWrapper resized to the given dimensions using the specified filter.
   ///
   /// # Examples

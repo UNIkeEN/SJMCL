@@ -183,7 +183,8 @@ impl InstanceSummary {
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct LocalModInfo {
-  pub icon_src: ImageWrapper,
+  /// Base64 PNG data URL payload (empty string when the mod has no icon).
+  pub icon_src: String,
   pub enabled: bool,
   pub mod_id: String,
   pub name: String,
