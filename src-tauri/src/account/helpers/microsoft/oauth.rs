@@ -20,9 +20,10 @@ use crate::account::models::{
   AccountError, DeviceAuthResponse, DeviceAuthResponseInfo, OAuthTokens, PlayerInfo, PlayerType,
   PresetRole, SkinModel, Texture, TextureType,
 };
+use crate::utils::web::AccountClient;
 
 pub async fn device_authorization(app: &AppHandle) -> SJMCLResult<DeviceAuthResponseInfo> {
-  let client = app.state::<reqwest::Client>();
+  let client = app.state::<AccountClient>();
   let response = client
     .post(DEVICE_AUTH_ENDPOINT)
     .form(&[("client_id", CLIENT_ID), ("scope", SCOPE)])
@@ -53,7 +54,7 @@ pub async fn device_authorization(app: &AppHandle) -> SJMCLResult<DeviceAuthResp
 }
 
 async fn fetch_xbl_token(app: &AppHandle, microsoft_token: String) -> SJMCLResult<String> {
-  let client = app.state::<reqwest::Client>();
+  let client = app.state::<AccountClient>();
 
   let response = client
     .post("https://user.auth.xboxlive.com/user/authenticate")
@@ -80,7 +81,7 @@ async fn fetch_xbl_token(app: &AppHandle, microsoft_token: String) -> SJMCLResul
 }
 
 async fn fetch_xsts_token(app: &AppHandle, xbl_token: String) -> SJMCLResult<(String, String)> {
-  let client = app.state::<reqwest::Client>();
+  let client = app.state::<AccountClient>();
 
   let response = client
     .post(XSTS_AUTH_ENDPOINT)
@@ -141,7 +142,7 @@ async fn fetch_minecraft_token(
   xsts_userhash: String,
   xsts_token: String,
 ) -> SJMCLResult<(String, Timestamp)> {
-  let client = app.state::<reqwest::Client>();
+  let client = app.state::<AccountClient>();
 
   let response: Value = client
     .post(MINECRAFT_TOKEN_ENDPOINT)
@@ -167,7 +168,7 @@ pub async fn fetch_minecraft_profile(
   app: &AppHandle,
   minecraft_token: String,
 ) -> SJMCLResult<MinecraftProfile> {
-  let client = app.state::<reqwest::Client>();
+  let client = app.state::<AccountClient>();
 
   let response = client
     .get(PROFILE_ENDPOINT)
@@ -240,7 +241,7 @@ async fn parse_profile(app: &AppHandle, tokens: &OAuthTokens) -> SJMCLResult<Pla
 }
 
 pub async fn login(app: &AppHandle, auth_info: DeviceAuthResponseInfo) -> SJMCLResult<PlayerInfo> {
-  let client = app.state::<reqwest::Client>();
+  let client = app.state::<AccountClient>();
   let sender = client.post(OAUTH_TOKEN_ENDPOINT).form(&[
     ("client_id", CLIENT_ID),
     ("device_code", &auth_info.device_code),
@@ -251,7 +252,7 @@ pub async fn login(app: &AppHandle, auth_info: DeviceAuthResponseInfo) -> SJMCLR
 }
 
 pub async fn refresh(app: &AppHandle, player: &PlayerInfo) -> SJMCLResult<PlayerInfo> {
-  let client = app.state::<reqwest::Client>();
+  let client = app.state::<AccountClient>();
 
   let token_response = client
     .post(OAUTH_TOKEN_ENDPOINT)
@@ -317,7 +318,7 @@ async fn validate_access_token(
   app: &AppHandle,
   access_token: &str,
 ) -> SJMCLResult<reqwest::StatusCode> {
-  let client = app.state::<reqwest::Client>();
+  let client = app.state::<AccountClient>();
   let response = client
     .get(PROFILE_ENDPOINT)
     .header("Authorization", format!("Bearer {access_token}"))
