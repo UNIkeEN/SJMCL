@@ -151,7 +151,7 @@ If you want to develop extensions for SJMCL, check out the [Extension Documentat
 
 ## Copyright
 
-Copyright © 2024-2026 SJMCL Team.
+Copyright © 2024-2027 SJMCL Team.
 
 > NOT AN OFFICIAL MINECRAFT SERVICE. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
 
