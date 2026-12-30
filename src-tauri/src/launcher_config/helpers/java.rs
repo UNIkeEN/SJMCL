@@ -299,12 +299,22 @@ fn scan_java_paths_in_common_directories(app: &AppHandle) -> Vec<String> {
   }
   #[cfg(target_os = "linux")]
   {
-    let common_dirs = [
+    let mut common_dirs = vec![
       "/usr/java",
       "/usr/lib/jvm",
       "/usr/lib32/jvm",
       "/usr/lib64/jvm",
     ];
+    // Inside Flatpak, `--filesystem=host-os:ro` exposes the host OS under
+    // `/run/host`; `/usr` itself is reserved and cannot be mounted directly.
+    if Path::new("/.flatpak-info").exists() {
+      common_dirs.extend([
+        "/run/host/usr/java",
+        "/run/host/usr/lib/jvm",
+        "/run/host/usr/lib32/jvm",
+        "/run/host/usr/lib64/jvm",
+      ]);
+    }
     for dir in common_dirs {
       java_paths.extend(search_java_homes_in_directory(PathBuf::from(dir)));
     }
