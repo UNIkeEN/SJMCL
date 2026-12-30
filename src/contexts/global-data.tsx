@@ -132,8 +132,9 @@ export const GlobalDataContextProvider: React.FC<{
         description: response.details,
         status: "error",
       });
-      setGameVersionList([]);
-      return [];
+      // Keep the state untouched on failure so that a later call retries
+      // instead of reusing an empty list as a valid cache.
+      return undefined;
     }
   }, [setGameVersionList, toast]);
 
