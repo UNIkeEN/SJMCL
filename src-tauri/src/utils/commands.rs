@@ -2,6 +2,7 @@ use base64::{Engine, engine::general_purpose};
 use font_loader::system_fonts;
 use sjmcl_types::error::{SJMCLError, SJMCLResult};
 use std::fs;
+use std::sync::OnceLock;
 use tauri::{AppHandle, Manager, State};
 use tauri_plugin_http::reqwest;
 use tokio::time::Instant;
@@ -12,12 +13,14 @@ use crate::utils::fs::extract_filename as extract_filename_helper;
 use crate::utils::sys_info::get_memory_info;
 use crate::utils::window::create_webview_window_with_config as create_webview_window_helper;
 
-#[tauri::command]
+static SYSTEM_FONT_LIST: OnceLock<Vec<String>> = OnceLock::new();
+
+#[tauri::command(async)]
 pub fn retrieve_memory_info() -> SJMCLResult<MemoryInfo> {
   Ok(get_memory_info())
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn retrieve_resolution_upbound(app: AppHandle) -> SJMCLResult<(u32, u32)> {
   let monitors = app
     .get_webview_window("main")
@@ -38,9 +41,23 @@ pub fn retrieve_resolution_upbound(app: AppHandle) -> SJMCLResult<(u32, u32)> {
 }
 
 #[tauri::command]
-pub fn retrieve_truetype_font_list() -> SJMCLResult<Vec<String>> {
-  let sysfonts = system_fonts::query_all();
-  Ok(sysfonts)
+pub async fn retrieve_truetype_font_list() -> SJMCLResult<Vec<String>> {
+  if let Some(fonts) = SYSTEM_FONT_LIST.get() {
+    return Ok(fonts.clone());
+  }
+
+  // Enumerating system fonts through fontconfig can take hundreds of
+  // milliseconds on machines with many fonts; keep it off the async runtime
+  // and cache the result for the lifetime of the process.
+  let fonts = tokio::task::spawn_blocking(|| {
+    SYSTEM_FONT_LIST
+      .get_or_init(system_fonts::query_all)
+      .clone()
+  })
+  .await
+  .map_err(|e| SJMCLError(format!("Failed to query system fonts: {e}")))?;
+
+  Ok(fonts)
 }
 
 #[tauri::command]
@@ -85,17 +102,17 @@ pub async fn create_window(
 
 // ------- Additional file commands for extensions. -------
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn delete_file(path: String) -> SJMCLResult<()> {
   fs::remove_file(&path).map_err(Into::into)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn delete_directory(path: String) -> SJMCLResult<()> {
   fs::remove_dir_all(&path).map_err(Into::into)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn read_file(path: String, mode: Option<String>) -> SJMCLResult<String> {
   match mode.unwrap_or_else(|| "string".to_string()).as_str() {
     "string" => fs::read_to_string(&path).map_err(Into::into),
@@ -106,7 +123,7 @@ pub fn read_file(path: String, mode: Option<String>) -> SJMCLResult<String> {
   }
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn write_file(path: String, content: String, mode: Option<String>) -> SJMCLResult<()> {
   if let Some(parent) = std::path::Path::new(&path).parent() {
     fs::create_dir_all(parent)?;

@@ -17,6 +17,7 @@ use crate::launcher_config::helpers::java::{
   MojangJavaVersion, build_mojang_java_download_params, get_java_info_from_command,
   get_java_info_from_release_file, get_mojang_java_versions, refresh_and_update_javas,
 };
+use crate::launcher_config::helpers::misc::ConfigPersist;
 use crate::launcher_config::helpers::updater::{
   self, download_target_version, fetch_latest_version,
 };
@@ -40,11 +41,14 @@ pub fn update_launcher_config(app: AppHandle, key_path: String, value: String) -
   let mut config_state = config_binding.lock()?;
   let key_path = camel_to_snake_case(key_path.as_str());
   config_state.partial_update(&app, &key_path, &value)?;
-  config_state.save()?;
+  drop(config_state);
+
+  // Persist on a short debounce instead of writing the whole file per change.
+  app.state::<ConfigPersist>().mark_dirty();
   Ok(())
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn reset_launcher_config(app: AppHandle) -> SJMCLResult<LauncherConfig> {
   let mut default_config = LauncherConfig::default();
   default_config.setup_with_app(&app)?;
@@ -149,7 +153,7 @@ pub fn reveal_launcher_config() -> SJMCLResult<()> {
   reveal_item_in_dir(file_path).map_err(SJMCLError::from)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn retrieve_custom_background_list(app: AppHandle) -> SJMCLResult<Vec<String>> {
   let custom_bg_dir = app
     .path()
@@ -181,7 +185,7 @@ pub fn retrieve_custom_background_list(app: AppHandle) -> SJMCLResult<Vec<String
   Ok(file_names)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn add_custom_background(app: AppHandle, source_src: String) -> SJMCLResult<String> {
   let source_path = Path::new(&source_src);
   if !source_path.exists() || !source_path.is_file() {
@@ -204,7 +208,7 @@ pub fn add_custom_background(app: AppHandle, source_src: String) -> SJMCLResult<
   Ok(dest_path.file_name().unwrap().to_string_lossy().to_string())
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn delete_custom_background(app: AppHandle, file_name: String) -> SJMCLResult<()> {
   let custom_bg_dir = app
     .path()

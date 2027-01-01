@@ -26,7 +26,11 @@ import InstanceMenu from "@/components/instance-menu";
 import { useLauncherConfig } from "@/contexts/config";
 import { isChakraColor } from "@/enums/misc";
 import { InstanceSummary } from "@/models/instance/misc";
-import { generateInstanceDesc, getInstanceIconSrc } from "@/utils/instance";
+import {
+  generateInstanceDesc,
+  getInstanceIconSrc,
+  getInstanceIconVersion,
+} from "@/utils/instance";
 
 interface InstancesViewProps extends Omit<BoxProps, "onDoubleClick"> {
   instances: InstanceSummary[];
@@ -124,7 +128,11 @@ const InstancesView: React.FC<InstancesViewProps> = ({
           <Radio value={instance.id} colorScheme={primaryColor} />
           <Image
             boxSize="32px"
-            src={getInstanceIconSrc(instance.iconSrc, instance.versionPath)}
+            src={getInstanceIconSrc(
+              instance.iconSrc,
+              instance.versionPath,
+              getInstanceIconVersion(instance.id)
+            )}
             alt={instance.name}
             fallbackSrc="/images/icons/JEIcon_Release.png"
           />
@@ -164,7 +172,11 @@ const InstancesView: React.FC<InstancesViewProps> = ({
       image: (
         <Image
           boxSize="36px"
-          src={getInstanceIconSrc(instance.iconSrc, instance.versionPath)}
+          src={getInstanceIconSrc(
+            instance.iconSrc,
+            instance.versionPath,
+            getInstanceIconVersion(instance.id)
+          )}
           alt={instance.name}
           fallbackSrc="/images/icons/JEIcon_Release.png"
         />

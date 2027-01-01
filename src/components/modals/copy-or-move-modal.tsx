@@ -32,7 +32,11 @@ import { InstanceSubdirType } from "@/enums/instance";
 import { InstanceError } from "@/enums/service-error";
 import { InstanceSummary } from "@/models/instance/misc";
 import { InstanceService } from "@/services/instance";
-import { generateInstanceDesc, getInstanceIconSrc } from "@/utils/instance";
+import {
+  generateInstanceDesc,
+  getInstanceIconSrc,
+  getInstanceIconVersion,
+} from "@/utils/instance";
 
 interface CopyOrMoveModalProps extends Omit<ModalProps, "children"> {
   srcResName: string;
@@ -256,7 +260,11 @@ const CopyOrMoveModal: React.FC<CopyOrMoveModalProps> = ({
           />
         )}
         <Image
-          src={getInstanceIconSrc(instance.iconSrc, instance.versionPath)}
+          src={getInstanceIconSrc(
+            instance.iconSrc,
+            instance.versionPath,
+            getInstanceIconVersion(instance.id)
+          )}
           alt={instance.name}
           boxSize="32px"
           fallbackSrc="/images/icons/JEIcon_Release.png"

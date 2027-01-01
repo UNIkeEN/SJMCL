@@ -563,39 +563,12 @@ export const InstanceContextProvider: React.FC<{
     handleRetrieveScreenshotList
   );
 
+  // Resource lists are loaded lazily by the page or widget that needs them.
+  // Clear them when switching instances so stale data is not shown; clearing
+  // also invalidates the getter identities, which makes mounted consumers refetch.
   useEffect(() => {
-    if (instanceId) {
-      getLocalModList(true).then((mods) => {
-        if (mods === GetStateFlag.Cancelled) return;
-        setLocalMods(mods);
-      });
-      getWorldList(true).then((worlds) => {
-        if (worlds === GetStateFlag.Cancelled) return;
-        setWorlds(worlds);
-      });
-      getResourcePackList(true).then((packs) => {
-        if (packs === GetStateFlag.Cancelled) return;
-        setResourcePacks(packs);
-      });
-      getServerResourcePackList(true).then((packs) => {
-        if (packs === GetStateFlag.Cancelled) return;
-        setServerResourcePacks(packs);
-      });
-      getSchematicList(true).then((schematics) => {
-        if (schematics === GetStateFlag.Cancelled) return;
-        setSchematics(schematics);
-      });
-      getShaderPackList(true).then((packs) => {
-        if (packs === GetStateFlag.Cancelled) return;
-        setShaderPacks(packs);
-      });
-      getScreenshotList(true).then((screenshots) => {
-        if (screenshots === GetStateFlag.Cancelled) return;
-        setScreenshots(screenshots);
-      });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [instanceId]);
+    clearAllResState();
+  }, [instanceId, clearAllResState]);
 
   // const getInstanceGameConfig = useGetState(
   //   instanceGameConfig,

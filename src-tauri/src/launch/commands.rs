@@ -474,17 +474,23 @@ pub async fn open_game_log_window(app: AppHandle, launching_id: u64) -> SJMCLRes
 }
 
 #[tauri::command]
-pub fn retrieve_game_log(app: AppHandle, launching_id: u64) -> SJMCLResult<Vec<String>> {
+pub async fn retrieve_game_log(app: AppHandle, launching_id: u64) -> SJMCLResult<Vec<String>> {
   let log_file_dir = app.path().resolve::<PathBuf>(
     format!("game/game_log_{launching_id}.log").into(),
     BaseDirectory::AppLog,
   )?;
-  Ok(
-    BufReader::new(std::fs::OpenOptions::new().read(true).open(log_file_dir)?)
-      .lines()
-      .map_while(Result::ok)
-      .collect(),
-  )
+
+  // The log file can be several megabytes; never parse it on the main thread.
+  tokio::task::spawn_blocking(move || -> SJMCLResult<Vec<String>> {
+    Ok(
+      BufReader::new(std::fs::OpenOptions::new().read(true).open(log_file_dir)?)
+        .lines()
+        .map_while(Result::ok)
+        .collect(),
+    )
+  })
+  .await
+  .map_err(|e| sjmcl_types::error::SJMCLError(format!("Failed to read game log: {e}")))?
 }
 
 #[tauri::command]
@@ -501,7 +507,7 @@ pub fn retrieve_game_launching_state(
 }
 
 #[tauri::command]
-pub fn export_game_crash_info(
+pub async fn export_game_crash_info(
   app: AppHandle,
   launching_queue_state: State<'_, Mutex<Vec<LaunchingState>>>,
   launching_id: u64,
@@ -518,16 +524,23 @@ pub fn export_game_crash_info(
     parse_crash_report_path_from_log(&game_log_path).filter(|path| path.exists());
 
   // version json and sjmcl instance config
-  let launching_queue = launching_queue_state.lock()?;
-  let launching = launching_queue
-    .iter()
-    .find(|l| l.id == launching_id)
-    .ok_or(LaunchError::LaunchingStateNotFound)?;
-  let version_info_path = launching
-    .selected_instance
-    .version_path
-    .join(format!("{}.json", launching.selected_instance.name));
-  let version_config_path = launching.selected_instance.get_json_cfg_path();
+  let (version_info_path, version_config_path, full_command) = {
+    let launching_queue = launching_queue_state.lock()?;
+    let launching = launching_queue
+      .iter()
+      .find(|l| l.id == launching_id)
+      .ok_or(LaunchError::LaunchingStateNotFound)?;
+    let version_info_path = launching
+      .selected_instance
+      .version_path
+      .join(format!("{}.json", launching.selected_instance.name));
+    let version_config_path = launching.selected_instance.get_json_cfg_path();
+    (
+      version_info_path,
+      version_config_path,
+      launching.full_command.clone(),
+    )
+  };
 
   // full launch script
   let launch_script_path = app.path().resolve::<PathBuf>(
@@ -538,7 +551,7 @@ pub fn export_game_crash_info(
     .into(),
     BaseDirectory::Temp,
   )?;
-  fs::write(&launch_script_path, &launching.full_command)?;
+  fs::write(&launch_script_path, &full_command)?;
 
   // launcher log
   let launcher_log_path = get_launcher_log_path(app.clone());
@@ -554,5 +567,9 @@ pub fn export_game_crash_info(
   ];
 
   paths_to_zip.extend(crash_report_path);
-  create_zip_from_dirs(paths_to_zip, zip_file_path.clone())
+
+  // Zipping logs can take a while; keep it off the main thread.
+  tokio::task::spawn_blocking(move || create_zip_from_dirs(paths_to_zip, zip_file_path))
+    .await
+    .map_err(|e| sjmcl_types::error::SJMCLError(format!("Failed to export crash info: {e}")))?
 }

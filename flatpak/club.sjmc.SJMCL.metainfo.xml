@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>club.sjmc.SJMCL</id>
+  <name>SJMC Launcher</name>
+  <summary>A modern Minecraft launcher from SJMC</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <description>
+    <p>
+      SJMCL is a cross-platform Minecraft launcher featuring multi-instance
+      management, multiple accounts, mod and modpack support, and an extension
+      system.
+    </p>
+  </description>
+  <launchable type="desktop-id">club.sjmc.SJMCL.desktop</launchable>
+  <url type="homepage">https://github.com/UNIkeEN/SJMCL</url>
+  <url type="bugtracker">https://github.com/UNIkeEN/SJMCL/issues</url>
+  <developer id="club.sjmc">
+    <name>SJMC Team</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.5.0" date="2026-12-10"/>
+  </releases>
+</component>

@@ -25,7 +25,11 @@ import { useInstanceSharedData } from "@/contexts/instance";
 import { useSharedModals } from "@/contexts/shared-modal";
 import { useToast } from "@/contexts/toast";
 import { InstanceService } from "@/services/instance";
-import { getInstanceIconSrc, isInstanceNameInvalid } from "@/utils/instance";
+import {
+  getInstanceIconSrc,
+  getInstanceIconVersion,
+  isInstanceNameInvalid,
+} from "@/utils/instance";
 
 const InstanceSettingsPage = () => {
   const router = useRouter();
@@ -127,7 +131,11 @@ const InstanceSettingsPage = () => {
           children: (
             <HStack>
               <Image
-                src={getInstanceIconSrc(summary?.iconSrc, summary?.versionPath)}
+                src={getInstanceIconSrc(
+                  summary?.iconSrc,
+                  summary?.versionPath,
+                  getInstanceIconVersion(summary?.id)
+                )}
                 alt={summary?.iconSrc}
                 boxSize="28px"
                 fallbackSrc="/images/icons/JEIcon_Release.png"

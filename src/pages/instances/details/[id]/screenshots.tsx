@@ -86,6 +86,8 @@ const InstanceScreenshotsPage: React.FC = () => {
               <Image
                 src={convertFileSrc(screenshot.filePath)}
                 alt={screenshot.fileName}
+                loading="lazy"
+                decoding="async"
                 objectFit="cover"
                 w="100%"
                 h="100%"

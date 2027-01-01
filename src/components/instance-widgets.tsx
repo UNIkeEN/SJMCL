@@ -50,7 +50,11 @@ import {
   formatRelativeTime,
   formatTimeInterval,
 } from "@/utils/datetime";
-import { getInstanceIconSrc, parseModLoaderVersion } from "@/utils/instance";
+import {
+  getInstanceIconSrc,
+  getInstanceIconVersion,
+  parseModLoaderVersion,
+} from "@/utils/instance";
 import { base64ImgSrc } from "@/utils/string";
 
 // All these widgets are used in InstanceContext with WarpCard wrapped.
@@ -134,7 +138,11 @@ export const InstanceBasicInfoWidget = () => {
         }
         prefixElement={
           <Image
-            src={getInstanceIconSrc(summary?.iconSrc, summary?.versionPath)}
+            src={getInstanceIconSrc(
+              summary?.iconSrc,
+              summary?.versionPath,
+              getInstanceIconVersion(summary?.id)
+            )}
             alt={summary?.iconSrc}
             boxSize="28px"
             fallbackSrc="/images/icons/JEIcon_Release.png"
