@@ -1560,7 +1560,22 @@
         "info": "Voir les informations",
         "update": "Vérifier les mises à jour",
         "search": "Rechercher",
-        "placeholder": "Rechercher un mod..."
+        "placeholder": "Rechercher un mod...",
+        "batch": "Opérations groupées"
+      },
+      "batch": {
+        "deleteDialog": {
+          "title": "Supprimer les mods",
+          "content": "Voulez-vous vraiment supprimer les {{count}} mod(s) sélectionné(s) de l'instance de jeu « {{instanceName}} » ?"
+        },
+        "exit": "Quitter les opérations groupées",
+        "selectAll": "Tout sélectionner",
+        "selectedCount": "{{count}} sélectionné(s)",
+        "toast": {
+          "deleteFailed": "Échec de la suppression de {{count}} mod(s)",
+          "deleteSuccess": "{{count}} mod(s) supprimé(s)",
+          "toggleFailed": "Échec du changement d'état de {{count}} mod(s)"
+        }
       }
     }
   },

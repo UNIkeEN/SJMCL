@@ -1560,7 +1560,22 @@
         "info": "檢視資訊",
         "update": "檢查更新",
         "search": "搜尋",
-        "placeholder": "搜尋模組..."
+        "placeholder": "搜尋模組...",
+        "batch": "批次操作"
+      },
+      "batch": {
+        "deleteDialog": {
+          "title": "刪除模組",
+          "content": "確定要刪除遊戲實例「{{instanceName}}」中選取的 {{count}} 個模組嗎？"
+        },
+        "exit": "退出批次操作",
+        "selectAll": "全選",
+        "selectedCount": "已選 {{count}} 項",
+        "toast": {
+          "deleteFailed": "{{count}} 個模組刪除失敗",
+          "deleteSuccess": "已刪除 {{count}} 個模組",
+          "toggleFailed": "{{count}} 個模組狀態切換失敗"
+        }
       }
     }
   },

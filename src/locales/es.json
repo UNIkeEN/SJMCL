@@ -1560,7 +1560,22 @@
         "info": "Información del Mod",
         "update": "Actualizar",
         "search": "Buscar",
-        "placeholder": " Buscar mods..."
+        "placeholder": " Buscar mods...",
+        "batch": "Operaciones por lotes"
+      },
+      "batch": {
+        "deleteDialog": {
+          "title": "Eliminar Mods",
+          "content": "¿Confirmar eliminar los {{count}} mods seleccionados en la instancia del juego \"{{instanceName}}\"?"
+        },
+        "exit": "Salir de las operaciones por lotes",
+        "selectAll": "Seleccionar todo",
+        "selectedCount": "{{count}} seleccionados",
+        "toast": {
+          "deleteFailed": "Error al eliminar {{count}} mod(s)",
+          "deleteSuccess": "Se eliminaron {{count}} mod(s)",
+          "toggleFailed": "Error al cambiar el estado de {{count}} mod(s)"
+        }
       }
     }
   },
