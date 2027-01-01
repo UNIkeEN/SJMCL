@@ -5,7 +5,6 @@ use sjmcl_types::error::SJMCLResult;
 use std::str::FromStr;
 use strum::IntoEnumIterator;
 use tauri::{AppHandle, Manager};
-use tauri_plugin_http::reqwest;
 use uuid::Uuid;
 
 use crate::account::helpers::authlib_injector::models::{MinecraftProfile, TextureInfo};
@@ -15,13 +14,14 @@ use crate::account::helpers::offline::load_preset_skin;
 use crate::account::models::{
   AccountError, AuthServer, PlayerInfo, PlayerType, PresetRole, SkinModel, Texture, TextureType,
 };
+use crate::utils::web::AccountClient;
 
 pub async fn retrieve_profile(
   app: &AppHandle,
   auth_server_url: String,
   id: String,
 ) -> SJMCLResult<MinecraftProfile> {
-  let client = app.state::<reqwest::Client>();
+  let client = app.state::<AccountClient>();
   Ok(
     client
       .get(format!(
@@ -118,7 +118,7 @@ pub async fn parse_profile(
 }
 
 pub async fn validate(app: &AppHandle, player: &PlayerInfo) -> SJMCLResult<bool> {
-  let client = app.state::<reqwest::Client>();
+  let client = app.state::<AccountClient>();
 
   let response = client
     .post(format!(

@@ -4,7 +4,6 @@ use serde_json::Value;
 use sjmcl_types::error::SJMCLResult;
 use tauri::{AppHandle, Manager};
 use tauri_plugin_clipboard_manager::ClipboardExt;
-use tauri_plugin_http::reqwest;
 
 use crate::account::helpers::authlib_injector::common::{parse_profile, retrieve_profile};
 use crate::account::helpers::authlib_injector::constants::SCOPE;
@@ -13,6 +12,7 @@ use crate::account::helpers::misc::oauth_polling;
 use crate::account::models::{
   AccountError, DeviceAuthResponse, DeviceAuthResponseInfo, OAuthTokens, PlayerInfo,
 };
+use crate::utils::web::AccountClient;
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
 struct OpenIDConfig {
@@ -25,7 +25,7 @@ async fn fetch_openid_configuration(
   app: &AppHandle,
   openid_configuration_url: String,
 ) -> SJMCLResult<OpenIDConfig> {
-  let client = app.state::<reqwest::Client>();
+  let client = app.state::<AccountClient>();
 
   let res = client
     .get(&openid_configuration_url)
@@ -40,7 +40,7 @@ async fn fetch_openid_configuration(
 }
 
 async fn fetch_jwks(app: &AppHandle, jwks_uri: String) -> SJMCLResult<Value> {
-  let client = app.state::<reqwest::Client>();
+  let client = app.state::<AccountClient>();
 
   let res = client
     .get(&jwks_uri)
@@ -59,7 +59,7 @@ pub async fn device_authorization(
   openid_configuration_url: String,
   client_id: Option<String>,
 ) -> SJMCLResult<DeviceAuthResponseInfo> {
-  let client = app.state::<reqwest::Client>();
+  let client = app.state::<AccountClient>();
 
   let openid_configuration = fetch_openid_configuration(app, openid_configuration_url).await?;
 
@@ -151,7 +151,7 @@ pub async fn login(
   client_id: Option<String>,
   auth_info: DeviceAuthResponseInfo,
 ) -> SJMCLResult<PlayerInfo> {
-  let client = app.state::<reqwest::Client>();
+  let client = app.state::<AccountClient>();
   let openid_configuration = fetch_openid_configuration(app, openid_configuration_url).await?;
   let jwks = fetch_jwks(app, openid_configuration.jwks_uri).await?;
   let sender = client.post(&openid_configuration.token_endpoint).form(&[
@@ -175,7 +175,7 @@ pub async fn refresh(
   let openid_configuration = fetch_openid_configuration(app, openid_configuration_url).await?;
   let jwks = fetch_jwks(app, openid_configuration.jwks_uri).await?;
 
-  let client = app.state::<reqwest::Client>();
+  let client = app.state::<AccountClient>();
   let token_response = client
     .post(&openid_configuration.token_endpoint)
     .form(&[
