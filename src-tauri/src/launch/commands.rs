@@ -99,7 +99,7 @@ pub async fn select_suitable_jre(
   Ok(())
 }
 
-// Step 2: extract native libraries, validate game and dependency files, and prepare legacy game assets (if needed).
+// Step 2: validate game files, extract native libraries, and prepare legacy assets (if needed).
 #[tauri::command]
 pub async fn validate_game_files(
   app: AppHandle,
@@ -181,18 +181,6 @@ pub async fn validate_game_files(
     launching.client_info = client_info.clone();
   }
 
-  // extract native libraries
-  let natives_dir = get_instance_native_libraries_dir(&instance, &selected_java.arch);
-  extract_native_libraries(
-    &client_info,
-    libraries_dir,
-    &natives_dir,
-    &selected_java.arch,
-    workaround.use_native_glfw,
-    workaround.use_native_openal,
-  )
-  .await?;
-
   // validate game files
   let incomplete_files = match workaround.game_file_validate_policy {
     FileValidatePolicy::Disable => Vec::new(), // skip
@@ -244,6 +232,16 @@ pub async fn validate_game_files(
   };
 
   if incomplete_files.is_empty() {
+    let natives_dir = get_instance_native_libraries_dir(&instance, &selected_java.arch);
+    extract_native_libraries(
+      &client_info,
+      libraries_dir,
+      &natives_dir,
+      &selected_java.arch,
+      workaround.use_native_glfw,
+      workaround.use_native_openal,
+    )
+    .await?;
     prepare_legacy_assets(root_dir, assets_dir, &client_info.asset_index.id).await?;
     Ok(())
   } else {
