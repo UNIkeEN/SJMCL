@@ -7,11 +7,9 @@
 //! Mitigation: replace FreeType Java and native JARs for LWJGL 3.4.1 and 3.4.3
 //! with Mojang's patched builds and require SHA-1 validation before launch.
 //!
-//! - Covers Linux x86_64, macOS x86_64/ARM64, and Windows x86_64/ARM64.
-//!   Windows x86 is covered for 3.4.1 only.
-//! - LWJGL 3.3.3 is deferred to a separate update. Windows x86 retains
-//!   the original dependencies for LWJGL 3.4.3 because no corresponding
-//!   Mojang-patched native is available.
+//! - Covers Linux x86_64, macOS x86_64/ARM64, and Windows x86/x86_64/ARM64.
+//! - Mojang's 26.3-snapshot-10 manifest includes the 3.4.3 patch with Windows x86 natives.
+//! - LWJGL 3.3.3 and 3.4.2 are not covered.
 //! - Other platforms (including Linux ARM64) retain their existing library
 //!   selection and are not covered by this mitigation.
 //!
@@ -39,6 +37,7 @@ const FREETYPE_SECURITY_PATCHES: &str =
 
 #[derive(Deserialize)]
 struct FreeTypePatch {
+  replaces: Vec<String>,
   version: String,
   artifacts: HashMap<String, (String, i64)>,
 }
@@ -63,34 +62,20 @@ fn apply_freetype_patches(
     return Ok(Vec::new());
   }
 
-  let patches: HashMap<String, FreeTypePatch> = serde_json::from_str(FREETYPE_SECURITY_PATCHES)?;
+  let patches: Vec<FreeTypePatch> = serde_json::from_str(FREETYPE_SECURITY_PATCHES)?;
   let official = get_download_api(SourceType::Official, ResourceType::Libraries)?;
   let mut patched_libraries = Vec::new();
-  let windows_x86 = os == "windows" && arch == "x86";
-  if os == "windows" && !windows_x86 {
-    // Some manifests still list this unpublished classifier for every Windows JVM.
-    client_info.libraries.retain(|library| {
-      !matches!(
-        freetype_coordinate_parts(&library.name),
-        Some(("3.4.3" | "3.4.3-mojang-2.15.0", "natives-windows-x86"))
-      )
-    });
-  }
 
   for library in &mut client_info.libraries {
     let Some((version, classifier)) = freetype_coordinate_parts(&library.name) else {
       continue;
     };
     let Some(patch) = patches
-      .get(version)
-      .or_else(|| patches.values().find(|patch| patch.version == version))
+      .iter()
+      .find(|patch| patch.version == version || patch.replaces.iter().any(|v| v == version))
     else {
       continue;
     };
-    // Keep the original Java and native pair when no patched x86 native is available.
-    if windows_x86 && !patch.artifacts.contains_key("natives-windows-x86") {
-      continue;
-    }
     if !library.is_allowed(&FeaturesInfo::default(), arch)? {
       continue;
     }
